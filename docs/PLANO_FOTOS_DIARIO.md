@@ -4,7 +4,7 @@
 
 - As fotos são anexos do relato pessoal e extraoficial. Não constituem prova oficial, avaliação, homologação de horas ou registro operacional do CBMAP.
 - O autor pode anexar até três fotos a um relato já salvo. O texto do diário continua no Supabase; os bytes das imagens e sua organização ficam no Google Drive. Não é necessária uma tabela de fotos.
-- A pasta raiz é configurada no servidor. Cada relato tem uma subpasta com seu UUID; os arquivos recebem nomes aleatórios. O aplicativo consulta a pasta para listar anexos.
+- A pasta raiz é configurada no servidor. Dentro dela, cada cadete tem uma pasta com nome de guerra e número; cada relato mantém uma subpasta com seu UUID. Os arquivos recebem nomes aleatórios. O aplicativo identifica cadetes e relatos por metadados estáveis do Drive, independentemente do nome visível.
 - O acesso a cada foto segue o relato: autor sempre; Coordenação apenas depois de salvo; colegas da mesma turma apenas quando compartilhado e visível. Instrutor e Secretaria não têm acesso.
 - No primeiro lançamento, fotos não são incluídas no PDF pessoal. O PDF continua apenas com o texto.
 
@@ -49,3 +49,35 @@ A API do Google Drive oferece upload retomável, inclusive para conexões móvei
 
 - Etiquetas múltiplas e isolamento de Boris: publicados no aplicativo; migrations `0129` e `0130` aplicadas. Os 47 testes SQL específicos do diário passaram no banco local, bem como 501 testes Vitest e a build de produção.
 - Fotos: planejamento concluído; nenhum upload implementado ou realizado. A pasta fornecida ainda permite leitura por link e a conta de integração precisa ser autenticada e configurada para escrita privada.
+
+
+## Organização por cadete — 01/10/2026
+
+```text
+CFO Alunos - fotos do diário/
+  SILVA — 01/
+    <UUID do relato>/
+      <UUID da foto>.jpg
+  COSTA — 02/
+    <UUID de outro relato>/
+      <UUID da foto>.jpg
+```
+
+- O servidor resolve o autor no relato autorizado por RLS. O navegador não escolhe o cadete, o nome ou a pasta de destino.
+- A pasta do cadete recebe `appProperties.cfo_diary_student`; a do relato mantém `cfo_diary_entry`. O aplicativo reutiliza as pastas ao trocar o nome de guerra ou o número, atualizando somente o nome visível no próximo envio/provisionamento.
+- Listagem, visualização e exclusão aceitam relatos diretamente na raiz e dentro da pasta do cadete. Consultas não movem arquivos. Excluir um relato remove apenas suas subpastas; a pasta do cadete e os outros relatos permanecem.
+- A reorganização move pastas existentes sem copiar fotos nem alterar seus IDs. Somente o pai raiz conferido é removido; a operação verifica o novo pai e recusa pastas que tenham sido movidas para outro local.
+- O provisionamento cria previamente as pastas da turma. As contas de teste têm sua própria pasta, sem misturar anexos com cadetes reais. Criações simultâneas na mesma instância reutilizam a operação em andamento; o script administrativo deve ser executado por um operador de cada vez.
+
+O script local `scripts/organize-diary-drive.ts` confere o projeto Supabase vinculado e lê, pelo CLI autenticado, somente nome de guerra, número e IDs dos relatos. Usa a credencial do Drive no arquivo ignorado `.env.diary-photos.local`; não grava credenciais no repositório.
+
+```bash
+# Apenas apresenta o plano.
+pnpm exec tsx scripts/organize-diary-drive.ts
+# Cria/reutiliza as pastas dos cadetes, sem mover relatos antigos.
+pnpm exec tsx scripts/organize-diary-drive.ts --apply
+# Executar somente depois de publicar o leitor compatível com as duas estruturas.
+pnpm exec tsx scripts/organize-diary-drive.ts --apply --move-existing
+```
+
+O último comando compara os IDs das fotos antes e depois de cada relato. Uma divergência interrompe a execução para conferência. As permissões de compartilhamento não são alteradas. Referências: [pastas e movimentação no Drive](https://developers.google.com/workspace/drive/api/guides/folder) e [propriedades privadas do aplicativo](https://developers.google.com/workspace/drive/api/guides/properties).

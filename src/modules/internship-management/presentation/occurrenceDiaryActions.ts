@@ -82,7 +82,7 @@ export async function deleteDiaryEntry(id: string): Promise<Result> {
     .maybeSingle();
   if (!existing) return { error: "Registro não encontrado." };
   if (diaryPhotosConfigured()) {
-    try { await deleteDiaryPhotoFolder(id); }
+    try { await deleteDiaryPhotoFolder({ id, studentId: context.studentId }); }
     catch { return { error: "Não foi possível remover as fotos do Drive. Tente novamente." }; }
   }
   const { error } = await context.db
