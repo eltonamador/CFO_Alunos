@@ -1,0 +1,141 @@
+{
+  "requestId": "e7f5eb41-5554-4224-91d5-7d189c892372",
+  "reference": "Atesto da Coordenação no Codex em 15/11/2026 · parciais 18/10 · 48h48 · lote e7f5eb41-5554-4224-91d5-7d189c892372",
+  "programId": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+  "actorId": "3c374559-2460-4afc-bfb9-95191fd5c1d5",
+  "authorization": "Pode homologar as 48h48 dos 11 cadetes de 18/10, incluindo os 30 minutos de mobilização nas praias e considerando Rivaldo e Sales, preservando escalas e pontos, sem duplicar créditos.",
+  "rows": [
+    {
+      "assignment_id": "07ee95b3-ce7d-4f44-aa5d-08b71648da53",
+      "name": "RIVALDO",
+      "expected_record_id": "35043a10-176e-439c-a601-903da4e28320",
+      "approved_minutes": 387,
+      "actual_starts_at": "2026-10-18T07:45:00-03:00",
+      "actual_ends_at": "2026-10-18T14:12:00-03:00",
+      "supervisor_name": "2° ten soraia",
+      "activity": "ar",
+      "occurrence_reason": "Saída antecipada para instrução na ABM, por orientação da Coordenação.",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Participação expressamente confirmada pela Coordenação, consideradas as divergências de localização e horário, preservadas nos pontos e relatos. Escala, pontos e ficha anterior preservados; crédito único."
+    },
+    {
+      "assignment_id": "6b5778dc-2ef2-4f91-bf72-5fd05458f9bd",
+      "name": "GEOVAN",
+      "expected_record_id": "25acaf10-f965-47dd-9b49-958c61639579",
+      "approved_minutes": 145,
+      "actual_starts_at": "2026-10-18T09:30:00-03:00",
+      "actual_ends_at": "2026-10-18T11:55:00-03:00",
+      "supervisor_name": "Ten CLODOALDO",
+      "activity": "guarda_vida",
+      "occurrence_reason": "Falecimento de aluno CFSD",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Incluídos 30min de mobilização antes das 10h; sem desmobilização adicional. Escala, pontos e ficha anterior preservados; crédito único."
+    },
+    {
+      "assignment_id": "cdd968da-b0ce-471d-ac2c-c47608b486be",
+      "name": "GLEITON",
+      "expected_record_id": "13d880c5-b79d-4346-a72d-b555c026b10c",
+      "approved_minutes": 143,
+      "actual_starts_at": "2026-10-18T09:30:00-03:00",
+      "actual_ends_at": "2026-10-18T11:53:00-03:00",
+      "supervisor_name": "Ten Clodoaldo",
+      "activity": "guarda_vida",
+      "occurrence_reason": "Luto aluno soldado Jann",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Incluídos 30min de mobilização antes das 10h; sem desmobilização adicional. Escala, pontos e ficha anterior preservados; crédito único."
+    },
+    {
+      "assignment_id": "fd9afbbb-f085-48db-a5ae-f16cafb21a02",
+      "name": "ARIADNE",
+      "expected_record_id": "46e04bab-a0cb-448b-8b17-65659411bdb3",
+      "approved_minutes": 150,
+      "actual_starts_at": "2026-10-18T09:30:00-03:00",
+      "actual_ends_at": "2026-10-18T12:00:00-03:00",
+      "supervisor_name": "Tenente Clodoaldo",
+      "activity": "guarda_vida",
+      "occurrence_reason": "Estágio supervisionado cancelado devido ao falecimento do aluno soldado.",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Incluídos 30min de mobilização antes das 10h; sem desmobilização adicional. Escala, pontos e ficha anterior preservados; crédito único."
+    },
+    {
+      "assignment_id": "8d4f0ecd-c60d-43c6-88dd-89488011b7eb",
+      "name": "SALES",
+      "expected_record_id": "0635230b-7729-40d3-ad5b-f3acef4e3ad2",
+      "approved_minutes": 404,
+      "actual_starts_at": "2026-10-18T07:45:00-03:00",
+      "actual_ends_at": "2026-10-18T14:29:00-03:00",
+      "supervisor_name": "2º Ten Soraia",
+      "activity": "usb",
+      "occurrence_reason": "Em luto ao falecimento do al sd, por orientação da coordenação.",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Participação expressamente confirmada pela Coordenação, consideradas as divergências de localização e horário, preservadas nos pontos e relatos. Escala, pontos e ficha anterior preservados; crédito único."
+    },
+    {
+      "assignment_id": "64a845bc-2030-4303-8057-69931a1124cb",
+      "name": "SERRA DIAS",
+      "expected_record_id": "69858287-58e4-4cc1-b1ad-08910660b318",
+      "approved_minutes": 347,
+      "actual_starts_at": "2026-10-18T07:45:00-03:00",
+      "actual_ends_at": "2026-10-18T13:32:00-03:00",
+      "supervisor_name": "Ten Hualster",
+      "activity": "usb",
+      "occurrence_reason": "Liberação da coordenação por motivo de luto",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Escala, pontos e ficha anterior preservados; crédito único."
+    },
+    {
+      "assignment_id": "183b15d3-47e2-41b5-a08c-49a9536f927c",
+      "name": "FREIRE",
+      "expected_record_id": "40b5dcaf-cc47-47e6-8c44-0606645b8896",
+      "approved_minutes": 347,
+      "actual_starts_at": "2026-10-18T07:45:00-03:00",
+      "actual_ends_at": "2026-10-18T13:32:00-03:00",
+      "supervisor_name": "2º Ten Hualster",
+      "activity": "ar",
+      "occurrence_reason": "Por determinação do Maj Márcio Costa, em respeito ao falecimento do al sd Jann",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Escala, pontos e ficha anterior preservados; crédito único."
+    },
+    {
+      "assignment_id": "537bedfb-3ad6-413c-bde6-ab8264220780",
+      "name": "T. SANTOS",
+      "expected_record_id": "bb7be044-c19a-4644-ae00-4c58881c80f7",
+      "approved_minutes": 257,
+      "actual_starts_at": "2026-10-18T07:45:00-03:00",
+      "actual_ends_at": "2026-10-18T12:02:00-03:00",
+      "supervisor_name": "Cap Araújo",
+      "activity": "usb",
+      "occurrence_reason": "Falecimento de aluno soldado",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Escala, pontos e ficha anterior preservados; crédito único."
+    },
+    {
+      "assignment_id": "83a77300-f36d-46a0-bc00-e7aea74aad56",
+      "name": "M. NASCIMENTO",
+      "expected_record_id": "e8bcedee-8696-4d3c-a933-eab5b294a120",
+      "approved_minutes": 260,
+      "actual_starts_at": "2026-10-18T07:45:00-03:00",
+      "actual_ends_at": "2026-10-18T12:05:00-03:00",
+      "supervisor_name": "Capitão Araújo",
+      "activity": "ar",
+      "occurrence_reason": "Estágio suspenso pelo falecimento do AL CFSD.",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Escala, pontos e ficha anterior preservados; crédito único."
+    },
+    {
+      "assignment_id": "f13d8b02-9e99-48ca-aa09-5878df4230ed",
+      "name": "ARTUR",
+      "expected_record_id": "95ced293-5ca6-474f-bbb7-0aa8187653f0",
+      "approved_minutes": 175,
+      "actual_starts_at": "2026-10-18T09:30:00-03:00",
+      "actual_ends_at": "2026-10-18T12:25:00-03:00",
+      "supervisor_name": "Ten Clodoaldo",
+      "activity": "guarda_vida",
+      "occurrence_reason": "Liberação da coordenação em decorrência do falecimento do aluno  Jann André Assis Freitas",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Incluídos 30min de mobilização antes das 10h; sem desmobilização adicional. Escala, pontos e ficha anterior preservados; crédito único."
+    },
+    {
+      "assignment_id": "68ff3840-8958-4048-87c2-a63dbb5f5208",
+      "name": "HAMILTON",
+      "expected_record_id": "ed68b1ff-71d4-4d8e-9b0e-ccf7bea366d8",
+      "approved_minutes": 313,
+      "actual_starts_at": "2026-10-18T09:30:00-03:00",
+      "actual_ends_at": "2026-10-18T14:43:00-03:00",
+      "supervisor_name": "Ten Clodoaldo",
+      "activity": "guarda_vida",
+      "occurrence_reason": "Ordem superior.",
+      "decision_reason": "Retificação da dispensa de 18/10 por autorização expressa da Coordenação neste chat em 15/11/2026: reconhecer cumprimento parcial até a saída registrada, em minutos completos. Ordem de suspensão via WhatsApp considerada. Incluídos 30min de mobilização antes das 10h; sem desmobilização adicional. Escala, pontos e ficha anterior preservados; crédito único."
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "date": "2026-11-14",
+  "timezone": "America/Belem",
+  "deployment": {
+    "id": "dpl_EPz74NPMMwdF3LiaNA5833tedgse",
+    "url": "cfo-alunos-7j3wuktkd-eltonamadors-projects.vercel.app",
+    "readyState": "READY",
+    "target": "production",
+    "aliases": null
+  },
+  "baselineDeployment": "dpl_7WQD2Qf1wiybWyztNacrdfvQ6UVR",
+  "source": {
+    "baselineFiles": 980,
+    "publishedFiles": 1006,
+    "changedFiles": 11,
+    "newFiles": 26,
+    "allHashesVerified": true,
+    "node": "24.x"
+  },
+  "migrations": [
+    {
+      "version": "20261114215239",
+      "name": "internship_modality_catalog_leadership"
+    },
+    {
+      "version": "20261114215253",
+      "name": "internship_cfsd_leadership_activities"
+    }
+  ],
+  "preservation": {
+    "before": [
+      {
+        "name": "duty_assignments",
+        "rows": 263,
+        "hash": "2fcda0d3cc1f84b1ab5aed4552319e7d"
+      },
+      {
+        "name": "duty_permanence_services",
+        "rows": 77,
+        "hash": "dffe3b608985e1f67db3ed57fffa2009"
+      },
+      {
+        "name": "duty_rosters",
+        "rows": 81,
+        "hash": "1d0f40032ea5fc41d8c9d52fccf97e0a"
+      },
+      {
+        "name": "internship_assignments",
+        "rows": 530,
+        "hash": "e77db0217338bbae54c31d0507d35605"
+      },
+      {
+        "name": "internship_evaluations",
+        "rows": 489,
+        "hash": "bdd86da7d7215b61b1536b3479eb4b96"
+      },
+      {
+        "name": "internship_execution_records",
+        "rows": 379,
+        "hash": "ea08150d148c9957a3cf57d155b5ffe0"
+      },
+      {
+        "name": "internship_official_workload",
+        "rows": 360,
+        "hash": "992d044f8dea32fddfdabac477fbc6e7"
+      },
+      {
+        "name": "internship_operation_plans",
+        "rows": 20,
+        "hash": "619087f5631de4bd8642d3343af1ec08"
+      },
+      {
+        "name": "internship_programs",
+        "rows": 1,
+        "hash": "74d38b89ec64d6c2cdac8eda97d111ba"
+      },
+      {
+        "name": "internship_resources",
+        "rows": 11,
+        "hash": "30fde179b947e20462f2b6f4c314a3af"
+      },
+      {
+        "name": "internship_score_conversions",
+        "rows": 365,
+        "hash": "9be9ed8078d74a5cc87cffd53f1a4a8b"
+      },
+      {
+        "name": "internship_score_reviews",
+        "rows": 320,
+        "hash": "a1572eac28fda136ce68594c65b78786"
+      },
+      {
+        "name": "internship_shift_templates",
+        "rows": 18,
+        "hash": "c3ba44b61a4570a4226899621dc03856"
+      },
+      {
+        "name": "internship_shifts",
+        "rows": 478,
+        "hash": "ce6b62aff1874fa9f604bd8c361834b0"
+      },
+      {
+        "name": "internship_sites",
+        "rows": 8,
+        "hash": "60123234c3c3eb9ab0d99fae0c83e73d"
+      },
+      {
+        "name": "schedule_assignments",
+        "rows": 132,
+        "hash": "f075a8e7a6ad7f70d14cc1da9244083f"
+      },
+      {
+        "name": "schedule_documents",
+        "rows": 47,
+        "hash": "4c642fca09aa0e3fed8cf2ccf6963358"
+      }
+    ],
+    "after": [
+      {
+        "name": "duty_assignments",
+        "rows": 263,
+        "hash": "2fcda0d3cc1f84b1ab5aed4552319e7d"
+      },
+      {
+        "name": "duty_permanence_services",
+        "rows": 77,
+        "hash": "dffe3b608985e1f67db3ed57fffa2009"
+      },
+      {
+        "name": "duty_rosters",
+        "rows": 81,
+        "hash": "1d0f40032ea5fc41d8c9d52fccf97e0a"
+      },
+      {
+        "name": "internship_assignments",
+        "rows": 530,
+        "hash": "e77db0217338bbae54c31d0507d35605"
+      },
+      {
+        "name": "internship_evaluations",
+        "rows": 489,
+        "hash": "bdd86da7d7215b61b1536b3479eb4b96"
+      },
+      {
+        "name": "internship_execution_records",
+        "rows": 379,
+        "hash": "ea08150d148c9957a3cf57d155b5ffe0"
+      },
+      {
+        "name": "internship_official_workload",
+        "rows": 360,
+        "hash": "992d044f8dea32fddfdabac477fbc6e7"
+      },
+      {
+        "name": "internship_operation_plans",
+        "rows": 20,
+        "hash": "619087f5631de4bd8642d3343af1ec08"
+      },
+      {
+        "name": "internship_programs",
+        "rows": 1,
+        "hash": "74d38b89ec64d6c2cdac8eda97d111ba"
+      },
+      {
+        "name": "internship_resources",
+        "rows": 11,
+        "hash": "30fde179b947e20462f2b6f4c314a3af"
+      },
+      {
+        "name": "internship_score_conversions",
+        "rows": 365,
+        "hash": "9be9ed8078d74a5cc87cffd53f1a4a8b"
+      },
+      {
+        "name": "internship_score_reviews",
+        "rows": 320,
+        "hash": "a1572eac28fda136ce68594c65b78786"
+      },
+      {
+        "name": "internship_shift_templates",
+        "rows": 18,
+        "hash": "c3ba44b61a4570a4226899621dc03856"
+      },
+      {
+        "name": "internship_shifts",
+        "rows": 478,
+        "hash": "ce6b62aff1874fa9f604bd8c361834b0"
+      },
+      {
+        "name": "internship_sites",
+        "rows": 8,
+        "hash": "60123234c3c3eb9ab0d99fae0c83e73d"
+      },
+      {
+        "name": "schedule_assignments",
+        "rows": 132,
+        "hash": "f075a8e7a6ad7f70d14cc1da9244083f"
+      },
+      {
+        "name": "schedule_documents",
+        "rows": 47,
+        "hash": "4c642fca09aa0e3fed8cf2ccf6963358"
+      }
+    ],
+    "identical": true
+  },
+  "existingGuardsUnchanged": true,
+  "newFunctions": [
+    {
+      "proname": "internship_cfsd_audit_execution",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_can_manage",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_check_participation",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_context",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_create_activity",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_create_turn",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_guard_assignment",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_guard_definition",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_guard_evaluation",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_guard_execution",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_guard_plan",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_guard_shift",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_homologate",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_cfsd_set_turn_status",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_guard_activity_catalog",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_leadership_workload",
+      "matches": true,
+      "anon_execute": false
+    },
+    {
+      "proname": "internship_save_activity_type",
+      "matches": true,
+      "anon_execute": false
+    }
+  ],
+  "roleReadProbes": {
+    "coordination": [
+      {
+        "database_role": "authenticated",
+        "coordination_access": true,
+        "activities": 0,
+        "turns": 0,
+        "cadets": 30,
+        "leadership_minutes": "0"
+      }
+    ],
+    "student": [
+      {
+        "database_role": "authenticated",
+        "coordination_access": false,
+        "returned_rows": 1,
+        "own_hours_only": true
+      }
+    ]
+  },
+  "tests": {
+    "application": 683,
+    "sqlCfsd": 73,
+    "sqlCatalog": 40,
+    "typecheck": true,
+    "eslint": true,
+    "remoteBuild": true
+  },
+  "productionData": {
+    "pdfImported": false,
+    "activitiesCreated": 0,
+    "turnsCreated": 0,
+    "realHoursPosted": 0
+  },
+  "browser": {
+    "authenticatedCoordination": true,
+    "cfsdPageVerified": true,
+    "catalogPageVerified": true,
+    "formsSubmitted": false
+  }
+}

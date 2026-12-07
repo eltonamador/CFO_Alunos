@@ -1,0 +1,272 @@
+[
+  {
+    "student_id": "33333333-3333-3333-3333-333333333315",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333326",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333306",
+    "assigned_count": 1,
+    "awaiting_count": 0,
+    "planned_minutes": 720,
+    "approved_minutes": 720,
+    "reserved_minutes": 0,
+    "performed_minutes": 720
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333301",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333310",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333322",
+    "assigned_count": 1,
+    "awaiting_count": 0,
+    "planned_minutes": 720,
+    "approved_minutes": 720,
+    "reserved_minutes": 0,
+    "performed_minutes": 1440
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333325",
+    "assigned_count": 1,
+    "awaiting_count": 0,
+    "planned_minutes": 720,
+    "approved_minutes": 720,
+    "reserved_minutes": 0,
+    "performed_minutes": 1440
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333311",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "711a0481-3a38-42e4-8aed-bec0cb22ef49",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333329",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333317",
+    "assigned_count": 1,
+    "awaiting_count": 0,
+    "planned_minutes": 720,
+    "approved_minutes": 720,
+    "reserved_minutes": 0,
+    "performed_minutes": 1440
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333324",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333308",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333304",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333330",
+    "assigned_count": 1,
+    "awaiting_count": 0,
+    "planned_minutes": 720,
+    "approved_minutes": 720,
+    "reserved_minutes": 0,
+    "performed_minutes": 1440
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333316",
+    "assigned_count": 1,
+    "awaiting_count": 0,
+    "planned_minutes": 720,
+    "approved_minutes": 720,
+    "reserved_minutes": 0,
+    "performed_minutes": 1440
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333303",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333321",
+    "assigned_count": 1,
+    "awaiting_count": 0,
+    "planned_minutes": 720,
+    "approved_minutes": 720,
+    "reserved_minutes": 0,
+    "performed_minutes": 1440
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333318",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333319",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333302",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333307",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333314",
+    "assigned_count": 1,
+    "awaiting_count": 0,
+    "planned_minutes": 720,
+    "approved_minutes": 720,
+    "reserved_minutes": 0,
+    "performed_minutes": 1440
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333320",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333305",
+    "assigned_count": 1,
+    "awaiting_count": 0,
+    "planned_minutes": 720,
+    "approved_minutes": 720,
+    "reserved_minutes": 0,
+    "performed_minutes": 720
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333309",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333328",
+    "assigned_count": 2,
+    "awaiting_count": 0,
+    "planned_minutes": 1440,
+    "approved_minutes": 1440,
+    "reserved_minutes": 0,
+    "performed_minutes": 2880
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333312",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333323",
+    "assigned_count": 1,
+    "awaiting_count": 0,
+    "planned_minutes": 720,
+    "approved_minutes": 720,
+    "reserved_minutes": 0,
+    "performed_minutes": 1440
+  },
+  {
+    "student_id": "33333333-3333-3333-3333-333333333313",
+    "assigned_count": 0,
+    "awaiting_count": 0,
+    "planned_minutes": 0,
+    "approved_minutes": 0,
+    "reserved_minutes": 0,
+    "performed_minutes": 0
+  }
+]

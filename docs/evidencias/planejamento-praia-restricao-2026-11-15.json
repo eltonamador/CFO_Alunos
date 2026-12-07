@@ -1,0 +1,2564 @@
+{
+  "completed": true,
+  "programId": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+  "authorization": {
+    "projection": "Projetar 9h nas praias integrais futuras e impedir publicação de prévia desatualizada.",
+    "operationalDirection": "Priorizar J. Borges em praia e não criar novas designações de USB, AR ou GBM, temporariamente, por determinação expressa da Coordenação.",
+    "noSchedulesOrRealHours": true
+  },
+  "deployment": {
+    "id": "dpl_UME1iVVfzW5b198Nuip1UcZZhm7p",
+    "url": "https://cfo-alunos.vercel.app",
+    "target": "production",
+    "state": "READY and PROMOTED",
+    "previous": "dpl_441p3LRVMJKM7h6LVfXnrpdCizQB",
+    "isolatedRelease": "/tmp/cfo-planning-safe-release",
+    "sourceFilesVerified": 1046,
+    "sourceMismatches": 0,
+    "mainDomainVerified": true,
+    "errorScan": {
+      "since": "15m",
+      "maxResults": 30,
+      "errorRows": 0
+    }
+  },
+  "migration": [
+    {
+      "version": "20261115182838",
+      "name": "internship_planning_projection_freshness"
+    }
+  ],
+  "configuration": {
+    "requested": {
+      "programId": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+      "studentId": "33333333-3333-3333-3333-333333333328",
+      "startsOn": "2026-11-15",
+      "endsOn": null,
+      "blockedActivityCodes": [
+        "usb",
+        "ar"
+      ],
+      "blockedSiteTypes": [
+        "gbm"
+      ],
+      "priorityActivityCodes": [
+        "guarda_vida"
+      ],
+      "reason": "Determinação expressa da Coordenação no chat de 15/11/2026: manter prioridade de praia e suspender novas designações de USB, AR e demais serviços de GBM até revisão da Coordenação. Preservar escalas, pontos e horas já existentes.",
+      "requestId": "1df255ec-6879-407e-959b-69a13f04ca89"
+    },
+    "applied": [
+      {
+        "limit_id": "606ae969-d177-40cd-b6f5-bbe91be481d9"
+      }
+    ],
+    "verified": [
+      {
+        "configuration": [
+          {
+            "id": "606ae969-d177-40cd-b6f5-bbe91be481d9",
+            "active": true,
+            "ends_on": null,
+            "starts_on": "2026-11-15",
+            "created_at": "2026-11-15T18:29:05.386011+00:00",
+            "request_id": "1df255ec-6879-407e-959b-69a13f04ca89",
+            "student_id": "33333333-3333-3333-3333-333333333328",
+            "registered_by": "3c374559-2460-4afc-bfb9-95191fd5c1d5",
+            "blocked_site_types": [
+              "gbm"
+            ],
+            "blocked_activity_codes": [
+              "usb",
+              "ar"
+            ],
+            "priority_activity_codes": [
+              "guarda_vida"
+            ]
+          }
+        ],
+        "audit_entries": 1,
+        "anonymous_state_access": false,
+        "old_weekly_access": false
+      }
+    ]
+  },
+  "tests": {
+    "internshipTests": 755,
+    "testFiles": 109,
+    "disposablePostgresChecks": 45,
+    "typeScriptPassed": true,
+    "eslintPassed": true,
+    "productionBuildPassed": true,
+    "stalePublishProductionTest": {
+      "executed": false,
+      "reason": "Automatic approval review rejected invoking a production publication RPC due to possible persistent effects. No workaround was attempted; stale rejection and atomic rollback were verified in the disposable PostgreSQL."
+    }
+  },
+  "preservation": {
+    "before": {
+      "checked_at": "2026-11-15 18:23:25.05938+00",
+      "table_hashes": [
+        {
+          "hash": "151948b43e4d6bd02103c99309dd79f1",
+          "name": "duty_assignments",
+          "rows": 263
+        },
+        {
+          "hash": "c41d837d547d754866df6d885bf6f68e",
+          "name": "duty_permanence_services",
+          "rows": 77
+        },
+        {
+          "hash": "65e84da46bd2cc4c054368831c12f0ed",
+          "name": "duty_rosters",
+          "rows": 81
+        },
+        {
+          "hash": "392894125e65033f8b875e42b97ad4b5",
+          "name": "internship_activity_types",
+          "rows": 5
+        },
+        {
+          "hash": "cc99dadc9c5e975b7e36cf86e24fc950",
+          "name": "internship_assignments",
+          "rows": 540
+        },
+        {
+          "hash": "b09c170a499acb7e1e831dbba0b4c744",
+          "name": "internship_attendance_points",
+          "rows": 739
+        },
+        {
+          "hash": "e6d3e1d1c205c72af123c57358ac640b",
+          "name": "internship_cadet_reports",
+          "rows": 67
+        },
+        {
+          "hash": "2980961240f3b19dcd781c0a54f80c0d",
+          "name": "internship_cfsd_abm_executions",
+          "rows": 10
+        },
+        {
+          "hash": "2b75084a983e6c86fcc9f38e3425cf75",
+          "name": "internship_cfsd_abm_links",
+          "rows": 10
+        },
+        {
+          "hash": "906bd2261befb4dcb193088af363c9bc",
+          "name": "internship_cfsd_activities",
+          "rows": 1
+        },
+        {
+          "hash": "f1e56044f3f2b8591cbfd73397fe93f3",
+          "name": "internship_cfsd_t5_authorizations",
+          "rows": 1
+        },
+        {
+          "hash": "2b827a92c7a4df0c9558503fb3a4333e",
+          "name": "internship_cfsd_t5_historical_attestations",
+          "rows": 1
+        },
+        {
+          "hash": "73ffd0f89b620f4a4c210dfef9ac2217",
+          "name": "internship_cfsd_turns",
+          "rows": 5
+        },
+        {
+          "hash": "a21d3615f90e35baf0dafcd6262d8a69",
+          "name": "internship_evaluations",
+          "rows": 499
+        },
+        {
+          "hash": "e1e7b060ba0936073bda7754304ef3e5",
+          "name": "internship_execution_records",
+          "rows": 451
+        },
+        {
+          "hash": "60a37c182dd5db587ab7bbb932538f00",
+          "name": "internship_official_workload",
+          "rows": 400
+        },
+        {
+          "hash": "1b3f6ee5b1606a099d41c014843e334c",
+          "name": "internship_operation_plans",
+          "rows": 21
+        },
+        {
+          "hash": "4e4e84912717d4acf2b9e3e13eaf35f9",
+          "name": "internship_programs",
+          "rows": 1
+        },
+        {
+          "hash": "6f40b727aacac69a344bc4a5bc541f3e",
+          "name": "internship_resources",
+          "rows": 12
+        },
+        {
+          "hash": "226538ca0b181796520ae25e0382ffdd",
+          "name": "internship_score_conversions",
+          "rows": 382
+        },
+        {
+          "hash": "b4dcb962423b67143f4c136bfb5d3d9c",
+          "name": "internship_score_reviews",
+          "rows": 336
+        },
+        {
+          "hash": "1e87e4e4c1d22558ff78572c991eb268",
+          "name": "internship_shift_templates",
+          "rows": 18
+        },
+        {
+          "hash": "7666e8f23c4c7a76fa755f3e50be2350",
+          "name": "internship_shifts",
+          "rows": 483
+        },
+        {
+          "hash": "2f14ab4a19444b0aa91c4ee191d5b49d",
+          "name": "internship_sites",
+          "rows": 9
+        },
+        {
+          "hash": "f0e7ce87933dff707760fb182e5ea3e9",
+          "name": "schedule_assignments",
+          "rows": 132
+        },
+        {
+          "hash": "e96004688e63f08a892811d86b5a04a0",
+          "name": "schedule_documents",
+          "rows": 47
+        }
+      ],
+      "workload": [
+        {
+          "war_name": "RIVALDO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333301",
+          "excess_minutes": 0,
+          "student_number": 1,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9105,
+          "validated_minutes": 9387,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5733,
+          "missing_required_minutes": 5613
+        },
+        {
+          "war_name": "IAN LIMA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333302",
+          "excess_minutes": 0,
+          "student_number": 2,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "P. AMARAL",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333303",
+          "excess_minutes": 0,
+          "student_number": 3,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10080,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8704,
+          "validated_minutes": 8820,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6300,
+          "missing_required_minutes": 6180
+        },
+        {
+          "war_name": "V. MARTINS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333304",
+          "excess_minutes": 0,
+          "student_number": 4,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9650,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "SABRINA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333305",
+          "excess_minutes": 0,
+          "student_number": 5,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9390,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "CAXIAS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333306",
+          "excess_minutes": 0,
+          "student_number": 6,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9360,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8649,
+          "validated_minutes": 8820,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6300,
+          "missing_required_minutes": 6180
+        },
+        {
+          "war_name": "GABRIEL",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333307",
+          "excess_minutes": 0,
+          "student_number": 7,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "PABLO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333308",
+          "excess_minutes": 0,
+          "student_number": 8,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "CRISTINE",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333309",
+          "excess_minutes": 0,
+          "student_number": 9,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "GEOVAN",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333310",
+          "excess_minutes": 0,
+          "student_number": 10,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9360,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8425,
+          "validated_minutes": 8425,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6695,
+          "missing_required_minutes": 6575
+        },
+        {
+          "war_name": "GLEITON",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333311",
+          "excess_minutes": 0,
+          "student_number": 11,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10080,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9085,
+          "validated_minutes": 9323,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5797,
+          "missing_required_minutes": 5677
+        },
+        {
+          "war_name": "FERNANDES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333312",
+          "excess_minutes": 0,
+          "student_number": 12,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9633,
+          "validated_minutes": 9900,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5220,
+          "missing_required_minutes": 5100
+        },
+        {
+          "war_name": "GIOVANNA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333313",
+          "excess_minutes": 0,
+          "student_number": 13,
+          "target_minutes": 15120,
+          "assigned_shifts": 12,
+          "planned_minutes": 9120,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8460,
+          "validated_minutes": 8460,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6660,
+          "missing_required_minutes": 6540
+        },
+        {
+          "war_name": "ARIADNE",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333314",
+          "excess_minutes": 0,
+          "student_number": 14,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 11520,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 11188,
+          "validated_minutes": 10770,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4350,
+          "missing_required_minutes": 4230
+        },
+        {
+          "war_name": "CAMPOS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333315",
+          "excess_minutes": 0,
+          "student_number": 15,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10378,
+          "validated_minutes": 10440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4680,
+          "missing_required_minutes": 4560
+        },
+        {
+          "war_name": "DIAS JUNIOR",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333316",
+          "excess_minutes": 0,
+          "student_number": 16,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9667,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10552,
+          "validated_minutes": 9907,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5213,
+          "missing_required_minutes": 5093
+        },
+        {
+          "war_name": "SALES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333317",
+          "excess_minutes": 0,
+          "student_number": 17,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9120,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9662,
+          "validated_minutes": 9044,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6076,
+          "missing_required_minutes": 5956
+        },
+        {
+          "war_name": "SERRA DIAS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333318",
+          "excess_minutes": 0,
+          "student_number": 18,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10800,
+          "open_occurrences": 1,
+          "required_minutes": 15000,
+          "performed_minutes": 9623,
+          "validated_minutes": 9887,
+          "awaiting_homologation": 1,
+          "missing_target_minutes": 5233,
+          "missing_required_minutes": 5113
+        },
+        {
+          "war_name": "FREIRE",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333319",
+          "excess_minutes": 0,
+          "student_number": 19,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 11280,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9890,
+          "validated_minutes": 10247,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4873,
+          "missing_required_minutes": 4753
+        },
+        {
+          "war_name": "T. SANTOS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333320",
+          "excess_minutes": 0,
+          "student_number": 20,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10009,
+          "validated_minutes": 10157,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4963,
+          "missing_required_minutes": 4843
+        },
+        {
+          "war_name": "JOAO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333321",
+          "excess_minutes": 0,
+          "student_number": 21,
+          "target_minutes": 15120,
+          "assigned_shifts": 16,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10546,
+          "validated_minutes": 10080,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5040,
+          "missing_required_minutes": 4920
+        },
+        {
+          "war_name": "SAMILO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333322",
+          "excess_minutes": 0,
+          "student_number": 22,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 11040,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10841,
+          "validated_minutes": 10440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4680,
+          "missing_required_minutes": 4560
+        },
+        {
+          "war_name": "M. NASCIMENTO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333323",
+          "excess_minutes": 0,
+          "student_number": 23,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 11280,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9522,
+          "validated_minutes": 9440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5680,
+          "missing_required_minutes": 5560
+        },
+        {
+          "war_name": "ARTUR",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333324",
+          "excess_minutes": 0,
+          "student_number": 24,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10080,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8890,
+          "validated_minutes": 9355,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5765,
+          "missing_required_minutes": 5645
+        },
+        {
+          "war_name": "FREDSON",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333325",
+          "excess_minutes": 0,
+          "student_number": 25,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 11007,
+          "validated_minutes": 10440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4680,
+          "missing_required_minutes": 4560
+        },
+        {
+          "war_name": "SILVA NUNES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333326",
+          "excess_minutes": 0,
+          "student_number": 26,
+          "target_minutes": 15120,
+          "assigned_shifts": 12,
+          "planned_minutes": 9120,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8844,
+          "validated_minutes": 9180,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5940,
+          "missing_required_minutes": 5820
+        },
+        {
+          "war_name": "J. BORGES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333328",
+          "excess_minutes": 0,
+          "student_number": 28,
+          "target_minutes": 15120,
+          "assigned_shifts": 12,
+          "planned_minutes": 8160,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9273,
+          "validated_minutes": 7920,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 7200,
+          "missing_required_minutes": 7080
+        },
+        {
+          "war_name": "CAROLINA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333329",
+          "excess_minutes": 0,
+          "student_number": 29,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8111,
+          "validated_minutes": 8280,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6840,
+          "missing_required_minutes": 6720
+        },
+        {
+          "war_name": "JULIANA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333330",
+          "excess_minutes": 0,
+          "student_number": 30,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9900,
+          "validated_minutes": 9180,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5940,
+          "missing_required_minutes": 5820
+        },
+        {
+          "war_name": "HAMILTON",
+          "concluded": false,
+          "student_id": "711a0481-3a38-42e4-8aed-bec0cb22ef49",
+          "excess_minutes": 0,
+          "student_number": 31,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 8813,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8198,
+          "validated_minutes": 8226,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6894,
+          "missing_required_minutes": 6774
+        }
+      ]
+    },
+    "afterActivation": {
+      "checked_at": "2026-11-15 18:29:45.029631+00",
+      "table_hashes": [
+        {
+          "hash": "151948b43e4d6bd02103c99309dd79f1",
+          "name": "duty_assignments",
+          "rows": 263
+        },
+        {
+          "hash": "c41d837d547d754866df6d885bf6f68e",
+          "name": "duty_permanence_services",
+          "rows": 77
+        },
+        {
+          "hash": "65e84da46bd2cc4c054368831c12f0ed",
+          "name": "duty_rosters",
+          "rows": 81
+        },
+        {
+          "hash": "392894125e65033f8b875e42b97ad4b5",
+          "name": "internship_activity_types",
+          "rows": 5
+        },
+        {
+          "hash": "cc99dadc9c5e975b7e36cf86e24fc950",
+          "name": "internship_assignments",
+          "rows": 540
+        },
+        {
+          "hash": "b09c170a499acb7e1e831dbba0b4c744",
+          "name": "internship_attendance_points",
+          "rows": 739
+        },
+        {
+          "hash": "e6d3e1d1c205c72af123c57358ac640b",
+          "name": "internship_cadet_reports",
+          "rows": 67
+        },
+        {
+          "hash": "2980961240f3b19dcd781c0a54f80c0d",
+          "name": "internship_cfsd_abm_executions",
+          "rows": 10
+        },
+        {
+          "hash": "2b75084a983e6c86fcc9f38e3425cf75",
+          "name": "internship_cfsd_abm_links",
+          "rows": 10
+        },
+        {
+          "hash": "906bd2261befb4dcb193088af363c9bc",
+          "name": "internship_cfsd_activities",
+          "rows": 1
+        },
+        {
+          "hash": "f1e56044f3f2b8591cbfd73397fe93f3",
+          "name": "internship_cfsd_t5_authorizations",
+          "rows": 1
+        },
+        {
+          "hash": "2b827a92c7a4df0c9558503fb3a4333e",
+          "name": "internship_cfsd_t5_historical_attestations",
+          "rows": 1
+        },
+        {
+          "hash": "73ffd0f89b620f4a4c210dfef9ac2217",
+          "name": "internship_cfsd_turns",
+          "rows": 5
+        },
+        {
+          "hash": "a21d3615f90e35baf0dafcd6262d8a69",
+          "name": "internship_evaluations",
+          "rows": 499
+        },
+        {
+          "hash": "e1e7b060ba0936073bda7754304ef3e5",
+          "name": "internship_execution_records",
+          "rows": 451
+        },
+        {
+          "hash": "60a37c182dd5db587ab7bbb932538f00",
+          "name": "internship_official_workload",
+          "rows": 400
+        },
+        {
+          "hash": "1b3f6ee5b1606a099d41c014843e334c",
+          "name": "internship_operation_plans",
+          "rows": 21
+        },
+        {
+          "hash": "4e4e84912717d4acf2b9e3e13eaf35f9",
+          "name": "internship_programs",
+          "rows": 1
+        },
+        {
+          "hash": "6f40b727aacac69a344bc4a5bc541f3e",
+          "name": "internship_resources",
+          "rows": 12
+        },
+        {
+          "hash": "226538ca0b181796520ae25e0382ffdd",
+          "name": "internship_score_conversions",
+          "rows": 382
+        },
+        {
+          "hash": "b4dcb962423b67143f4c136bfb5d3d9c",
+          "name": "internship_score_reviews",
+          "rows": 336
+        },
+        {
+          "hash": "1e87e4e4c1d22558ff78572c991eb268",
+          "name": "internship_shift_templates",
+          "rows": 18
+        },
+        {
+          "hash": "7666e8f23c4c7a76fa755f3e50be2350",
+          "name": "internship_shifts",
+          "rows": 483
+        },
+        {
+          "hash": "2f14ab4a19444b0aa91c4ee191d5b49d",
+          "name": "internship_sites",
+          "rows": 9
+        },
+        {
+          "hash": "f0e7ce87933dff707760fb182e5ea3e9",
+          "name": "schedule_assignments",
+          "rows": 132
+        },
+        {
+          "hash": "e96004688e63f08a892811d86b5a04a0",
+          "name": "schedule_documents",
+          "rows": 47
+        }
+      ],
+      "workload": [
+        {
+          "war_name": "RIVALDO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333301",
+          "excess_minutes": 0,
+          "student_number": 1,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9105,
+          "validated_minutes": 9387,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5733,
+          "missing_required_minutes": 5613
+        },
+        {
+          "war_name": "IAN LIMA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333302",
+          "excess_minutes": 0,
+          "student_number": 2,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "P. AMARAL",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333303",
+          "excess_minutes": 0,
+          "student_number": 3,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10080,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8704,
+          "validated_minutes": 8820,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6300,
+          "missing_required_minutes": 6180
+        },
+        {
+          "war_name": "V. MARTINS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333304",
+          "excess_minutes": 0,
+          "student_number": 4,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9650,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "SABRINA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333305",
+          "excess_minutes": 0,
+          "student_number": 5,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9390,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "CAXIAS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333306",
+          "excess_minutes": 0,
+          "student_number": 6,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9360,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8649,
+          "validated_minutes": 8820,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6300,
+          "missing_required_minutes": 6180
+        },
+        {
+          "war_name": "GABRIEL",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333307",
+          "excess_minutes": 0,
+          "student_number": 7,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "PABLO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333308",
+          "excess_minutes": 0,
+          "student_number": 8,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "CRISTINE",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333309",
+          "excess_minutes": 0,
+          "student_number": 9,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "GEOVAN",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333310",
+          "excess_minutes": 0,
+          "student_number": 10,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9360,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8425,
+          "validated_minutes": 8425,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6695,
+          "missing_required_minutes": 6575
+        },
+        {
+          "war_name": "GLEITON",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333311",
+          "excess_minutes": 0,
+          "student_number": 11,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10080,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9085,
+          "validated_minutes": 9323,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5797,
+          "missing_required_minutes": 5677
+        },
+        {
+          "war_name": "FERNANDES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333312",
+          "excess_minutes": 0,
+          "student_number": 12,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9633,
+          "validated_minutes": 9900,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5220,
+          "missing_required_minutes": 5100
+        },
+        {
+          "war_name": "GIOVANNA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333313",
+          "excess_minutes": 0,
+          "student_number": 13,
+          "target_minutes": 15120,
+          "assigned_shifts": 12,
+          "planned_minutes": 9120,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8460,
+          "validated_minutes": 8460,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6660,
+          "missing_required_minutes": 6540
+        },
+        {
+          "war_name": "ARIADNE",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333314",
+          "excess_minutes": 0,
+          "student_number": 14,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 11520,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 11188,
+          "validated_minutes": 10770,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4350,
+          "missing_required_minutes": 4230
+        },
+        {
+          "war_name": "CAMPOS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333315",
+          "excess_minutes": 0,
+          "student_number": 15,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10378,
+          "validated_minutes": 10440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4680,
+          "missing_required_minutes": 4560
+        },
+        {
+          "war_name": "DIAS JUNIOR",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333316",
+          "excess_minutes": 0,
+          "student_number": 16,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9667,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10552,
+          "validated_minutes": 9907,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5213,
+          "missing_required_minutes": 5093
+        },
+        {
+          "war_name": "SALES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333317",
+          "excess_minutes": 0,
+          "student_number": 17,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9120,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9662,
+          "validated_minutes": 9044,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6076,
+          "missing_required_minutes": 5956
+        },
+        {
+          "war_name": "SERRA DIAS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333318",
+          "excess_minutes": 0,
+          "student_number": 18,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10800,
+          "open_occurrences": 1,
+          "required_minutes": 15000,
+          "performed_minutes": 9623,
+          "validated_minutes": 9887,
+          "awaiting_homologation": 1,
+          "missing_target_minutes": 5233,
+          "missing_required_minutes": 5113
+        },
+        {
+          "war_name": "FREIRE",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333319",
+          "excess_minutes": 0,
+          "student_number": 19,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 11280,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9890,
+          "validated_minutes": 10247,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4873,
+          "missing_required_minutes": 4753
+        },
+        {
+          "war_name": "T. SANTOS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333320",
+          "excess_minutes": 0,
+          "student_number": 20,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10009,
+          "validated_minutes": 10157,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4963,
+          "missing_required_minutes": 4843
+        },
+        {
+          "war_name": "JOAO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333321",
+          "excess_minutes": 0,
+          "student_number": 21,
+          "target_minutes": 15120,
+          "assigned_shifts": 16,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10546,
+          "validated_minutes": 10080,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5040,
+          "missing_required_minutes": 4920
+        },
+        {
+          "war_name": "SAMILO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333322",
+          "excess_minutes": 0,
+          "student_number": 22,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 11040,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10841,
+          "validated_minutes": 10440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4680,
+          "missing_required_minutes": 4560
+        },
+        {
+          "war_name": "M. NASCIMENTO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333323",
+          "excess_minutes": 0,
+          "student_number": 23,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 11280,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9522,
+          "validated_minutes": 9440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5680,
+          "missing_required_minutes": 5560
+        },
+        {
+          "war_name": "ARTUR",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333324",
+          "excess_minutes": 0,
+          "student_number": 24,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10080,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8890,
+          "validated_minutes": 9355,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5765,
+          "missing_required_minutes": 5645
+        },
+        {
+          "war_name": "FREDSON",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333325",
+          "excess_minutes": 0,
+          "student_number": 25,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 11007,
+          "validated_minutes": 10440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4680,
+          "missing_required_minutes": 4560
+        },
+        {
+          "war_name": "SILVA NUNES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333326",
+          "excess_minutes": 0,
+          "student_number": 26,
+          "target_minutes": 15120,
+          "assigned_shifts": 12,
+          "planned_minutes": 9120,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8844,
+          "validated_minutes": 9180,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5940,
+          "missing_required_minutes": 5820
+        },
+        {
+          "war_name": "J. BORGES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333328",
+          "excess_minutes": 0,
+          "student_number": 28,
+          "target_minutes": 15120,
+          "assigned_shifts": 12,
+          "planned_minutes": 8160,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9273,
+          "validated_minutes": 7920,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 7200,
+          "missing_required_minutes": 7080
+        },
+        {
+          "war_name": "CAROLINA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333329",
+          "excess_minutes": 0,
+          "student_number": 29,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8111,
+          "validated_minutes": 8280,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6840,
+          "missing_required_minutes": 6720
+        },
+        {
+          "war_name": "JULIANA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333330",
+          "excess_minutes": 0,
+          "student_number": 30,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9900,
+          "validated_minutes": 9180,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5940,
+          "missing_required_minutes": 5820
+        },
+        {
+          "war_name": "HAMILTON",
+          "concluded": false,
+          "student_id": "711a0481-3a38-42e4-8aed-bec0cb22ef49",
+          "excess_minutes": 0,
+          "student_number": 31,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 8813,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8198,
+          "validated_minutes": 8226,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6894,
+          "missing_required_minutes": 6774
+        }
+      ]
+    },
+    "afterBrowserPreview": {
+      "checked_at": "2026-11-15 18:34:32.388861+00",
+      "table_hashes": [
+        {
+          "hash": "151948b43e4d6bd02103c99309dd79f1",
+          "name": "duty_assignments",
+          "rows": 263
+        },
+        {
+          "hash": "c41d837d547d754866df6d885bf6f68e",
+          "name": "duty_permanence_services",
+          "rows": 77
+        },
+        {
+          "hash": "65e84da46bd2cc4c054368831c12f0ed",
+          "name": "duty_rosters",
+          "rows": 81
+        },
+        {
+          "hash": "392894125e65033f8b875e42b97ad4b5",
+          "name": "internship_activity_types",
+          "rows": 5
+        },
+        {
+          "hash": "cc99dadc9c5e975b7e36cf86e24fc950",
+          "name": "internship_assignments",
+          "rows": 540
+        },
+        {
+          "hash": "b09c170a499acb7e1e831dbba0b4c744",
+          "name": "internship_attendance_points",
+          "rows": 739
+        },
+        {
+          "hash": "e6d3e1d1c205c72af123c57358ac640b",
+          "name": "internship_cadet_reports",
+          "rows": 67
+        },
+        {
+          "hash": "2980961240f3b19dcd781c0a54f80c0d",
+          "name": "internship_cfsd_abm_executions",
+          "rows": 10
+        },
+        {
+          "hash": "2b75084a983e6c86fcc9f38e3425cf75",
+          "name": "internship_cfsd_abm_links",
+          "rows": 10
+        },
+        {
+          "hash": "906bd2261befb4dcb193088af363c9bc",
+          "name": "internship_cfsd_activities",
+          "rows": 1
+        },
+        {
+          "hash": "f1e56044f3f2b8591cbfd73397fe93f3",
+          "name": "internship_cfsd_t5_authorizations",
+          "rows": 1
+        },
+        {
+          "hash": "2b827a92c7a4df0c9558503fb3a4333e",
+          "name": "internship_cfsd_t5_historical_attestations",
+          "rows": 1
+        },
+        {
+          "hash": "73ffd0f89b620f4a4c210dfef9ac2217",
+          "name": "internship_cfsd_turns",
+          "rows": 5
+        },
+        {
+          "hash": "a21d3615f90e35baf0dafcd6262d8a69",
+          "name": "internship_evaluations",
+          "rows": 499
+        },
+        {
+          "hash": "e1e7b060ba0936073bda7754304ef3e5",
+          "name": "internship_execution_records",
+          "rows": 451
+        },
+        {
+          "hash": "60a37c182dd5db587ab7bbb932538f00",
+          "name": "internship_official_workload",
+          "rows": 400
+        },
+        {
+          "hash": "1b3f6ee5b1606a099d41c014843e334c",
+          "name": "internship_operation_plans",
+          "rows": 21
+        },
+        {
+          "hash": "4e4e84912717d4acf2b9e3e13eaf35f9",
+          "name": "internship_programs",
+          "rows": 1
+        },
+        {
+          "hash": "6f40b727aacac69a344bc4a5bc541f3e",
+          "name": "internship_resources",
+          "rows": 12
+        },
+        {
+          "hash": "226538ca0b181796520ae25e0382ffdd",
+          "name": "internship_score_conversions",
+          "rows": 382
+        },
+        {
+          "hash": "b4dcb962423b67143f4c136bfb5d3d9c",
+          "name": "internship_score_reviews",
+          "rows": 336
+        },
+        {
+          "hash": "1e87e4e4c1d22558ff78572c991eb268",
+          "name": "internship_shift_templates",
+          "rows": 18
+        },
+        {
+          "hash": "7666e8f23c4c7a76fa755f3e50be2350",
+          "name": "internship_shifts",
+          "rows": 483
+        },
+        {
+          "hash": "2f14ab4a19444b0aa91c4ee191d5b49d",
+          "name": "internship_sites",
+          "rows": 9
+        },
+        {
+          "hash": "f0e7ce87933dff707760fb182e5ea3e9",
+          "name": "schedule_assignments",
+          "rows": 132
+        },
+        {
+          "hash": "e96004688e63f08a892811d86b5a04a0",
+          "name": "schedule_documents",
+          "rows": 47
+        }
+      ],
+      "workload": [
+        {
+          "war_name": "RIVALDO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333301",
+          "excess_minutes": 0,
+          "student_number": 1,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9105,
+          "validated_minutes": 9387,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5733,
+          "missing_required_minutes": 5613
+        },
+        {
+          "war_name": "IAN LIMA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333302",
+          "excess_minutes": 0,
+          "student_number": 2,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "P. AMARAL",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333303",
+          "excess_minutes": 0,
+          "student_number": 3,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10080,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8704,
+          "validated_minutes": 8820,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6300,
+          "missing_required_minutes": 6180
+        },
+        {
+          "war_name": "V. MARTINS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333304",
+          "excess_minutes": 0,
+          "student_number": 4,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9650,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "SABRINA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333305",
+          "excess_minutes": 0,
+          "student_number": 5,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9390,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "CAXIAS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333306",
+          "excess_minutes": 0,
+          "student_number": 6,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9360,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8649,
+          "validated_minutes": 8820,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6300,
+          "missing_required_minutes": 6180
+        },
+        {
+          "war_name": "GABRIEL",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333307",
+          "excess_minutes": 0,
+          "student_number": 7,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "PABLO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333308",
+          "excess_minutes": 0,
+          "student_number": 8,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "CRISTINE",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333309",
+          "excess_minutes": 0,
+          "student_number": 9,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9720,
+          "validated_minutes": 9720,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5400,
+          "missing_required_minutes": 5280
+        },
+        {
+          "war_name": "GEOVAN",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333310",
+          "excess_minutes": 0,
+          "student_number": 10,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9360,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8425,
+          "validated_minutes": 8425,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6695,
+          "missing_required_minutes": 6575
+        },
+        {
+          "war_name": "GLEITON",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333311",
+          "excess_minutes": 0,
+          "student_number": 11,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10080,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9085,
+          "validated_minutes": 9323,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5797,
+          "missing_required_minutes": 5677
+        },
+        {
+          "war_name": "FERNANDES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333312",
+          "excess_minutes": 0,
+          "student_number": 12,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9633,
+          "validated_minutes": 9900,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5220,
+          "missing_required_minutes": 5100
+        },
+        {
+          "war_name": "GIOVANNA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333313",
+          "excess_minutes": 0,
+          "student_number": 13,
+          "target_minutes": 15120,
+          "assigned_shifts": 12,
+          "planned_minutes": 9120,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8460,
+          "validated_minutes": 8460,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6660,
+          "missing_required_minutes": 6540
+        },
+        {
+          "war_name": "ARIADNE",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333314",
+          "excess_minutes": 0,
+          "student_number": 14,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 11520,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 11188,
+          "validated_minutes": 10770,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4350,
+          "missing_required_minutes": 4230
+        },
+        {
+          "war_name": "CAMPOS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333315",
+          "excess_minutes": 0,
+          "student_number": 15,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10378,
+          "validated_minutes": 10440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4680,
+          "missing_required_minutes": 4560
+        },
+        {
+          "war_name": "DIAS JUNIOR",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333316",
+          "excess_minutes": 0,
+          "student_number": 16,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9667,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10552,
+          "validated_minutes": 9907,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5213,
+          "missing_required_minutes": 5093
+        },
+        {
+          "war_name": "SALES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333317",
+          "excess_minutes": 0,
+          "student_number": 17,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 9120,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9662,
+          "validated_minutes": 9044,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6076,
+          "missing_required_minutes": 5956
+        },
+        {
+          "war_name": "SERRA DIAS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333318",
+          "excess_minutes": 0,
+          "student_number": 18,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10800,
+          "open_occurrences": 1,
+          "required_minutes": 15000,
+          "performed_minutes": 9623,
+          "validated_minutes": 9887,
+          "awaiting_homologation": 1,
+          "missing_target_minutes": 5233,
+          "missing_required_minutes": 5113
+        },
+        {
+          "war_name": "FREIRE",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333319",
+          "excess_minutes": 0,
+          "student_number": 19,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 11280,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9890,
+          "validated_minutes": 10247,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4873,
+          "missing_required_minutes": 4753
+        },
+        {
+          "war_name": "T. SANTOS",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333320",
+          "excess_minutes": 0,
+          "student_number": 20,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10009,
+          "validated_minutes": 10157,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4963,
+          "missing_required_minutes": 4843
+        },
+        {
+          "war_name": "JOAO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333321",
+          "excess_minutes": 0,
+          "student_number": 21,
+          "target_minutes": 15120,
+          "assigned_shifts": 16,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10546,
+          "validated_minutes": 10080,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5040,
+          "missing_required_minutes": 4920
+        },
+        {
+          "war_name": "SAMILO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333322",
+          "excess_minutes": 0,
+          "student_number": 22,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 11040,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 10841,
+          "validated_minutes": 10440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4680,
+          "missing_required_minutes": 4560
+        },
+        {
+          "war_name": "M. NASCIMENTO",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333323",
+          "excess_minutes": 0,
+          "student_number": 23,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 11280,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9522,
+          "validated_minutes": 9440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5680,
+          "missing_required_minutes": 5560
+        },
+        {
+          "war_name": "ARTUR",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333324",
+          "excess_minutes": 0,
+          "student_number": 24,
+          "target_minutes": 15120,
+          "assigned_shifts": 14,
+          "planned_minutes": 10080,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8890,
+          "validated_minutes": 9355,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5765,
+          "missing_required_minutes": 5645
+        },
+        {
+          "war_name": "FREDSON",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333325",
+          "excess_minutes": 0,
+          "student_number": 25,
+          "target_minutes": 15120,
+          "assigned_shifts": 15,
+          "planned_minutes": 10320,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 11007,
+          "validated_minutes": 10440,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 4680,
+          "missing_required_minutes": 4560
+        },
+        {
+          "war_name": "SILVA NUNES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333326",
+          "excess_minutes": 0,
+          "student_number": 26,
+          "target_minutes": 15120,
+          "assigned_shifts": 12,
+          "planned_minutes": 9120,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8844,
+          "validated_minutes": 9180,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5940,
+          "missing_required_minutes": 5820
+        },
+        {
+          "war_name": "J. BORGES",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333328",
+          "excess_minutes": 0,
+          "student_number": 28,
+          "target_minutes": 15120,
+          "assigned_shifts": 12,
+          "planned_minutes": 8160,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9273,
+          "validated_minutes": 7920,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 7200,
+          "missing_required_minutes": 7080
+        },
+        {
+          "war_name": "CAROLINA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333329",
+          "excess_minutes": 0,
+          "student_number": 29,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 9600,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8111,
+          "validated_minutes": 8280,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6840,
+          "missing_required_minutes": 6720
+        },
+        {
+          "war_name": "JULIANA",
+          "concluded": false,
+          "student_id": "33333333-3333-3333-3333-333333333330",
+          "excess_minutes": 0,
+          "student_number": 30,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 10560,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 9900,
+          "validated_minutes": 9180,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 5940,
+          "missing_required_minutes": 5820
+        },
+        {
+          "war_name": "HAMILTON",
+          "concluded": false,
+          "student_id": "711a0481-3a38-42e4-8aed-bec0cb22ef49",
+          "excess_minutes": 0,
+          "student_number": 31,
+          "target_minutes": 15120,
+          "assigned_shifts": 13,
+          "planned_minutes": 8813,
+          "open_occurrences": 0,
+          "required_minutes": 15000,
+          "performed_minutes": 8198,
+          "validated_minutes": 8226,
+          "awaiting_homologation": 0,
+          "missing_target_minutes": 6894,
+          "missing_required_minutes": 6774
+        }
+      ]
+    },
+    "tablesMatched": 26,
+    "cadetBalancesMatched": 30,
+    "priorFunctionHashesBefore": [
+      {
+        "proname": "internship_check_assignment",
+        "proargtypes": "2950 2950 2950 25",
+        "hash": "1230873eefb1dc73082b16274a0e352e"
+      },
+      {
+        "proname": "internship_guard_assignment",
+        "proargtypes": "",
+        "hash": "a89506ecd21e1f1d181d82c81315429b"
+      },
+      {
+        "proname": "internship_guard_execution",
+        "proargtypes": "",
+        "hash": "bc2bc16f30a9551d6d8c28776a0b9053"
+      },
+      {
+        "proname": "internship_guard_shift",
+        "proargtypes": "",
+        "hash": "3ee37c2be9f82fa82184957b00dbb67e"
+      },
+      {
+        "proname": "internship_publish_week",
+        "proargtypes": "2950 1082 2950 3802",
+        "hash": "de299f094115becae8272521104c8f41"
+      },
+      {
+        "proname": "internship_review_and_homologate",
+        "proargtypes": "2950 2950 25 25 16 25 25 1184 1184 23 25 25 16 25",
+        "hash": "1cd94428848423aee0940eaf8e2ffa85"
+      }
+    ],
+    "priorFunctionHashesAfter": [
+      {
+        "proname": "internship_check_assignment",
+        "proargtypes": "2950 2950 2950 25",
+        "hash": "1230873eefb1dc73082b16274a0e352e"
+      },
+      {
+        "proname": "internship_guard_assignment",
+        "proargtypes": "",
+        "hash": "a89506ecd21e1f1d181d82c81315429b"
+      },
+      {
+        "proname": "internship_guard_execution",
+        "proargtypes": "",
+        "hash": "bc2bc16f30a9551d6d8c28776a0b9053"
+      },
+      {
+        "proname": "internship_guard_shift",
+        "proargtypes": "",
+        "hash": "3ee37c2be9f82fa82184957b00dbb67e"
+      },
+      {
+        "proname": "internship_publish_week",
+        "proargtypes": "2950 1082 2950 3802",
+        "hash": "de299f094115becae8272521104c8f41"
+      },
+      {
+        "proname": "internship_review_and_homologate",
+        "proargtypes": "2950 2950 25 25 16 25 25 1184 1184 23 25 25 16 25",
+        "hash": "1cd94428848423aee0940eaf8e2ffa85"
+      }
+    ],
+    "officialMinutes": 284448,
+    "officialAssignments": 400,
+    "duplicateCredits": 0,
+    "newExecutionRecords": 0,
+    "newSchedules": 0
+  },
+  "production": {
+    "checked_at": "2026-11-15 18:29:49.730967+00",
+    "planning_state": {
+      "asOf": "2026-11-15T18:29:49.730967+00:00",
+      "beachRule": {
+        "effectiveOn": "2026-11-15",
+        "mobilizationMinutes": 30,
+        "demobilizationMinutes": 30
+      },
+      "fingerprint": "8b72989de307783e0d0cd79a7e79a1840412b5b16d6aa42f227a97d9ae6d2287",
+      "modalityLimits": [
+        {
+          "endsOn": null,
+          "startsOn": "2026-11-15",
+          "studentId": "33333333-3333-3333-3333-333333333328",
+          "blockedSiteTypes": [
+            "gbm"
+          ],
+          "blockedActivityCodes": [
+            "usb",
+            "ar"
+          ],
+          "priorityActivityCodes": [
+            "guarda_vida"
+          ]
+        }
+      ]
+    },
+    "official_minutes": 284448,
+    "duplicate_assignments": 0,
+    "j_future": null,
+    "todays_points": [
+      {
+        "point_type": "entrada",
+        "student_id": "33333333-3333-3333-3333-333333333311",
+        "recorded_at": "2026-11-15T16:19:29.714219+00:00",
+        "activity_code": "guarda_vida"
+      },
+      {
+        "point_type": "entrada",
+        "student_id": "33333333-3333-3333-3333-333333333330",
+        "recorded_at": "2026-11-15T16:22:58.913103+00:00",
+        "activity_code": "ar"
+      },
+      {
+        "point_type": "entrada",
+        "student_id": "33333333-3333-3333-3333-333333333310",
+        "recorded_at": "2026-11-15T16:24:55.733964+00:00",
+        "activity_code": "usb"
+      },
+      {
+        "point_type": "entrada",
+        "student_id": "33333333-3333-3333-3333-333333333323",
+        "recorded_at": "2026-11-15T16:25:27.999617+00:00",
+        "activity_code": "usb"
+      },
+      {
+        "point_type": "entrada",
+        "student_id": "33333333-3333-3333-3333-333333333303",
+        "recorded_at": "2026-11-15T16:25:46.153677+00:00",
+        "activity_code": "ar"
+      },
+      {
+        "point_type": "entrada",
+        "student_id": "711a0481-3a38-42e4-8aed-bec0cb22ef49",
+        "recorded_at": "2026-11-15T16:26:22.372432+00:00",
+        "activity_code": "guarda_vida"
+      },
+      {
+        "point_type": "entrada",
+        "student_id": "33333333-3333-3333-3333-333333333328",
+        "recorded_at": "2026-11-15T16:27:39.061352+00:00",
+        "activity_code": "guarda_vida"
+      },
+      {
+        "point_type": "entrada",
+        "student_id": "33333333-3333-3333-3333-333333333324",
+        "recorded_at": "2026-11-15T16:28:53.182434+00:00",
+        "activity_code": "guarda_vida"
+      },
+      {
+        "point_type": "entrada",
+        "student_id": "33333333-3333-3333-3333-333333333312",
+        "recorded_at": "2026-11-15T16:30:12.512322+00:00",
+        "activity_code": "usb"
+      },
+      {
+        "point_type": "entrada",
+        "student_id": "33333333-3333-3333-3333-333333333329",
+        "recorded_at": "2026-11-15T16:33:06.689823+00:00",
+        "activity_code": "ar"
+      },
+      {
+        "point_type": "entrada",
+        "student_id": "33333333-3333-3333-3333-333333333314",
+        "recorded_at": "2026-11-15T16:33:26.429378+00:00",
+        "activity_code": "guarda_vida"
+      }
+    ]
+  },
+  "browserPreview": {
+    "week": "2026-11-16/2026-11-22",
+    "slots": 58,
+    "filledWithoutBlocks": 58,
+    "initialRangeMinutes": 2850,
+    "projectedRangeMinutes": 2940,
+    "jborges": {
+      "beachDate": "2026-11-21",
+      "site": "Perpétuo Socorro",
+      "operational": "10:00–18:00",
+      "projectedMinutes": 540,
+      "approvedBefore": 7920,
+      "nominalCurrentReservation": 480,
+      "projectedIncludingNewBeach": 8940,
+      "gbmOptionsBlocked": true
+    },
+    "screenshot": "docs/evidencias/previa-praia-j-borges-2026-11-15.png",
+    "published": false,
+    "noPublishButtonInGeneralPreview": true
+  },
+  "todayLatest": {
+    "checked_at": "2026-11-15 18:28:11.36566+00",
+    "entries": [
+      {
+        "code": "guarda_vida",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:33:26.429378+00:00",
+        "war_name": "ARIADNE"
+      },
+      {
+        "code": "guarda_vida",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:28:53.182434+00:00",
+        "war_name": "ARTUR"
+      },
+      {
+        "code": "ar",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:33:06.689823+00:00",
+        "war_name": "CAROLINA"
+      },
+      {
+        "code": "usb",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:30:12.512322+00:00",
+        "war_name": "FERNANDES"
+      },
+      {
+        "code": "usb",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:24:55.733964+00:00",
+        "war_name": "GEOVAN"
+      },
+      {
+        "code": "guarda_vida",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:19:29.714219+00:00",
+        "war_name": "GLEITON"
+      },
+      {
+        "code": "guarda_vida",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:26:22.372432+00:00",
+        "war_name": "HAMILTON"
+      },
+      {
+        "code": "guarda_vida",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:27:39.061352+00:00",
+        "war_name": "J. BORGES"
+      },
+      {
+        "code": "ar",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:22:58.913103+00:00",
+        "war_name": "JULIANA"
+      },
+      {
+        "code": "usb",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:25:27.999617+00:00",
+        "war_name": "M. NASCIMENTO"
+      },
+      {
+        "code": "ar",
+        "exit_at": null,
+        "entry_at": "2026-11-15T16:25:46.153677+00:00",
+        "war_name": "P. AMARAL"
+      }
+    ]
+  },
+  "capacity": {
+    "deadline": "2026-12-13",
+    "futureBeachOpportunitiesUpperBound": 4,
+    "futureBeachMinutesUpperBound": 2160,
+    "approvedNow": 7920,
+    "afterFourBeachesBeforeTodaysPartial": 10080,
+    "requiredMinutes": 15000,
+    "restHours": 24,
+    "requiresCompatibleAuthorizedOpportunitiesOrDeadlineReview": true
+  },
+  "securityReview": {
+    "differences": [
+      {
+        "name": "rls_enabled_no_policy",
+        "before": 2,
+        "after": 2,
+        "added": [],
+        "removed": []
+      },
+      {
+        "name": "security_definer_view",
+        "before": 3,
+        "after": 3,
+        "added": [],
+        "removed": []
+      },
+      {
+        "name": "function_search_path_mutable",
+        "before": 9,
+        "after": 9,
+        "added": [],
+        "removed": []
+      },
+      {
+        "name": "anon_security_definer_function_executable",
+        "before": 29,
+        "after": 29,
+        "added": [],
+        "removed": []
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "before": 155,
+        "after": 156,
+        "added": [
+          {
+            "name": "internship_planning_state",
+            "schema": "public",
+            "language": "plpgsql",
+            "arguments": "p_program_id uuid",
+            "security_definer": true
+          },
+          {
+            "name": "internship_publish_week_checked",
+            "schema": "public",
+            "language": "plpgsql",
+            "arguments": "p_program_id uuid, p_week_start date, p_request_id uuid, p_lines jsonb, p_expected_fingerprint text",
+            "security_definer": true
+          }
+        ],
+        "removed": [
+          {
+            "name": "internship_publish_week",
+            "schema": "public",
+            "language": "plpgsql",
+            "arguments": "p_program_id uuid, p_week_start date, p_request_id uuid, p_lines jsonb",
+            "security_definer": true
+          }
+        ]
+      },
+      {
+        "name": "auth_leaked_password_protection",
+        "before": 1,
+        "after": 1,
+        "added": [],
+        "removed": []
+      }
+    ],
+    "note": "Authenticated definer lint: two new guarded APIs replace direct access to the original weekly publisher; same six categories. Anonymous grants unchanged. No new mutable search path or RLS-without-policy finding."
+  },
+  "releaseManifest": [
+    {
+      "path": "src/modules/internship-management/domain/calendarDay.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/domain/calendarDay.ts",
+      "before": null,
+      "after": "dc507c099334ad3d0bdf917bd303393d0761d4e2231ff074424ebe749c788f3d",
+      "diffLines": 20
+    },
+    {
+      "path": "src/modules/internship-management/domain/planningCredit.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/domain/planningCredit.ts",
+      "before": null,
+      "after": "d647d33ce6398e60af927100ec9a29cda6f075f02ff8f9a0bdc451c861b14204",
+      "diffLines": 41
+    },
+    {
+      "path": "src/modules/internship-management/domain/planningCredit.test.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/domain/planningCredit.test.ts",
+      "before": null,
+      "after": "35ca04706c49c421ba01d4910d630bd35eb9c9663d67cb462f20ef6a1e954f6f",
+      "diffLines": 41
+    },
+    {
+      "path": "src/modules/internship-management/domain/modalityLimits.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/domain/modalityLimits.ts",
+      "before": null,
+      "after": "ce9fad70220a0364478c9ffbd1880c622e23496cbeceb4ec58485adf81b65573",
+      "diffLines": 28
+    },
+    {
+      "path": "src/modules/internship-management/domain/modalityLimits.test.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/domain/modalityLimits.test.ts",
+      "before": null,
+      "after": "638675a45415ecc4ed2d4798eaa52a5934945bd111179058fb76a55804e43d09",
+      "diffLines": 36
+    },
+    {
+      "path": "src/modules/internship-management/domain/rotation.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/domain/rotation.ts",
+      "before": "3da20507cd4e68392e514484ff6c69f8fcc11f0b6e8cfbe9817fc8c36463abb3",
+      "after": "bf8ae737ee8d6519bc369d9b5eea198bcf0b4392bf4dc33233e1b168a3994206",
+      "diffLines": 97
+    },
+    {
+      "path": "src/modules/internship-management/domain/weeklyPlanning.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/domain/weeklyPlanning.ts",
+      "before": "f0be45061e7f52c0ce44592ba17d22ce56a0f3f182fdd60f4bac6e9b295a1419",
+      "after": "db66f35aff6535a0777c26343ec7431d850f61226d36fafa57e8c087bee20318",
+      "diffLines": 86
+    },
+    {
+      "path": "src/modules/internship-management/domain/weeklyBalance.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/domain/weeklyBalance.ts",
+      "before": "572288cc543757648c3316c3865a4b368982e2b5e10d81f84221c34f0f37b8be",
+      "after": "7f75ec58b25565b6a6984e8fbbc7ec91695b5247a1a5fd2708605837b647498d",
+      "diffLines": 30
+    },
+    {
+      "path": "src/modules/internship-management/domain/weeklyWeekendBalance.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/domain/weeklyWeekendBalance.ts",
+      "before": "2f25d09e05921cab7c33fce85a64149f224329dc21e145d512d95895993574cc",
+      "after": "b56f8c9ad2eb0dabe74ee60d74e8e95631cc4f86066199affe1bc0d84c4588f7",
+      "diffLines": 16
+    },
+    {
+      "path": "src/modules/internship-management/domain/generalPreview.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/domain/generalPreview.ts",
+      "before": "0cc48381c556081f52335656d0a45f9f8c8164972b939ce1ed5b058ef83a3398",
+      "after": "b8b785296bda4c497069df4ba6c7d023edc04c9fe908a04f7842c8daf5e1b7ee",
+      "diffLines": 22
+    },
+    {
+      "path": "src/modules/internship-management/infrastructure/planningState.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/infrastructure/planningState.ts",
+      "before": null,
+      "after": "76de3bdb14b573bdd2df3f7249dbcb0f9554832ce14f2fde41d47f26d1037071",
+      "diffLines": 26
+    },
+    {
+      "path": "src/modules/internship-management/infrastructure/planningState.test.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/infrastructure/planningState.test.ts",
+      "before": null,
+      "after": "fc47b0b6141d4a100759423926bfbe756e21e7b0176bf6db9817ce8d535c3572",
+      "diffLines": 14
+    },
+    {
+      "path": "src/modules/internship-management/infrastructure/weeklyContext.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/infrastructure/weeklyContext.ts",
+      "before": "797ded91f837a1b65f56aad1a97d35282cdb0a0c65970d5e3f460b5ac060237b",
+      "after": "fe11dc13b2ac6984f24ab045a6df626de05cc52eb0884d034ba94ade4d9b8876",
+      "diffLines": 55
+    },
+    {
+      "path": "src/modules/internship-management/infrastructure/weeklyContext.test.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/infrastructure/weeklyContext.test.ts",
+      "before": "485797865be2ea5d180e9b8d73ac002c6fe142107256a61b81afb3f9426f967c",
+      "after": "6d2d70cd9657019bd4341c8e13d2c330156a3c21f3ecf9dd52a4993c28811801",
+      "diffLines": 124
+    },
+    {
+      "path": "src/modules/internship-management/presentation/rotationActions.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/presentation/rotationActions.ts",
+      "before": "64dd0d461d636970771842c052dc0bbd54ef020b7d1d5d43872c52dab78247dd",
+      "after": "2711f253cbc81f01b805608eacf9a5ce9ae73f52e125cae93688a3ceede95760",
+      "diffLines": 47
+    },
+    {
+      "path": "src/modules/internship-management/presentation/rotationActions.test.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/presentation/rotationActions.test.ts",
+      "before": "d50f9f495584a0441721107eca1a969aba485b79de8cde7611f71f0b2e91f30e",
+      "after": "0297fcdc41530dd4764f3f9b8d4698530145c4a46a5147f3893e520623ead37f",
+      "diffLines": 10
+    },
+    {
+      "path": "src/modules/internship-management/presentation/weeklyActions.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/presentation/weeklyActions.ts",
+      "before": "af07d583a4a01be9930f5d8acd714ff68760e19e9a511c4811e366a6b5809ff2",
+      "after": "9ac974687da5924bebe45c783ffc35710809bc97897aa6d4181eef0a1a3ea7a1",
+      "diffLines": 51
+    },
+    {
+      "path": "src/modules/internship-management/presentation/weeklyActions.test.ts",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/presentation/weeklyActions.test.ts",
+      "before": "0da1e11e663399155f17637d4aa488720460af50da8eaa0df05040f9829e1d18",
+      "after": "cc3779de9b171256c927a723dbde174d8b88e29caa8b670077799829c727b279",
+      "diffLines": 82
+    },
+    {
+      "path": "src/modules/internship-management/presentation/WeeklyPlanningForm.tsx",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/presentation/WeeklyPlanningForm.tsx",
+      "before": "9b34d01971378f95274b67294fd5d591d6e3c5ae712a367ccea3b5f32b1a3d0f",
+      "after": "6fc7a6ee6df1082fd9eb4268067d1603300a281216993cefefe423d88122ac38",
+      "diffLines": 60
+    },
+    {
+      "path": "src/modules/internship-management/presentation/WeeklyPlanningForm.test.tsx",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/presentation/WeeklyPlanningForm.test.tsx",
+      "before": "cbfea3a9a316e0aefc82004f25f0207f7971efbe8d13ce44d52ea88d5dbb9776",
+      "after": "f6c1cfbc9e6829040488f4090ead7d6be2a4e7e4eec3c70d21a05008d94a0fe2",
+      "diffLines": 35
+    },
+    {
+      "path": "src/modules/internship-management/presentation/RotationSummary.tsx",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/presentation/RotationSummary.tsx",
+      "before": "fd2ca1fdb763fe32029a06c13eb4a01bbe3e1b5a1e54bbc3ef0c89b35eaa7e9c",
+      "after": "1653b24a3a8b43f0fa390522557aba7ee3f1e54ce234d4291fe341c95bcd286c",
+      "diffLines": 10
+    },
+    {
+      "path": "src/modules/internship-management/presentation/GeneralPreviewSummary.tsx",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/src/modules/internship-management/presentation/GeneralPreviewSummary.tsx",
+      "before": "babd77d7a539015191f3fb21f7a52e28d8ff7219caf9eaa5580d8e9b9b066a9e",
+      "after": "c3690473d100780fe60b291128c2d2f79331b2cfbff6076242de1b73c1e27645",
+      "diffLines": 15
+    },
+    {
+      "path": "supabase/migrations/20261115175633_internship_planning_projection_freshness.sql",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/supabase/migrations/20261115175633_internship_planning_projection_freshness.sql",
+      "before": null,
+      "after": "360a7df5a8c68c56f108c36f449688e66e1f640c59c0dce25566342bcb7c90bd",
+      "diffLines": 261
+    },
+    {
+      "path": "scripts/test-internship-planning-db.mjs",
+      "source": "/Users/elton.amador/projetos/CFO_Alunos/scripts/test-internship-planning-db.mjs",
+      "before": null,
+      "after": "84b44714e8c3d36ebdb0e77256053f7033bd88a2c204c61fb7eb9e803cd3014f",
+      "diffLines": 233
+    },
+    {
+      "path": "src/lib/supabase/types.ts",
+      "source": "narrow patch on verified production type wrapper",
+      "before": "1ce0d55828df48a226835c368c57ba04d68491e89db40408546aef67916f4440",
+      "after": "17dc7f3c0d03032533dafc642f29eab68b2d9ae539ed1769d51c93a17771f1ed",
+      "diffLines": 22
+    }
+  ],
+  "sourceVerification": {
+    "sourceFiles": 1046,
+    "matched": 1046,
+    "mismatches": 0
+  }
+}

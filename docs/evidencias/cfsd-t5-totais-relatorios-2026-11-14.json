@@ -1,0 +1,245 @@
+{
+  "checkedAtUtc": "2026-11-15 01:34:03.474502+00",
+  "checkedAtBelem": "14/11/2026, 22h34",
+  "mode": "read_only",
+  "databaseWrites": 0,
+  "projectId": "waspsdnnxbpdwnyeqtxb",
+  "programId": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+  "activityId": "f33a4233-a392-425d-a00d-d7c1594323b2",
+  "definition": "Total de estágio = minutos curriculares homologados vigentes na consulta de carga da Coordenação. Liderança T5 já integra esse total; reservas e ocupação ABM não são somadas novamente.",
+  "minimumMinutes": 15000,
+  "totals18": [
+    {
+      "number": 3,
+      "name": "P. AMARAL",
+      "studentId": "33333333-3333-3333-3333-333333333303",
+      "beforeMinutes": 7920,
+      "leadershipMinutes": 720,
+      "totalMinutes": 8640,
+      "missingMinutes": 6360,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 4,
+      "name": "V. MARTINS",
+      "studentId": "33333333-3333-3333-3333-333333333304",
+      "beforeMinutes": 8880,
+      "leadershipMinutes": 720,
+      "totalMinutes": 9600,
+      "missingMinutes": 5400,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 7,
+      "name": "GABRIEL",
+      "studentId": "33333333-3333-3333-3333-333333333307",
+      "beforeMinutes": 9000,
+      "leadershipMinutes": 720,
+      "totalMinutes": 9720,
+      "missingMinutes": 5280,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 8,
+      "name": "PABLO",
+      "studentId": "33333333-3333-3333-3333-333333333308",
+      "beforeMinutes": 8880,
+      "leadershipMinutes": 720,
+      "totalMinutes": 9600,
+      "missingMinutes": 5400,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 9,
+      "name": "CRISTINE",
+      "studentId": "33333333-3333-3333-3333-333333333309",
+      "beforeMinutes": 8160,
+      "leadershipMinutes": 720,
+      "totalMinutes": 8880,
+      "missingMinutes": 6120,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 11,
+      "name": "GLEITON",
+      "studentId": "33333333-3333-3333-3333-333333333311",
+      "beforeMinutes": 8460,
+      "leadershipMinutes": 720,
+      "totalMinutes": 9180,
+      "missingMinutes": 5820,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 12,
+      "name": "FERNANDES",
+      "studentId": "33333333-3333-3333-3333-333333333312",
+      "beforeMinutes": 9180,
+      "leadershipMinutes": 720,
+      "totalMinutes": 9900,
+      "missingMinutes": 5100,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 14,
+      "name": "ARIADNE",
+      "studentId": "33333333-3333-3333-3333-333333333314",
+      "beforeMinutes": 9180,
+      "leadershipMinutes": 1440,
+      "totalMinutes": 10620,
+      "missingMinutes": 4380,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 15,
+      "name": "CAMPOS",
+      "studentId": "33333333-3333-3333-3333-333333333315",
+      "beforeMinutes": 8880,
+      "leadershipMinutes": 720,
+      "totalMinutes": 9600,
+      "missingMinutes": 5400,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 16,
+      "name": "DIAS JUNIOR",
+      "studentId": "33333333-3333-3333-3333-333333333316",
+      "beforeMinutes": 9127,
+      "leadershipMinutes": 720,
+      "totalMinutes": 9847,
+      "missingMinutes": 5153,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 17,
+      "name": "SALES",
+      "studentId": "33333333-3333-3333-3333-333333333317",
+      "beforeMinutes": 7860,
+      "leadershipMinutes": 720,
+      "totalMinutes": 8580,
+      "missingMinutes": 6420,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 18,
+      "name": "SERRA DIAS",
+      "studentId": "33333333-3333-3333-3333-333333333318",
+      "beforeMinutes": 8820,
+      "leadershipMinutes": 720,
+      "totalMinutes": 9540,
+      "missingMinutes": 5460,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 21,
+      "name": "JOAO",
+      "studentId": "33333333-3333-3333-3333-333333333321",
+      "beforeMinutes": 9300,
+      "leadershipMinutes": 720,
+      "totalMinutes": 10020,
+      "missingMinutes": 4980,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 22,
+      "name": "SAMILO",
+      "studentId": "33333333-3333-3333-3333-333333333322",
+      "beforeMinutes": 9720,
+      "leadershipMinutes": 720,
+      "totalMinutes": 10440,
+      "missingMinutes": 4560,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 23,
+      "name": "M. NASCIMENTO",
+      "studentId": "33333333-3333-3333-3333-333333333323",
+      "beforeMinutes": 8400,
+      "leadershipMinutes": 720,
+      "totalMinutes": 9120,
+      "missingMinutes": 5880,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 25,
+      "name": "FREDSON",
+      "studentId": "33333333-3333-3333-3333-333333333325",
+      "beforeMinutes": 9600,
+      "leadershipMinutes": 720,
+      "totalMinutes": 10320,
+      "missingMinutes": 4680,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 28,
+      "name": "J. BORGES",
+      "studentId": "33333333-3333-3333-3333-333333333328",
+      "beforeMinutes": 6360,
+      "leadershipMinutes": 1440,
+      "totalMinutes": 7800,
+      "missingMinutes": 7200,
+      "requiredMinutes": 15000
+    },
+    {
+      "number": 30,
+      "name": "JULIANA",
+      "studentId": "33333333-3333-3333-3333-333333333330",
+      "beforeMinutes": 8400,
+      "leadershipMinutes": 720,
+      "totalMinutes": 9120,
+      "missingMinutes": 5880,
+      "requiredMinutes": 15000
+    }
+  ],
+  "officialCreditCheck": {
+    "count": 20,
+    "uniqueParticipations": 20,
+    "uniqueRecords": 20,
+    "missingExpected": [],
+    "extra": [],
+    "approvedMinutes": 14400,
+    "abmInOperationalSchedule": 0
+  },
+  "excel": {
+    "source": "/Users/elton.amador/Downloads/Controle_Estagio_CFO2026.1_2026-11-15.xlsx",
+    "summaryCadets": 30,
+    "summaryDifferences": [],
+    "abmEntries": 10,
+    "uniqueAbmSources": 10,
+    "abmSourcesMatch": true,
+    "abmCreditMinutes": 7200,
+    "directEntries": 10,
+    "uniqueDirectEntries": 10,
+    "directEntriesMatch": true,
+    "directCreditMinutes": 7200,
+    "t5CreditHours": 240,
+    "headerDefect": {
+      "summary": "Headers B6:O6; corresponding data A7:N36",
+      "agenda": "Headers B1:R1; corresponding data A2:Q407"
+    }
+  },
+  "ui": {
+    "allCadetTotalsMatched": true,
+    "page": "https://cfo-alunos.vercel.app/coordenacao/estagio/relatorios"
+  },
+  "pdf": {
+    "downloadRequested": true,
+    "contentValidated": false,
+    "limitation": "Não foi possível capturar o arquivo PDF pelo controle do navegador nesta sessão. Não implica falha confirmada na geração."
+  },
+  "findings": [
+    {
+      "kind": "credit_reconciliation",
+      "status": "passed",
+      "value": "20 créditos únicos de 720 minutos; total 14400 minutos; dez ABM e dez diretos."
+    },
+    {
+      "kind": "excel_header_alignment",
+      "status": "defect",
+      "value": "Resumo: cabeçalhos B6:O6, dados A7:N36. Agenda: cabeçalhos B1:R1, dados A2:Q407. O deslocamento não altera os valores de carga homologada."
+    }
+  ],
+  "queries": [
+    "WITH actor AS MATERIALIZED (SELECT pr.id,p.id program_id,p.class_id FROM public.profiles pr CROSS JOIN public.internship_programs p WHERE pr.id='3c374559-2460-4afc-bfb9-95191fd5c1d5' AND pr.active AND pr.role='coordenacao' AND p.id='345ddc36-01c1-4c86-8410-9bcd2d38ba6f'), claims AS MATERIALIZED (SELECT set_config('request.jwt.claim.sub',id::text,true) claim,program_id,class_id FROM actor),session_context AS MATERIALIZED (SELECT set_config('role','authenticated',true) role_name,program_id,class_id FROM claims) SELECT now() checked_at,\n(SELECT jsonb_agg(to_jsonb(w) ORDER BY w.student_number) FROM public.internship_coordination_workload(c.program_id) w) workload,\n(SELECT jsonb_agg(to_jsonb(w) ORDER BY w.student_id) FROM public.internship_leadership_workload(c.program_id) w) leadership,\n(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.starts_at,r.student_number) FROM public.internship_cfsd_abm_report(c.program_id) r) abm_report,\n(SELECT jsonb_agg(to_jsonb(r) ORDER BY r.starts_at,r.student_number) FROM public.internship_coordination_schedule(c.program_id) r WHERE r.activity_code='apoio_ao_cfsd') direct_report,\n(SELECT jsonb_agg(to_jsonb(v) ORDER BY v.assignment_id) FROM public.internship_official_workload v WHERE v.program_id=c.program_id AND v.assignment_id IN (\n SELECT l.id FROM public.internship_cfsd_abm_links l WHERE l.activity_id='f33a4233-a392-425d-a00d-d7c1594323b2'\n UNION ALL SELECT a.id FROM public.internship_assignments a JOIN public.internship_cfsd_turns t ON t.id=a.shift_id WHERE t.activity_id='f33a4233-a392-425d-a00d-d7c1594323b2')) official_t5,\n(SELECT count(*) FROM public.internship_coordination_schedule(c.program_id) r JOIN public.internship_cfsd_abm_links l ON l.id=r.assignment_id WHERE l.activity_id='f33a4233-a392-425d-a00d-d7c1594323b2') duplicated_abm_in_schedule\nFROM session_context c WHERE c.role_name='authenticated';"
+  ],
+  "reportVerificationScript": "/tmp/cfo-t5-reconcile-excel.py"
+}

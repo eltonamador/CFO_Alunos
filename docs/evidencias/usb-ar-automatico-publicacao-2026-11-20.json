@@ -1,0 +1,160 @@
+{
+  "state": {
+    "job": {
+      "jobid": 2,
+      "active": true,
+      "command": "select internship_private.process_gbm_credits(true);",
+      "jobname": "internship-gbm-auto-credit",
+      "database": "postgres",
+      "nodename": "localhost",
+      "nodeport": 5432,
+      "schedule": "*/5 * * * *",
+      "username": "postgres"
+    },
+    "checkedAt": "2026-11-20T21:47:45.810297+00:00",
+    "migration": {
+      "name": "internship_gbm_automatic_credit",
+      "version": "20261120214704"
+    },
+    "newCredits": 0,
+    "authorization": {
+      "id": "0a9a47d5-05fc-4501-970e-5f1097e0f6ed",
+      "active": true,
+      "reference": "Determinação expressa da Coordenação em 20/11/2026: homologar casos simples de USB e AR, encerrados, com ficha própria e pontos compatíveis; preservar decisões existentes e manter as exceções para análise da Coordenação.",
+      "program_id": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+      "request_id": "cd5bc9b1-5f21-45b7-9b60-e502c408758c",
+      "effective_on": "2026-09-26",
+      "authorized_at": "2026-11-20T21:47:26.731328+00:00",
+      "authorized_by": "3c374559-2460-4afc-bfb9-95191fd5c1d5"
+    }
+  },
+  "preview": {
+    "ready": [],
+    "applied": 0,
+    "pending": [
+      {
+        "reasons": [
+          "relato_para_conferencia",
+          "localizacao_ou_titular_divergente",
+          "horarios_para_conferencia",
+          "ficha_divergente"
+        ],
+        "assignmentId": "3d94fd75-2821-4a1c-94d8-b3b959d5730a"
+      },
+      {
+        "reasons": [
+          "relato_para_conferencia",
+          "instrucao_ou_qts",
+          "localizacao_ou_titular_divergente",
+          "horarios_para_conferencia"
+        ],
+        "assignmentId": "5007ec2c-cafa-43ab-b43d-3366edeee796"
+      },
+      {
+        "reasons": [
+          "horarios_para_conferencia",
+          "ficha_ausente_ou_nao_recebida"
+        ],
+        "assignmentId": "704bf542-a484-4ac1-bf5f-54d7d7b6322b"
+      },
+      {
+        "reasons": [
+          "horarios_para_conferencia",
+          "ficha_ausente_ou_nao_recebida"
+        ],
+        "assignmentId": "b4904d92-9fcf-43b7-82eb-73d93a71f3b9"
+      },
+      {
+        "reasons": [
+          "horarios_para_conferencia",
+          "viatura_ausente_ou_divergente"
+        ],
+        "assignmentId": "f6e59a76-35e2-4d81-b790-b666f2d1618f"
+      },
+      {
+        "reasons": [
+          "localizacao_ou_titular_divergente",
+          "horarios_para_conferencia",
+          "viatura_ausente_ou_divergente"
+        ],
+        "assignmentId": "1d5c58d9-8256-4062-abb2-763912094042"
+      },
+      {
+        "reasons": [
+          "relato_para_conferencia",
+          "ponto_ausente"
+        ],
+        "assignmentId": "2d6dbfda-f387-49f6-a0db-c2e0f044b988"
+      },
+      {
+        "reasons": [
+          "relato_para_conferencia",
+          "localizacao_ou_titular_divergente",
+          "horarios_para_conferencia",
+          "ficha_ausente_ou_nao_recebida"
+        ],
+        "assignmentId": "65eb8ba5-3c4c-4259-b9d0-b2f5bb9bd423"
+      },
+      {
+        "reasons": [
+          "relato_para_conferencia",
+          "localizacao_ou_titular_divergente",
+          "horarios_para_conferencia",
+          "viatura_ausente_ou_divergente"
+        ],
+        "assignmentId": "83bb1c5a-57a9-4e81-ab67-2e8bd68bf3e1"
+      },
+      {
+        "reasons": [
+          "horarios_para_conferencia",
+          "ficha_ausente_ou_nao_recebida"
+        ],
+        "assignmentId": "6368b0d9-06df-4483-aca3-cee80a8fb919"
+      },
+      {
+        "reasons": [
+          "horarios_para_conferencia",
+          "ficha_ausente_ou_nao_recebida"
+        ],
+        "assignmentId": "f35a49d4-58f0-4ecc-a7f8-b43229614ab5"
+      },
+      {
+        "reasons": [
+          "relato_para_conferencia",
+          "horarios_para_conferencia",
+          "ficha_ausente_ou_nao_recebida"
+        ],
+        "assignmentId": "49cae273-a220-4233-bc48-3287b1dd714f"
+      },
+      {
+        "reasons": [
+          "relato_para_conferencia",
+          "horarios_para_conferencia",
+          "ficha_ausente_ou_nao_recebida"
+        ],
+        "assignmentId": "688508f4-d7d4-40a5-aa19-bf0d75f8f072"
+      },
+      {
+        "reasons": [
+          "relato_para_conferencia",
+          "horarios_para_conferencia",
+          "ficha_ausente_ou_nao_recebida"
+        ],
+        "assignmentId": "a5834b0b-562a-41d6-b497-315649d89869"
+      },
+      {
+        "reasons": [
+          "relato_para_conferencia",
+          "horarios_para_conferencia",
+          "ficha_ausente_ou_nao_recebida"
+        ],
+        "assignmentId": "cf91fdb7-c420-4a79-bcf4-7c3ca8664363"
+      }
+    ],
+    "eligible": 0
+  },
+  "migrationSource": "20261120213759_internship_gbm_automatic_credit.sql",
+  "sha256": "8ed8c17364a713cdbaf6b3d1a49b61b828e10926a4f1f6967ef83e0e2fdeee48",
+  "disposableChecks": 185,
+  "blockedTestCases": 44
+}

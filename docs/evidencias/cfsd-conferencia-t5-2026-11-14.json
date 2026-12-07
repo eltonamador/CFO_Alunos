@@ -1,0 +1,1732 @@
+{
+  "checkedAt": "2026-11-14 22:46:41 UTC",
+  "projectId": "waspsdnnxbpdwnyeqtxb",
+  "programId": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+  "databaseRole": "authenticated",
+  "coordinationAccess": true,
+  "readWindow": {
+    "from": "2026-10-23",
+    "to": "2026-11-03",
+    "unfilteredInternships": 112
+  },
+  "sourceImage": "docs/evidencias/cfsd-t5-fonte-2026-10.png",
+  "sourceImageSha256": "3d6ad9d3d4e924517006a9c01670103b15d8e8bf414c7612ed2485f9f5c181a3",
+  "input": {
+    "cadets": [
+      {
+        "id": "33333333-3333-3333-3333-333333333303",
+        "name": "P. AMARAL",
+        "number": 3,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333304",
+        "name": "V. MARTINS",
+        "number": 4,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333307",
+        "name": "GABRIEL",
+        "number": 7,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333308",
+        "name": "PABLO",
+        "number": 8,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333309",
+        "name": "CRISTINE",
+        "number": 9,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333311",
+        "name": "GLEITON",
+        "number": 11,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333312",
+        "name": "FERNANDES",
+        "number": 12,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333314",
+        "name": "ARIADNE",
+        "number": 14,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333315",
+        "name": "CAMPOS",
+        "number": 15,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333316",
+        "name": "DIAS JUNIOR",
+        "number": 16,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333317",
+        "name": "SALES",
+        "number": 17,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333318",
+        "name": "SERRA DIAS",
+        "number": 18,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333321",
+        "name": "JOAO",
+        "number": 21,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333322",
+        "name": "SAMILO",
+        "number": 22,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333323",
+        "name": "M. NASCIMENTO",
+        "number": 23,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333325",
+        "name": "FREDSON",
+        "number": 25,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333328",
+        "name": "J. BORGES",
+        "number": 28,
+        "status": "matriculado"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333330",
+        "name": "JULIANA",
+        "number": 30,
+        "status": "matriculado"
+      }
+    ],
+    "duties": [
+      {
+        "id": "1e021707-d75b-487c-96fb-fe9479508b3b",
+        "studentId": "33333333-3333-3333-3333-333333333311",
+        "date": "2026-10-23",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "apoio_1",
+        "start": "2026-10-23T09:00:00+00:00",
+        "end": "2026-10-24T09:00:00+00:00"
+      },
+      {
+        "id": "63fce9cf-cfb4-4758-9de2-7cdf657fbe54",
+        "studentId": "33333333-3333-3333-3333-333333333318",
+        "date": "2026-10-24",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "aluno_dia",
+        "start": "2026-10-24T09:00:00+00:00",
+        "end": "2026-10-25T09:00:00+00:00"
+      },
+      {
+        "id": "694330c0-2684-4674-8617-6448b602b475",
+        "studentId": "33333333-3333-3333-3333-333333333317",
+        "date": "2026-10-25",
+        "status": "cancelada",
+        "rosterStatus": "arquivada",
+        "roleCode": "apoio_1",
+        "start": "2026-10-25T09:00:00+00:00",
+        "end": "2026-10-26T09:00:00+00:00"
+      },
+      {
+        "id": "32f368ba-11d0-4798-84c7-5796249f971b",
+        "studentId": "33333333-3333-3333-3333-333333333325",
+        "date": "2026-10-26",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "aluno_dia",
+        "start": "2026-10-26T09:00:00+00:00",
+        "end": "2026-10-27T09:00:00+00:00"
+      },
+      {
+        "id": "6767b652-72a6-41a6-967a-97ed318543a0",
+        "studentId": "33333333-3333-3333-3333-333333333328",
+        "date": "2026-10-26",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "apoio_1",
+        "start": "2026-10-26T09:00:00+00:00",
+        "end": "2026-10-27T09:00:00+00:00"
+      },
+      {
+        "id": "7b3c6faa-eeb8-4047-8049-69858fe4e5a1",
+        "studentId": "33333333-3333-3333-3333-333333333325",
+        "date": "2026-10-26",
+        "status": "cancelada",
+        "rosterStatus": "arquivada",
+        "roleCode": "aluno_dia",
+        "start": "2026-10-26T09:00:00+00:00",
+        "end": "2026-10-27T09:00:00+00:00"
+      },
+      {
+        "id": "81ed8693-c3e6-4074-aff5-6477623dae2f",
+        "studentId": "33333333-3333-3333-3333-333333333328",
+        "date": "2026-10-26",
+        "status": "cancelada",
+        "rosterStatus": "arquivada",
+        "roleCode": "apoio_1",
+        "start": "2026-10-26T09:00:00+00:00",
+        "end": "2026-10-27T09:00:00+00:00"
+      },
+      {
+        "id": "239a0321-9d75-4c2f-b2c7-e87042a0d1df",
+        "studentId": "33333333-3333-3333-3333-333333333314",
+        "date": "2026-10-27",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "aluno_dia",
+        "start": "2026-10-27T09:00:00+00:00",
+        "end": "2026-10-28T09:00:00+00:00"
+      },
+      {
+        "id": "d6da8991-9b3f-49c2-9469-8a75acc24dc6",
+        "studentId": "33333333-3333-3333-3333-333333333317",
+        "date": "2026-10-27",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "apoio_1",
+        "start": "2026-10-27T09:00:00+00:00",
+        "end": "2026-10-28T09:00:00+00:00"
+      },
+      {
+        "id": "0caabf18-0617-418f-bcab-f09ca5da47b8",
+        "studentId": "33333333-3333-3333-3333-333333333328",
+        "date": "2026-10-28",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "aluno_dia",
+        "start": "2026-10-28T09:00:00+00:00",
+        "end": "2026-10-29T09:00:00+00:00"
+      },
+      {
+        "id": "1521c1c1-2d4e-4c1d-b456-1870101a4ccb",
+        "studentId": "33333333-3333-3333-3333-333333333323",
+        "date": "2026-10-28",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "apoio_1",
+        "start": "2026-10-28T09:00:00+00:00",
+        "end": "2026-10-29T09:00:00+00:00"
+      },
+      {
+        "id": "adf644df-5298-4712-92fd-f8e80a49e318",
+        "studentId": "33333333-3333-3333-3333-333333333323",
+        "date": "2026-10-28",
+        "status": "cancelada",
+        "rosterStatus": "arquivada",
+        "roleCode": "apoio_1",
+        "start": "2026-10-28T09:00:00+00:00",
+        "end": "2026-10-29T09:00:00+00:00"
+      },
+      {
+        "id": "2b102c34-f9cc-4362-b7bd-e648b5e8faca",
+        "studentId": "33333333-3333-3333-3333-333333333322",
+        "date": "2026-10-29",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "apoio_1",
+        "start": "2026-10-29T09:00:00+00:00",
+        "end": "2026-10-30T09:00:00+00:00"
+      },
+      {
+        "id": "cbb04f9b-413e-4019-9fb4-81f666e430f6",
+        "studentId": "33333333-3333-3333-3333-333333333321",
+        "date": "2026-10-29",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "aluno_dia",
+        "start": "2026-10-29T09:00:00+00:00",
+        "end": "2026-10-30T09:00:00+00:00"
+      },
+      {
+        "id": "3dc27cf3-0353-4bdc-b216-4cb4b79f31e6",
+        "studentId": "33333333-3333-3333-3333-333333333330",
+        "date": "2026-10-30",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "apoio_1",
+        "start": "2026-10-30T09:00:00+00:00",
+        "end": "2026-10-31T09:00:00+00:00"
+      },
+      {
+        "id": "54184af6-204d-4806-b70d-f69c63706469",
+        "studentId": "33333333-3333-3333-3333-333333333316",
+        "date": "2026-10-30",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "aluno_dia",
+        "start": "2026-10-30T09:00:00+00:00",
+        "end": "2026-10-31T09:00:00+00:00"
+      },
+      {
+        "id": "9bf46178-bfd9-48e2-b7d6-57cb026221a3",
+        "studentId": "33333333-3333-3333-3333-333333333328",
+        "date": "2026-10-31",
+        "status": "cancelada",
+        "rosterStatus": "arquivada",
+        "roleCode": "aluno_dia",
+        "start": "2026-10-31T09:00:00+00:00",
+        "end": "2026-11-01T09:00:00+00:00"
+      },
+      {
+        "id": "ad458e81-6c85-4c0b-946a-857e4027d8be",
+        "studentId": "33333333-3333-3333-3333-333333333315",
+        "date": "2026-11-01",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "aluno_dia",
+        "start": "2026-11-01T09:00:00+00:00",
+        "end": "2026-11-02T09:00:00+00:00"
+      },
+      {
+        "id": "f1ccf53b-1c85-4ac6-bd92-c30038d981b2",
+        "studentId": "33333333-3333-3333-3333-333333333304",
+        "date": "2026-11-01",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "apoio_1",
+        "start": "2026-11-01T09:00:00+00:00",
+        "end": "2026-11-02T09:00:00+00:00"
+      },
+      {
+        "id": "ebffaf93-141e-4c15-8806-9713b96eeb80",
+        "studentId": "33333333-3333-3333-3333-333333333307",
+        "date": "2026-11-03",
+        "status": "confirmada",
+        "rosterStatus": "publicada",
+        "roleCode": "aluno_dia",
+        "start": "2026-11-03T09:00:00+00:00",
+        "end": "2026-11-04T09:00:00+00:00"
+      }
+    ],
+    "internships": [
+      {
+        "id": "503c86d0-396a-424c-8e7c-3eab92ecf51c",
+        "studentId": "33333333-3333-3333-3333-333333333318",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-22T21:00:00+00:00",
+        "end": "2026-10-23T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "a776a57b-3e69-4183-a6a9-2101539fa7b3",
+          "end": "2026-10-23T09:00:00+00:00",
+          "start": "2026-10-22T21:00:00+00:00",
+          "reference": "Avaliação digital a44006e6-86d8-49c5-8c60-501fee0615a7 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "58f3a50d-1cd4-47b5-b0d2-4669d6c9f226",
+        "studentId": "33333333-3333-3333-3333-333333333307",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-22T21:00:00+00:00",
+        "end": "2026-10-23T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "d3874808-3c0f-4821-b34f-b0fbf6e16c6d",
+          "end": "2026-10-23T09:00:00+00:00",
+          "start": "2026-10-22T21:00:00+00:00",
+          "reference": "Avaliação digital be8e7fde-e27f-47fb-b491-73c25f7f6b69 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "b4c163f5-7138-405e-9ae7-c6a10df79c39",
+        "studentId": "33333333-3333-3333-3333-333333333303",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-22T21:00:00+00:00",
+        "end": "2026-10-23T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "5a0bc871-2c60-42fa-9206-50d1b4b6b352",
+          "end": "2026-10-23T09:00:00+00:00",
+          "start": "2026-10-22T21:00:00+00:00",
+          "reference": "Avaliação digital f43398bf-a518-4083-8ab1-46693d95c567 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "c50a1046-b764-4b03-a4ea-d170ac5cb3c6",
+        "studentId": "33333333-3333-3333-3333-333333333321",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-22T21:00:00+00:00",
+        "end": "2026-10-23T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "e993eb28-2604-449f-be6a-79194c66481e",
+          "end": "2026-10-23T09:00:00+00:00",
+          "start": "2026-10-22T21:00:00+00:00",
+          "reference": "Avaliação digital 49a9d5f7-8c3b-4c75-8de0-62d80c9da64d · versão 2",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "3e75a364-4e68-4f93-af16-49248c039036",
+        "studentId": "33333333-3333-3333-3333-333333333316",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-23T21:00:00+00:00",
+        "end": "2026-10-24T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "4df4bcb0-5cba-41a9-8173-fb41cb9aa5d4",
+          "end": "2026-10-24T09:00:00+00:00",
+          "start": "2026-10-23T21:00:00+00:00",
+          "reference": "Avaliação digital 1a8f54c3-8dcc-4e9d-8278-5d99edfb3a0b · versão 2",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "e8705695-f321-4b1f-9f18-a9d6ca4c5a5d",
+        "studentId": "33333333-3333-3333-3333-333333333323",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-23T21:00:00+00:00",
+        "end": "2026-10-24T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "1d892d69-b116-4245-bf8b-ba16c0fbd995",
+          "end": "2026-10-24T09:00:00+00:00",
+          "start": "2026-10-23T21:00:00+00:00",
+          "reference": "Avaliação digital 627c95b1-d6b7-4c15-9a2c-f41d9b5373b3 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "24415a9a-b0a1-4033-847d-13f8aa7428f3",
+        "studentId": "33333333-3333-3333-3333-333333333315",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-24T13:00:00+00:00",
+        "end": "2026-10-24T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "9be20f4a-38ce-4a2f-83eb-ba81d1ebd404",
+          "end": "2026-10-24T21:00:00+00:00",
+          "start": "2026-10-24T13:00:00+00:00",
+          "reference": "Avaliação digital ef8992b7-15c1-4970-8295-998f925139da · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "6905f3a9-194c-43df-a808-9f352f1e671c",
+        "studentId": "33333333-3333-3333-3333-333333333303",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-24T13:00:00+00:00",
+        "end": "2026-10-24T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "cfeda8e5-f0a3-4d7f-bdcd-460280dc7012",
+          "end": "2026-10-24T21:00:00+00:00",
+          "start": "2026-10-24T13:00:00+00:00",
+          "reference": "Avaliação digital 35f97959-7b9a-49bd-9153-61206c0a5598 · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "77fe4509-8f8e-465c-b048-ab184dc585d1",
+        "studentId": "33333333-3333-3333-3333-333333333321",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-24T13:00:00+00:00",
+        "end": "2026-10-24T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "b3bbf21b-a5c1-4a5f-af60-21fd3fda6b94",
+          "end": "2026-10-24T21:00:00+00:00",
+          "start": "2026-10-24T13:00:00+00:00",
+          "reference": "Avaliação digital 5ac6c297-c04e-4463-92e2-a2a135235252 · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "bc74f932-24d8-4c26-9a10-277f3e569838",
+        "studentId": "33333333-3333-3333-3333-333333333325",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-24T13:00:00+00:00",
+        "end": "2026-10-24T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "883cee9a-4fbb-4f06-bf88-8a93f936d00e",
+          "end": "2026-10-24T21:00:00+00:00",
+          "start": "2026-10-24T13:00:00+00:00",
+          "reference": "Avaliação digital c91dc6ef-a850-4954-b218-a1f11ff5829f · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "f6bdeac5-9a31-4894-b1ce-d2cbebef26ab",
+        "studentId": "33333333-3333-3333-3333-333333333330",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-24T13:00:00+00:00",
+        "end": "2026-10-24T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "0fd11526-d91f-4d54-a31a-da228c87f4b3",
+          "end": "2026-10-24T21:00:00+00:00",
+          "start": "2026-10-24T13:00:00+00:00",
+          "reference": "Avaliação digital fa2dc289-0c53-4bbe-8d43-fe856d0b4201 · versão 2",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "0de11d55-d2d3-498d-8d10-80cf18051d72",
+        "studentId": "33333333-3333-3333-3333-333333333312",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-24T22:45:00+00:00",
+        "end": "2026-10-25T10:45:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "f31e6deb-81bc-4616-9cd0-b478fd81c90b",
+          "end": "2026-10-25T10:45:00+00:00",
+          "start": "2026-10-24T22:45:00+00:00",
+          "reference": "Avaliação digital 5d14ae69-35d3-4f18-bf9b-f73c96666cd8 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "30f77be6-3c39-4a46-bfc6-d44e4a7cff2b",
+        "studentId": "33333333-3333-3333-3333-333333333307",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-24T22:45:00+00:00",
+        "end": "2026-10-25T10:45:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "a94fd3a2-e3b1-4640-a3d6-139230185405",
+          "end": "2026-10-25T10:45:00+00:00",
+          "start": "2026-10-24T22:45:00+00:00",
+          "reference": "Avaliação digital 03a570a5-7c54-4a53-881b-dfcd2c52e73e · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "5b7919b4-cd10-4004-90ce-3664515f6966",
+        "studentId": "33333333-3333-3333-3333-333333333309",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-24T22:45:00+00:00",
+        "end": "2026-10-25T10:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "e5f61674-f828-4956-85b4-d776f1420262",
+          "end": "2026-10-25T10:45:00+00:00",
+          "start": "2026-10-24T22:45:00+00:00",
+          "reference": "Avaliação digital 9f1f3170-910e-4436-9add-db6957b3ba2d · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "77954ea2-c454-4a83-b874-590130d6bac9",
+        "studentId": "33333333-3333-3333-3333-333333333322",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-24T22:45:00+00:00",
+        "end": "2026-10-25T10:45:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "c09ae17d-b135-459a-932f-361ea8cc379e",
+          "end": "2026-10-25T10:45:00+00:00",
+          "start": "2026-10-24T22:45:00+00:00",
+          "reference": "Avaliação digital 03a570a5-7c54-4a53-881b-dfcd2c52e73e · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "ae6bfa0a-8aec-4fa2-9f78-eac17ddd4435",
+        "studentId": "33333333-3333-3333-3333-333333333308",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-25T10:45:00+00:00",
+        "end": "2026-10-25T22:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "22c884bc-42da-4cc6-a229-4415facb4f66",
+          "end": "2026-10-25T22:45:00+00:00",
+          "start": "2026-10-25T10:45:00+00:00",
+          "reference": "Avaliação digital a948948b-d146-46a9-8365-7f55f53a6e35 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "55fa4e1d-bb15-4807-ab96-f93e94dbcf60",
+        "studentId": "33333333-3333-3333-3333-333333333328",
+        "status": "substituida",
+        "shiftStatus": "publicado",
+        "start": "2026-10-25T13:00:00+00:00",
+        "end": "2026-10-25T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": null
+      },
+      {
+        "id": "6fd03247-e2c7-4aa1-9ca6-33450c7e5df1",
+        "studentId": "33333333-3333-3333-3333-333333333316",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-25T13:00:00+00:00",
+        "end": "2026-10-25T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "d5b7f459-a1f9-4f43-a483-00a6dbcdaf5a",
+          "end": "2026-10-25T21:00:00+00:00",
+          "start": "2026-10-25T13:00:00+00:00",
+          "reference": "Avaliação digital b7a36c81-c794-4869-a323-53e900cbfe9f · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "b7426f92-cd81-46e7-8c69-b20eed084220",
+        "studentId": "33333333-3333-3333-3333-333333333317",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-25T13:00:00+00:00",
+        "end": "2026-10-25T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "1dc000a4-5842-4bf6-8ae2-5d84da279fdf",
+          "end": "2026-10-25T21:00:00+00:00",
+          "start": "2026-10-25T13:00:00+00:00",
+          "reference": "Avaliação digital 545613ce-625e-4fd7-b373-c02c019501c9 · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "fa4aea47-ef0b-4b65-a0c3-60fdc4dcb6c0",
+        "studentId": "33333333-3333-3333-3333-333333333304",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-25T13:00:00+00:00",
+        "end": "2026-10-25T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "8c4d28ff-9310-46a5-9cf2-f8f102bb36b1",
+          "end": "2026-10-25T21:00:00+00:00",
+          "start": "2026-10-25T13:00:00+00:00",
+          "reference": "Avaliação digital 35f97959-7b9a-49bd-9153-61206c0a5598 · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "03fba233-df76-4209-a8d7-42511eb17945",
+        "studentId": "33333333-3333-3333-3333-333333333323",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-25T22:45:00+00:00",
+        "end": "2026-10-26T10:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "f3d5fe49-1d3e-4c9e-84c8-77c0b8ed5251",
+          "end": "2026-10-26T08:12:00+00:00",
+          "start": "2026-10-25T22:45:00+00:00",
+          "reference": "Avaliação digital 4cdcd423-7460-460f-a59a-51a7cae120db · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "parcial",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 567
+        }
+      },
+      {
+        "id": "069b4359-209c-46be-afbf-b611b7a0ccd9",
+        "studentId": "33333333-3333-3333-3333-333333333311",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-25T22:45:00+00:00",
+        "end": "2026-10-26T10:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "28e3ca97-c2f9-4818-9bd5-8b13ff3a5574",
+          "end": "2026-10-26T08:07:00+00:00",
+          "start": "2026-10-25T22:45:00+00:00",
+          "reference": "Avaliação digital d08d5ee3-80c6-4a39-b777-900f5cad1a8b · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "parcial",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 562
+        }
+      },
+      {
+        "id": "74d28a39-01e7-41ea-b257-823c6dc2bc42",
+        "studentId": "33333333-3333-3333-3333-333333333318",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-26T21:00:00+00:00",
+        "end": "2026-10-27T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "18b169bb-c20b-42df-a321-6bc31d430272",
+          "end": "2026-10-27T09:00:00+00:00",
+          "start": "2026-10-26T21:00:00+00:00",
+          "reference": "Avaliação digital 60811b93-5a17-4068-a0f2-5ad82b310621 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "b60417e9-4d22-454d-8b4f-64724288f3f9",
+        "studentId": "33333333-3333-3333-3333-333333333322",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-26T21:00:00+00:00",
+        "end": "2026-10-27T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "391ce908-0c99-4826-b273-a706b8cd9ba0",
+          "end": "2026-10-27T09:00:00+00:00",
+          "start": "2026-10-26T21:00:00+00:00",
+          "reference": "Avaliação digital 27a33978-859e-4406-a58b-fbc965397f2a · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "b652ff8e-b523-43c5-9c0c-f296fb98396a",
+        "studentId": "33333333-3333-3333-3333-333333333303",
+        "status": "cancelada",
+        "shiftStatus": "cancelado",
+        "start": "2026-10-26T21:00:00+00:00",
+        "end": "2026-10-27T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": null
+      },
+      {
+        "id": "ed658949-2a5c-4a43-b69f-20f588c4337b",
+        "studentId": "33333333-3333-3333-3333-333333333309",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-26T21:00:00+00:00",
+        "end": "2026-10-27T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "6daa89ba-443c-4666-8fd1-c499123a85a5",
+          "end": "2026-10-27T09:00:00+00:00",
+          "start": "2026-10-26T21:00:00+00:00",
+          "reference": "Avaliação digital 76925dfc-b7f9-44f1-a554-efa693233cb3 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "b5b10eac-ee11-4bb9-b6ca-1ae7b018a15a",
+        "studentId": "33333333-3333-3333-3333-333333333330",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-27T21:00:00+00:00",
+        "end": "2026-10-28T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "bfe288ee-7bee-40df-8b6f-535a3b851f7e",
+          "end": "2026-10-28T09:00:00+00:00",
+          "start": "2026-10-27T21:00:00+00:00",
+          "reference": "Avaliação digital c371719a-e6ed-4960-b0f8-c322ee0a0636 · versão 2",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "1c846160-73dc-45f9-85de-a0642116fecc",
+        "studentId": "33333333-3333-3333-3333-333333333325",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-28T21:00:00+00:00",
+        "end": "2026-10-29T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "c9b34d42-c9c5-4291-994d-2d5ca53a0110",
+          "end": "2026-10-29T09:00:00+00:00",
+          "start": "2026-10-28T21:00:00+00:00",
+          "reference": "Avaliação digital 4db1d722-85be-4de8-a13b-140eba968aa0 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "4888a3c6-4f98-4d6f-99b2-f77fcbdf04d3",
+        "studentId": "33333333-3333-3333-3333-333333333316",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-28T21:00:00+00:00",
+        "end": "2026-10-29T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "9535b073-1ad9-4590-80b8-a505f30b4edd",
+          "end": "2026-10-29T09:00:00+00:00",
+          "start": "2026-10-28T21:00:00+00:00",
+          "reference": "Avaliação digital 55eebf47-a69c-47a6-9a6a-f943efb59658 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "f3ff85c3-46df-4098-9254-388e9992e812",
+        "studentId": "33333333-3333-3333-3333-333333333303",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-28T21:00:00+00:00",
+        "end": "2026-10-29T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "0636f589-68db-413d-bd8e-8e482d3a4a4d",
+          "end": "2026-10-29T09:00:00+00:00",
+          "start": "2026-10-28T21:00:00+00:00",
+          "reference": "Avaliação digital 3b2a1899-578d-429b-815b-ab72e2d8e7fc · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "24efb68f-2288-4e59-be46-fb0a93f57c4d",
+        "studentId": "33333333-3333-3333-3333-333333333308",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-29T21:00:00+00:00",
+        "end": "2026-10-30T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "04b513f9-1bcc-4048-9673-0040c6828e79",
+          "end": "2026-10-30T09:00:00+00:00",
+          "start": "2026-10-29T21:00:00+00:00",
+          "reference": "Avaliação digital 1fc87183-9fe3-4304-b7c4-addbee3477d5 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "b77b035b-e7dd-4d92-b3e5-d4f6e2da752c",
+        "studentId": "33333333-3333-3333-3333-333333333317",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-29T21:00:00+00:00",
+        "end": "2026-10-30T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "0324fa0a-4d48-4e74-81b6-5bbdcdf517ed",
+          "end": "2026-10-30T09:00:00+00:00",
+          "start": "2026-10-29T21:00:00+00:00",
+          "reference": "Avaliação digital 3380f0b6-dee2-4688-9bcb-2d9d73580923 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "1fcbab0b-581a-44c4-afa7-a49b13de7a80",
+        "studentId": "33333333-3333-3333-3333-333333333311",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-30T21:00:00+00:00",
+        "end": "2026-10-31T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "fd8d84a1-cbc7-4404-a033-b01c1f2207ef",
+          "end": "2026-10-31T09:00:00+00:00",
+          "start": "2026-10-30T21:00:00+00:00",
+          "reference": "Avaliação digital 545613ce-625e-4fd7-b373-c02c019501c9 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "5d13983f-e33a-40b4-a047-732113fcf1f9",
+        "studentId": "33333333-3333-3333-3333-333333333323",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-30T21:00:00+00:00",
+        "end": "2026-10-31T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "4b52ef7b-d3ef-4209-ad55-8af6c65d6ce4",
+          "end": "2026-10-31T09:00:00+00:00",
+          "start": "2026-10-30T21:00:00+00:00",
+          "reference": "Avaliação digital e8c560c0-97bf-42f9-a4b5-f0c514244aad · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "71c011f9-d20d-4799-8cd3-9a0758cd9b39",
+        "studentId": "33333333-3333-3333-3333-333333333309",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-30T21:00:00+00:00",
+        "end": "2026-10-31T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "2c284e0f-47aa-4232-927b-da314febef74",
+          "end": "2026-10-31T09:00:00+00:00",
+          "start": "2026-10-30T21:00:00+00:00",
+          "reference": "Avaliação digital f2bad311-26a9-4fbe-b183-b87c4f8b368c · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "944a4050-4ac0-4fdd-add6-431535b97d3a",
+        "studentId": "33333333-3333-3333-3333-333333333307",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-30T21:00:00+00:00",
+        "end": "2026-10-31T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "f9adbb9e-cce3-4a5b-9ce9-828301a11af7",
+          "end": "2026-10-31T09:00:00+00:00",
+          "start": "2026-10-30T21:00:00+00:00",
+          "reference": "Avaliação digital 1aaf552e-19eb-4946-a866-0bea4ca86016 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "a39a3643-4e40-4625-82d6-9c853bf2b799",
+        "studentId": "33333333-3333-3333-3333-333333333315",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-30T21:00:00+00:00",
+        "end": "2026-10-31T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "c7880336-5a55-4882-9617-b2c57f17f05c",
+          "end": "2026-10-31T09:00:00+00:00",
+          "start": "2026-10-30T21:00:00+00:00",
+          "reference": "Avaliação digital 627c95b1-d6b7-4c15-9a2c-f41d9b5373b3 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "a8e3d077-b953-43e9-b42d-4fd89cee3d77",
+        "studentId": "33333333-3333-3333-3333-333333333308",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-31T13:00:00+00:00",
+        "end": "2026-10-31T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "c046389c-34b9-4ea6-af05-0901ebc4f006",
+          "end": "2026-10-31T21:00:00+00:00",
+          "start": "2026-10-31T13:00:00+00:00",
+          "reference": "Avaliação digital 838551a1-4d6c-4546-bdad-8b49afd8ac01 · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "d3c24e4e-cb43-417a-a992-62ad3d2b08b9",
+        "studentId": "33333333-3333-3333-3333-333333333328",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-31T13:00:00+00:00",
+        "end": "2026-10-31T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "d267f8a4-bb99-41af-b9fe-a405fda39592",
+          "end": "2026-10-31T21:00:00+00:00",
+          "start": "2026-10-31T13:00:00+00:00",
+          "reference": "Avaliação digital 23330e3f-f384-4c59-a476-48d9a617ccfb · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "10cb616c-81ac-48c1-806b-bafd5cd16c13",
+        "studentId": "33333333-3333-3333-3333-333333333322",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-31T22:45:00+00:00",
+        "end": "2026-11-01T10:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "4b5feffa-0649-4c35-8e06-a75f7db35c0f",
+          "end": "2026-11-01T10:45:00+00:00",
+          "start": "2026-10-31T22:45:00+00:00",
+          "reference": "Avaliação digital 33f480a8-da86-4be2-8986-0305e45b9a73 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "401fce53-b899-423a-a693-2ee47a56bc26",
+        "studentId": "33333333-3333-3333-3333-333333333321",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-31T22:45:00+00:00",
+        "end": "2026-11-01T10:45:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "fb1097b0-9bf6-4367-8f5a-4f20c0686326",
+          "end": "2026-11-01T10:45:00+00:00",
+          "start": "2026-10-31T22:45:00+00:00",
+          "reference": "Avaliação digital b55f7c84-30a2-4fd1-be70-5b337da1cc31 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "a50f855f-023a-4548-98b7-364cba54b7ec",
+        "studentId": "33333333-3333-3333-3333-333333333317",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-10-31T22:45:00+00:00",
+        "end": "2026-11-01T10:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "ef9f1d88-182a-4842-9a6f-a69c8ded47d6",
+          "end": "2026-11-01T10:45:00+00:00",
+          "start": "2026-10-31T22:45:00+00:00",
+          "reference": "Avaliação digital f6f72fd7-5959-44af-bc66-c56f07f22c08 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "020c9f48-594c-490b-8ef5-783c086a9216",
+        "studentId": "33333333-3333-3333-3333-333333333330",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T10:45:00+00:00",
+        "end": "2026-11-01T22:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "245fcb29-8c73-4c2b-8821-6f2dc29ca53a",
+          "end": "2026-11-01T22:45:00+00:00",
+          "start": "2026-11-01T10:45:00+00:00",
+          "reference": "Avaliação digital ad476dd8-3a24-4896-a675-484fb16d6d08 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "0331e2b2-73b9-4292-840d-ed4b0eca8eac",
+        "studentId": "33333333-3333-3333-3333-333333333307",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T10:45:00+00:00",
+        "end": "2026-11-01T22:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "862272f7-f1ff-4ab6-acfe-7c3735ea693e",
+          "end": "2026-11-01T22:45:00+00:00",
+          "start": "2026-11-01T10:45:00+00:00",
+          "reference": "Avaliação digital 4cdcd423-7460-460f-a59a-51a7cae120db · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "5e2b5b20-6f30-49c4-963f-5d5de0658414",
+        "studentId": "33333333-3333-3333-3333-333333333312",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T10:45:00+00:00",
+        "end": "2026-11-02T10:45:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "e1e30bfc-4939-48c9-8d34-6c7dacb8acf8",
+          "end": "2026-11-02T10:45:00+00:00",
+          "start": "2026-11-01T10:45:00+00:00",
+          "reference": "Avaliação digital d441e15b-decc-4592-8af0-b784c2ec608e · versão 1",
+          "approvedMinutes": 1440,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 1440
+        }
+      },
+      {
+        "id": "8f6b8f43-479a-4a6d-9771-8ddfa76b85a9",
+        "studentId": "33333333-3333-3333-3333-333333333318",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T10:45:00+00:00",
+        "end": "2026-11-02T10:45:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "5cb2e2be-d0ef-4d36-8eb2-4c2777e6d072",
+          "end": "2026-11-02T10:45:00+00:00",
+          "start": "2026-11-01T10:45:00+00:00",
+          "reference": "Avaliação digital f4c41865-f37a-45ff-a189-0951f054411c · versão 1",
+          "approvedMinutes": 1440,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 1440
+        }
+      },
+      {
+        "id": "b8489b0f-6823-488f-9789-442189b7c110",
+        "studentId": "33333333-3333-3333-3333-333333333311",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T10:45:00+00:00",
+        "end": "2026-11-01T22:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "2be483c2-cac8-4ffd-8592-ad546f74f9aa",
+          "end": "2026-11-01T22:45:00+00:00",
+          "start": "2026-11-01T10:45:00+00:00",
+          "reference": "Avaliação digital 1aad4e1f-6d2b-4d13-a7d5-8eb2535b9a08 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "dd0b1a0d-e687-43b6-8178-cc6bade2a710",
+        "studentId": "33333333-3333-3333-3333-333333333314",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T10:45:00+00:00",
+        "end": "2026-11-02T10:45:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "e10a10fd-1a91-44e4-ae9c-4cd6f532ced1",
+          "end": "2026-11-02T10:45:00+00:00",
+          "start": "2026-11-01T10:45:00+00:00",
+          "reference": "Avaliação digital a4212e64-dd4e-4aa1-939a-5c60fea10e53 · versão 2",
+          "approvedMinutes": 1440,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 1440
+        }
+      },
+      {
+        "id": "52696c51-d1b1-4af7-beb5-419c9f02f0b9",
+        "studentId": "33333333-3333-3333-3333-333333333323",
+        "status": "substituida",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T13:00:00+00:00",
+        "end": "2026-11-01T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": null
+      },
+      {
+        "id": "7c2e5efa-1003-434c-ba5c-2cf6fd86034f",
+        "studentId": "33333333-3333-3333-3333-333333333325",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T13:00:00+00:00",
+        "end": "2026-11-01T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "c36d25fb-0c38-4e2f-a95b-b3d7cef53bda",
+          "end": "2026-11-01T21:00:00+00:00",
+          "start": "2026-11-01T13:00:00+00:00",
+          "reference": "Avaliação digital d401c81f-7b31-49b4-b03b-1bcad3da55aa · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "c8bdf91e-1ffc-4521-997f-6f9c64c8852b",
+        "studentId": "33333333-3333-3333-3333-333333333303",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T13:00:00+00:00",
+        "end": "2026-11-01T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "627d2c69-b663-4c5e-8d15-15800b7a03dc",
+          "end": "2026-11-01T21:00:00+00:00",
+          "start": "2026-11-01T13:00:00+00:00",
+          "reference": "Avaliação digital c32a2edb-310b-427f-8afd-1d543ddd0ea6 · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "eac68984-7727-4e57-b2a7-a329399760da",
+        "studentId": "33333333-3333-3333-3333-333333333309",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T13:00:00+00:00",
+        "end": "2026-11-01T21:00:00+00:00",
+        "activityCode": "guarda_vida",
+        "axis": "integrado",
+        "execution": {
+          "id": "03953204-5a1e-4805-b8fb-6a04f0bdaa03",
+          "end": "2026-11-01T21:00:00+00:00",
+          "start": "2026-11-01T13:00:00+00:00",
+          "reference": "Avaliação digital f8b25c17-7b8d-472b-9bc9-eaa64d927f25 · versão 1",
+          "approvedMinutes": 480,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 480
+        }
+      },
+      {
+        "id": "4a98d988-4ded-4634-8912-89563c265fee",
+        "studentId": "33333333-3333-3333-3333-333333333308",
+        "status": "substituida",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T22:45:00+00:00",
+        "end": "2026-11-02T10:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": null
+      },
+      {
+        "id": "bcadbd11-cde8-491d-93df-94f9850f0aeb",
+        "studentId": "33333333-3333-3333-3333-333333333316",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-01T22:45:00+00:00",
+        "end": "2026-11-02T10:45:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "889ffdc1-697a-48b8-9c90-74805b2901c4",
+          "end": "2026-11-02T10:45:00+00:00",
+          "start": "2026-11-01T22:45:00+00:00",
+          "reference": "Avaliação digital 545613ce-625e-4fd7-b373-c02c019501c9 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "0aa58d18-aa98-4dd9-b04e-0593d5c31424",
+        "studentId": "33333333-3333-3333-3333-333333333303",
+        "status": "substituida",
+        "shiftStatus": "publicado",
+        "start": "2026-11-02T21:00:00+00:00",
+        "end": "2026-11-03T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": null
+      },
+      {
+        "id": "554b4c59-7375-4768-a3bf-52675af0b141",
+        "studentId": "33333333-3333-3333-3333-333333333322",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-02T21:00:00+00:00",
+        "end": "2026-11-03T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "5475e8fd-d4be-4bcc-9fa4-775b6a7b06a0",
+          "end": "2026-11-03T09:00:00+00:00",
+          "start": "2026-11-02T21:00:00+00:00",
+          "reference": "Avaliação digital 53072a19-e040-437b-a00d-b73d7148bf55 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "874293c2-06de-453c-8437-d7eba6b9f229",
+        "studentId": "33333333-3333-3333-3333-333333333309",
+        "status": "substituida",
+        "shiftStatus": "publicado",
+        "start": "2026-11-02T21:00:00+00:00",
+        "end": "2026-11-03T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": null
+      },
+      {
+        "id": "aed10363-63c1-4c98-b560-af59933bbce3",
+        "studentId": "33333333-3333-3333-3333-333333333321",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-02T21:00:00+00:00",
+        "end": "2026-11-03T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "337a9edb-3898-494e-9583-bcd34bc8fe19",
+          "end": "2026-11-03T09:00:00+00:00",
+          "start": "2026-11-02T21:00:00+00:00",
+          "reference": "Avaliação digital 01e600a5-4f0d-49bc-96d7-d5f8197098ed · versão 2",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "bcd612d8-a712-4f86-9360-24018cd36430",
+        "studentId": "33333333-3333-3333-3333-333333333328",
+        "status": "cancelada",
+        "shiftStatus": "cancelado",
+        "start": "2026-11-02T21:00:00+00:00",
+        "end": "2026-11-03T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": null
+      },
+      {
+        "id": "3ab0c8b9-3668-4a54-b6e9-600a36d5eed8",
+        "studentId": "33333333-3333-3333-3333-333333333317",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-03T21:00:00+00:00",
+        "end": "2026-11-04T09:00:00+00:00",
+        "activityCode": "usb",
+        "axis": "aph",
+        "execution": {
+          "id": "d6c461ad-6ed8-413b-b8ec-32dbc88ff644",
+          "end": "2026-11-04T09:00:00+00:00",
+          "start": "2026-11-03T21:00:00+00:00",
+          "reference": "Avaliação digital 781a8740-6a45-415b-999c-e4a7ea7dadb8 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "integral",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 720
+        }
+      },
+      {
+        "id": "a5ea9d74-3f8c-42ff-8c89-1dc2efe3586e",
+        "studentId": "33333333-3333-3333-3333-333333333323",
+        "status": "prevista",
+        "shiftStatus": "publicado",
+        "start": "2026-11-03T21:00:00+00:00",
+        "end": "2026-11-04T09:00:00+00:00",
+        "activityCode": "ar",
+        "axis": "salvamento",
+        "execution": {
+          "id": "5d406695-6aca-4159-89e7-3d393349cb59",
+          "end": "2026-11-04T07:55:00+00:00",
+          "start": "2026-11-03T21:00:00+00:00",
+          "reference": "Avaliação digital 95a9cd30-78d8-4935-98b1-323754352b74 · versão 1",
+          "approvedMinutes": 720,
+          "attendanceStatus": "parcial",
+          "validationStatus": "homologado",
+          "calculatedMinutes": 655
+        }
+      }
+    ],
+    "pdfAssignments": []
+  },
+  "preservation": {
+    "before": [
+      {
+        "name": "duty_assignments",
+        "rows": 263,
+        "hash": "2fcda0d3cc1f84b1ab5aed4552319e7d"
+      },
+      {
+        "name": "duty_permanence_services",
+        "rows": 77,
+        "hash": "dffe3b608985e1f67db3ed57fffa2009"
+      },
+      {
+        "name": "duty_rosters",
+        "rows": 81,
+        "hash": "1d0f40032ea5fc41d8c9d52fccf97e0a"
+      },
+      {
+        "name": "internship_activity_types",
+        "rows": 5,
+        "hash": "159629dea5f6c493bbc221f155b8fb39"
+      },
+      {
+        "name": "internship_assignments",
+        "rows": 530,
+        "hash": "e77db0217338bbae54c31d0507d35605"
+      },
+      {
+        "name": "internship_cfsd_activities",
+        "rows": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "name": "internship_cfsd_turns",
+        "rows": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "name": "internship_evaluations",
+        "rows": 489,
+        "hash": "bdd86da7d7215b61b1536b3479eb4b96"
+      },
+      {
+        "name": "internship_execution_records",
+        "rows": 379,
+        "hash": "ea08150d148c9957a3cf57d155b5ffe0"
+      },
+      {
+        "name": "internship_official_workload",
+        "rows": 360,
+        "hash": "992d044f8dea32fddfdabac477fbc6e7"
+      },
+      {
+        "name": "internship_operation_plans",
+        "rows": 20,
+        "hash": "619087f5631de4bd8642d3343af1ec08"
+      },
+      {
+        "name": "internship_programs",
+        "rows": 1,
+        "hash": "74d38b89ec64d6c2cdac8eda97d111ba"
+      },
+      {
+        "name": "internship_resources",
+        "rows": 11,
+        "hash": "30fde179b947e20462f2b6f4c314a3af"
+      },
+      {
+        "name": "internship_score_conversions",
+        "rows": 365,
+        "hash": "9be9ed8078d74a5cc87cffd53f1a4a8b"
+      },
+      {
+        "name": "internship_score_reviews",
+        "rows": 320,
+        "hash": "a1572eac28fda136ce68594c65b78786"
+      },
+      {
+        "name": "internship_shift_templates",
+        "rows": 18,
+        "hash": "c3ba44b61a4570a4226899621dc03856"
+      },
+      {
+        "name": "internship_shifts",
+        "rows": 478,
+        "hash": "ce6b62aff1874fa9f604bd8c361834b0"
+      },
+      {
+        "name": "internship_sites",
+        "rows": 8,
+        "hash": "60123234c3c3eb9ab0d99fae0c83e73d"
+      },
+      {
+        "name": "schedule_assignments",
+        "rows": 132,
+        "hash": "f075a8e7a6ad7f70d14cc1da9244083f"
+      },
+      {
+        "name": "schedule_documents",
+        "rows": 47,
+        "hash": "4c642fca09aa0e3fed8cf2ccf6963358"
+      }
+    ],
+    "after": [
+      {
+        "name": "duty_assignments",
+        "rows": 263,
+        "hash": "2fcda0d3cc1f84b1ab5aed4552319e7d"
+      },
+      {
+        "name": "duty_permanence_services",
+        "rows": 77,
+        "hash": "dffe3b608985e1f67db3ed57fffa2009"
+      },
+      {
+        "name": "duty_rosters",
+        "rows": 81,
+        "hash": "1d0f40032ea5fc41d8c9d52fccf97e0a"
+      },
+      {
+        "name": "internship_activity_types",
+        "rows": 5,
+        "hash": "159629dea5f6c493bbc221f155b8fb39"
+      },
+      {
+        "name": "internship_assignments",
+        "rows": 530,
+        "hash": "e77db0217338bbae54c31d0507d35605"
+      },
+      {
+        "name": "internship_cfsd_activities",
+        "rows": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "name": "internship_cfsd_turns",
+        "rows": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "name": "internship_evaluations",
+        "rows": 491,
+        "hash": "4c57ae276fbbfc129e31cb1b7689046e"
+      },
+      {
+        "name": "internship_execution_records",
+        "rows": 379,
+        "hash": "ea08150d148c9957a3cf57d155b5ffe0"
+      },
+      {
+        "name": "internship_official_workload",
+        "rows": 360,
+        "hash": "992d044f8dea32fddfdabac477fbc6e7"
+      },
+      {
+        "name": "internship_operation_plans",
+        "rows": 20,
+        "hash": "619087f5631de4bd8642d3343af1ec08"
+      },
+      {
+        "name": "internship_programs",
+        "rows": 1,
+        "hash": "74d38b89ec64d6c2cdac8eda97d111ba"
+      },
+      {
+        "name": "internship_resources",
+        "rows": 11,
+        "hash": "30fde179b947e20462f2b6f4c314a3af"
+      },
+      {
+        "name": "internship_score_conversions",
+        "rows": 365,
+        "hash": "9be9ed8078d74a5cc87cffd53f1a4a8b"
+      },
+      {
+        "name": "internship_score_reviews",
+        "rows": 320,
+        "hash": "a1572eac28fda136ce68594c65b78786"
+      },
+      {
+        "name": "internship_shift_templates",
+        "rows": 18,
+        "hash": "c3ba44b61a4570a4226899621dc03856"
+      },
+      {
+        "name": "internship_shifts",
+        "rows": 478,
+        "hash": "ce6b62aff1874fa9f604bd8c361834b0"
+      },
+      {
+        "name": "internship_sites",
+        "rows": 8,
+        "hash": "60123234c3c3eb9ab0d99fae0c83e73d"
+      },
+      {
+        "name": "schedule_assignments",
+        "rows": 132,
+        "hash": "f075a8e7a6ad7f70d14cc1da9244083f"
+      },
+      {
+        "name": "schedule_documents",
+        "rows": 47,
+        "hash": "4c642fca09aa0e3fed8cf2ccf6963358"
+      }
+    ],
+    "concurrentChanges": [
+      {
+        "name": "internship_evaluations",
+        "beforeRows": 489,
+        "afterRows": 491,
+        "added": [
+          {
+            "id": "ec3e593b-b024-44b3-9f10-5b7457b99254",
+            "assignment_id": "eb82ff04-28e9-4daf-9c98-0a6c548b7cd6",
+            "created_at": "2026-11-14T22:50:58.611295+00:00",
+            "submitted_at": null,
+            "starts_at": "2026-11-14 22:45:00+00",
+            "ends_at": "2026-11-15 10:45:00+00",
+            "activity_code": "usb"
+          },
+          {
+            "id": "bcdbe05c-fa13-4dd9-9048-93afe774f609",
+            "assignment_id": "3b646e2e-c831-49cf-854d-7c17212889e9",
+            "created_at": "2026-11-14T22:48:32.388873+00:00",
+            "submitted_at": null,
+            "starts_at": "2026-11-14 22:45:00+00",
+            "ends_at": "2026-11-15 10:45:00+00",
+            "activity_code": "ar"
+          }
+        ],
+        "previousRowsVerified": 489,
+        "previousRowsHash": "bdd86da7d7215b61b1536b3479eb4b96",
+        "source": "Duas novas avaliações regulares de 14/11 criadas durante a conferência; esta tarefa executou somente consultas de leitura. Escalas e horas existentes permanecem idênticas."
+      }
+    ]
+  },
+  "finalCheckedAt": "2026-11-14 22:54:24 UTC",
+  "validation": {
+    "moduleTestsPassed": 705,
+    "newPreviewTestsPassed": 17,
+    "typecheck": "sem erros",
+    "eslint": "sem erros",
+    "formatting": "aprovada"
+  }
+}

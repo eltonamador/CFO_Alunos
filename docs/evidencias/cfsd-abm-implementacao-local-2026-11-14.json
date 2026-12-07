@@ -1,0 +1,43 @@
+{
+  "stage": "Implementação local da conciliação curricular ABM / CFSD T5",
+  "date": "2026-11-14",
+  "scope": {
+    "participations": 20,
+    "cadets": 18,
+    "abmLinkedParticipations": 10,
+    "directCfsdParticipations": 10,
+    "creditMinutesPerParticipation": 720,
+    "totalCreditMinutes": 14400
+  },
+  "migration": {
+    "path": "supabase/migrations/20261114230510_internship_cfsd_abm_reconciliation.sql",
+    "sha256": "e9e106099c8d5318456e7efdba93b07dca05441bb6d7ceb368cb375b2e36094d",
+    "appliedToProduction": false
+  },
+  "validation": {
+    "postgresChecksPassed": 139,
+    "applicationAndReportSuitePassed": 767,
+    "additionalIndividualReportPrivacyTestPassed": 1,
+    "distinctApplicationAndReportTestsPassed": 768,
+    "typecheck": "passed",
+    "eslint": "passed"
+  },
+  "simulatedFlow": {
+    "database": "PostgreSQL PGlite descartável em memória",
+    "identities": "Somente fictícias",
+    "approvedMinutes": 14400,
+    "operationalMinutes": 21600,
+    "abmCommitmentsDuplicated": 0,
+    "originalAbmSourceHashUnchanged": true,
+    "previousGuardsUnchanged": true
+  },
+  "productionActions": {
+    "migrationApplications": 0,
+    "deployments": 0,
+    "pdfImports": 0,
+    "realActivityOrLinkRegistrations": 0,
+    "realHourEntries": 0,
+    "existingScheduleChanges": 0
+  },
+  "note": "A suíte conjunta aprovou 767 testes; o teste individual adicional de privacidade também passou. Não houve acesso ao banco de produção para gravação ou aplicação de migração nesta etapa."
+}

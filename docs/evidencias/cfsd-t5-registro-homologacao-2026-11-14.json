@@ -1,0 +1,805 @@
+{
+  "status": "completed",
+  "checkedAtUtc": "2026-11-15T01:25:55Z",
+  "projectId": "waspsdnnxbpdwnyeqtxb",
+  "programId": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+  "activityId": "f33a4233-a392-425d-a00d-d7c1594323b2",
+  "activity": {
+    "id": "f33a4233-a392-425d-a00d-d7c1594323b2",
+    "title": "Semana Zero — Apoio ao CFSD T5 (2026.3), 26–30/10/2026",
+    "endsAt": "2026-11-01T03:00:00+00:00",
+    "location": "Academia Bombeiro Militar (ABM)",
+    "startsAt": "2026-10-26T03:00:00+00:00",
+    "supervisor": "Cap Trajano",
+    "creditPolicy": "cfsd_t5_semana_zero_2026_10_12h",
+    "documentReference": "Escala cadetes apoio a semana Zero T5 CFSD.pdf, p. 1; enquadramento e atesto da Coordenação comunicados neste chat em 14/11/2026."
+  },
+  "authorization": {
+    "statement": "O coordenador confirmou o cumprimento das 20 participações, com 12h de Liderança cada. Pode usar essa confirmação como atesto e tratar Cristine como registro histórico, preservando o USB e as demais escalas e horas.",
+    "supervisorProvidedByUser": "Cap Trajano",
+    "paperReference": "Confirmação da Coordenação comunicada neste chat em 14/11/2026: cumprimento das 20 participações T5; 12h de Liderança por participação.",
+    "recordedBy": "3c374559-2460-4afc-bfb9-95191fd5c1d5"
+  },
+  "migration": {
+    "localFile": "supabase/migrations/20261115011231_internship_cfsd_t5_historical_attestation.sql",
+    "remoteVersion": "20261115011828",
+    "sha256": "084b9035113a12da23f72f9bf02a9009b2c0e242fe57f72a2f8ca9f898293119",
+    "dataWritesAtMigration": 0
+  },
+  "totals": {
+    "participations": 20,
+    "cadets": 18,
+    "abmLinks": 10,
+    "newDirectParticipations": 10,
+    "newDirectTurns": 5,
+    "approvedMinutes": 14400,
+    "approvedHours": 240,
+    "reservedMinutes": 0
+  },
+  "participations": [
+    {
+      "sourceRow": 1,
+      "studentId": "33333333-3333-3333-3333-333333333325",
+      "name": "FREDSON",
+      "startsAt": "2026-10-26T06:00:00-03:00",
+      "endsAt": "2026-10-27T06:00:00-03:00",
+      "type": "abm_link",
+      "participationId": "29fdbadc-750c-4520-b3e2-03d9e731ae6a",
+      "originalDutyId": "32f368ba-11d0-4798-84c7-5796249f971b",
+      "documentFunction": "Cadete de Dia ao 1º Ano",
+      "registeredRole": "aluno_dia",
+      "roleDifference": false,
+      "recordId": "cc993fda-2b62-4d4b-8556-aa703b88c767",
+      "approvedMinutes": 720
+    },
+    {
+      "sourceRow": 2,
+      "studentId": "33333333-3333-3333-3333-333333333328",
+      "name": "J. BORGES",
+      "startsAt": "2026-10-26T06:00:00-03:00",
+      "endsAt": "2026-10-27T06:00:00-03:00",
+      "type": "abm_link",
+      "participationId": "c3573763-3e6a-4b8c-a278-5e5f1528dab7",
+      "originalDutyId": "6767b652-72a6-41a6-967a-97ed318543a0",
+      "documentFunction": "Apoio ao Dia ao 1º Ano",
+      "registeredRole": "apoio_1",
+      "roleDifference": false,
+      "recordId": "ca527af0-775b-47e1-bdba-deff0b28f5eb",
+      "approvedMinutes": 720
+    },
+    {
+      "sourceRow": 3,
+      "studentId": "33333333-3333-3333-3333-333333333307",
+      "name": "GABRIEL",
+      "startsAt": "2026-10-26T18:00:00-03:00",
+      "endsAt": "2026-10-27T06:00:00-03:00",
+      "type": "direct_cfsd",
+      "turnId": "9b8f1da4-e9af-478f-9359-0be59746c006",
+      "participationId": "af55204e-c05e-4b06-b765-3f53d50e18b7",
+      "recordId": "a1e611d9-d7ed-41e0-882f-dd5c8070a9f4",
+      "approvedMinutes": 720,
+      "historicalException": false
+    },
+    {
+      "sourceRow": 4,
+      "studentId": "33333333-3333-3333-3333-333333333312",
+      "name": "FERNANDES",
+      "startsAt": "2026-10-26T18:00:00-03:00",
+      "endsAt": "2026-10-27T06:00:00-03:00",
+      "type": "direct_cfsd",
+      "turnId": "9b8f1da4-e9af-478f-9359-0be59746c006",
+      "participationId": "121e2ac6-2885-4274-9b29-3c0ebc752361",
+      "recordId": "733f28d3-4448-4304-ba64-9e6f74abcdcb",
+      "approvedMinutes": 720,
+      "historicalException": false
+    },
+    {
+      "sourceRow": 5,
+      "studentId": "33333333-3333-3333-3333-333333333314",
+      "name": "ARIADNE",
+      "startsAt": "2026-10-27T06:00:00-03:00",
+      "endsAt": "2026-10-28T06:00:00-03:00",
+      "type": "abm_link",
+      "participationId": "f0f171df-71c2-42a5-9bd7-348ba94d278c",
+      "originalDutyId": "239a0321-9d75-4c2f-b2c7-e87042a0d1df",
+      "documentFunction": "Cadete de Dia ao 1º Ano",
+      "registeredRole": "aluno_dia",
+      "roleDifference": false,
+      "recordId": "12bd64ad-e982-4ab4-9f64-4e3060f679e9",
+      "approvedMinutes": 720
+    },
+    {
+      "sourceRow": 6,
+      "studentId": "33333333-3333-3333-3333-333333333317",
+      "name": "SALES",
+      "startsAt": "2026-10-27T06:00:00-03:00",
+      "endsAt": "2026-10-28T06:00:00-03:00",
+      "type": "abm_link",
+      "participationId": "5e534f4b-fbc4-4700-af21-3e58b860af94",
+      "originalDutyId": "d6da8991-9b3f-49c2-9469-8a75acc24dc6",
+      "documentFunction": "Apoio ao Dia ao 1º Ano",
+      "registeredRole": "apoio_1",
+      "roleDifference": false,
+      "recordId": "2d03ca92-8466-472c-9067-8fc73171bed4",
+      "approvedMinutes": 720
+    },
+    {
+      "sourceRow": 7,
+      "studentId": "33333333-3333-3333-3333-333333333308",
+      "name": "PABLO",
+      "startsAt": "2026-10-27T18:00:00-03:00",
+      "endsAt": "2026-10-28T06:00:00-03:00",
+      "type": "direct_cfsd",
+      "turnId": "07e48f84-4a38-421a-80b2-251c647fe834",
+      "participationId": "922bc722-1df3-4dca-a519-bc0fea12aca6",
+      "recordId": "a33e1f1a-4f03-4447-ac52-546315ea4541",
+      "approvedMinutes": 720,
+      "historicalException": false
+    },
+    {
+      "sourceRow": 8,
+      "studentId": "33333333-3333-3333-3333-333333333309",
+      "name": "CRISTINE",
+      "startsAt": "2026-10-27T18:00:00-03:00",
+      "endsAt": "2026-10-28T06:00:00-03:00",
+      "type": "direct_cfsd",
+      "turnId": "07e48f84-4a38-421a-80b2-251c647fe834",
+      "participationId": "12f76dd8-529e-4122-ac9a-f669e4e29194",
+      "recordId": "667369d8-0c24-4b62-8e15-ae112ddbe9ae",
+      "approvedMinutes": 720,
+      "historicalException": true
+    },
+    {
+      "sourceRow": 9,
+      "studentId": "33333333-3333-3333-3333-333333333323",
+      "name": "M. NASCIMENTO",
+      "startsAt": "2026-10-28T06:00:00-03:00",
+      "endsAt": "2026-10-29T06:00:00-03:00",
+      "type": "abm_link",
+      "participationId": "06a11b96-ad04-4f9e-b1bf-4eb6466e4858",
+      "originalDutyId": "1521c1c1-2d4e-4c1d-b456-1870101a4ccb",
+      "documentFunction": "Cadete de Dia ao 1º Ano",
+      "registeredRole": "apoio_1",
+      "roleDifference": true,
+      "recordId": "d01f89df-809f-40a4-9a36-80b2147c6b13",
+      "approvedMinutes": 720
+    },
+    {
+      "sourceRow": 10,
+      "studentId": "33333333-3333-3333-3333-333333333328",
+      "name": "J. BORGES",
+      "startsAt": "2026-10-28T06:00:00-03:00",
+      "endsAt": "2026-10-29T06:00:00-03:00",
+      "type": "abm_link",
+      "participationId": "0e9e56dd-d98d-47c6-8b75-15e50fa467ce",
+      "originalDutyId": "0caabf18-0617-418f-bcab-f09ca5da47b8",
+      "documentFunction": "Apoio ao Dia ao 1º Ano",
+      "registeredRole": "aluno_dia",
+      "roleDifference": true,
+      "recordId": "e468e09d-622b-4d3d-9fa6-dd89a5564d43",
+      "approvedMinutes": 720
+    },
+    {
+      "sourceRow": 11,
+      "studentId": "33333333-3333-3333-3333-333333333311",
+      "name": "GLEITON",
+      "startsAt": "2026-10-28T18:00:00-03:00",
+      "endsAt": "2026-10-29T06:00:00-03:00",
+      "type": "direct_cfsd",
+      "turnId": "d2e088d4-9246-4a6b-b7eb-549e5d852718",
+      "participationId": "878d5556-2e54-4076-bb6f-5450c02b2699",
+      "recordId": "60da270c-f2e3-464b-9b88-3a54e94ed90d",
+      "approvedMinutes": 720,
+      "historicalException": false
+    },
+    {
+      "sourceRow": 12,
+      "studentId": "33333333-3333-3333-3333-333333333315",
+      "name": "CAMPOS",
+      "startsAt": "2026-10-28T18:00:00-03:00",
+      "endsAt": "2026-10-29T06:00:00-03:00",
+      "type": "direct_cfsd",
+      "turnId": "d2e088d4-9246-4a6b-b7eb-549e5d852718",
+      "participationId": "8449b356-9c97-479b-a84d-b83c3cb7e542",
+      "recordId": "4722de4d-9243-43ea-8b27-24014f427d23",
+      "approvedMinutes": 720,
+      "historicalException": false
+    },
+    {
+      "sourceRow": 13,
+      "studentId": "33333333-3333-3333-3333-333333333321",
+      "name": "JOAO",
+      "startsAt": "2026-10-29T06:00:00-03:00",
+      "endsAt": "2026-10-30T06:00:00-03:00",
+      "type": "abm_link",
+      "participationId": "7a462608-3159-4fb8-882f-5e8acfa6fbc8",
+      "originalDutyId": "cbb04f9b-413e-4019-9fb4-81f666e430f6",
+      "documentFunction": "Cadete de Dia ao 1º Ano",
+      "registeredRole": "aluno_dia",
+      "roleDifference": false,
+      "recordId": "2ca43c13-f078-46f4-a5d9-0cac302ab919",
+      "approvedMinutes": 720
+    },
+    {
+      "sourceRow": 14,
+      "studentId": "33333333-3333-3333-3333-333333333322",
+      "name": "SAMILO",
+      "startsAt": "2026-10-29T06:00:00-03:00",
+      "endsAt": "2026-10-30T06:00:00-03:00",
+      "type": "abm_link",
+      "participationId": "474effe8-afc5-42a8-b5aa-7babb898764d",
+      "originalDutyId": "2b102c34-f9cc-4362-b7bd-e648b5e8faca",
+      "documentFunction": "Apoio ao Dia ao 1º Ano",
+      "registeredRole": "apoio_1",
+      "roleDifference": false,
+      "recordId": "385e3832-cb43-4881-8086-b9be712c3b83",
+      "approvedMinutes": 720
+    },
+    {
+      "sourceRow": 15,
+      "studentId": "33333333-3333-3333-3333-333333333314",
+      "name": "ARIADNE",
+      "startsAt": "2026-10-29T18:00:00-03:00",
+      "endsAt": "2026-10-30T06:00:00-03:00",
+      "type": "direct_cfsd",
+      "turnId": "e243338c-4eae-402c-8365-2233397304d1",
+      "participationId": "751c5762-be2d-4a18-a20f-58d79e4f428e",
+      "recordId": "d7c12bb1-92e2-4281-9afa-6bcac1809276",
+      "approvedMinutes": 720,
+      "historicalException": false
+    },
+    {
+      "sourceRow": 16,
+      "studentId": "33333333-3333-3333-3333-333333333318",
+      "name": "SERRA DIAS",
+      "startsAt": "2026-10-29T18:00:00-03:00",
+      "endsAt": "2026-10-30T06:00:00-03:00",
+      "type": "direct_cfsd",
+      "turnId": "e243338c-4eae-402c-8365-2233397304d1",
+      "participationId": "789af50d-6758-496a-b9e1-86e3b00d4c29",
+      "recordId": "47a04996-1b91-455b-97c2-85de3e9bdbe7",
+      "approvedMinutes": 720,
+      "historicalException": false
+    },
+    {
+      "sourceRow": 17,
+      "studentId": "33333333-3333-3333-3333-333333333316",
+      "name": "DIAS JUNIOR",
+      "startsAt": "2026-10-30T06:00:00-03:00",
+      "endsAt": "2026-10-31T06:00:00-03:00",
+      "type": "abm_link",
+      "participationId": "e8d1835a-162f-4ee4-b1d1-4228f749eaaf",
+      "originalDutyId": "54184af6-204d-4806-b70d-f69c63706469",
+      "documentFunction": "Cadete de Dia ao 1º Ano",
+      "registeredRole": "aluno_dia",
+      "roleDifference": false,
+      "recordId": "e3a227f0-d5c9-4aaa-9df2-2bcff739359c",
+      "approvedMinutes": 720
+    },
+    {
+      "sourceRow": 18,
+      "studentId": "33333333-3333-3333-3333-333333333330",
+      "name": "JULIANA",
+      "startsAt": "2026-10-30T06:00:00-03:00",
+      "endsAt": "2026-10-31T06:00:00-03:00",
+      "type": "abm_link",
+      "participationId": "3d515c61-f42f-40d2-9ade-a5f738e67048",
+      "originalDutyId": "3dc27cf3-0353-4bdc-b216-4cb4b79f31e6",
+      "documentFunction": "Apoio ao Dia ao 1º Ano",
+      "registeredRole": "apoio_1",
+      "roleDifference": false,
+      "recordId": "d6a917be-157e-4fa1-bbed-e1967a05a0fa",
+      "approvedMinutes": 720
+    },
+    {
+      "sourceRow": 19,
+      "studentId": "33333333-3333-3333-3333-333333333303",
+      "name": "P. AMARAL",
+      "startsAt": "2026-10-30T18:00:00-03:00",
+      "endsAt": "2026-10-31T06:00:00-03:00",
+      "type": "direct_cfsd",
+      "turnId": "50503914-9183-4074-9e3a-38b6b4d11ae1",
+      "participationId": "9cd3efe7-f1af-457d-ae5d-86404271601e",
+      "recordId": "ee1096f8-89e3-497e-986b-3d7e4321366b",
+      "approvedMinutes": 720,
+      "historicalException": false
+    },
+    {
+      "sourceRow": 20,
+      "studentId": "33333333-3333-3333-3333-333333333304",
+      "name": "V. MARTINS",
+      "startsAt": "2026-10-30T18:00:00-03:00",
+      "endsAt": "2026-10-31T06:00:00-03:00",
+      "type": "direct_cfsd",
+      "turnId": "50503914-9183-4074-9e3a-38b6b4d11ae1",
+      "participationId": "cc32ab45-b0d3-4eef-98e3-855f1312639f",
+      "recordId": "2ab80879-1568-43a5-9b13-b9581afa253c",
+      "approvedMinutes": 720,
+      "historicalException": false
+    }
+  ],
+  "historicalAttestation": {
+    "id": "1ef10a25-69fc-491f-860a-d28124492b41",
+    "reason": "Registro histórico de Cristine expressamente confirmado pela Coordenação neste chat; apoio em 27/10, 18h, a 28/10, 06h, com 12h de Liderança. Intervalo histórico de 12h após USB de 26/10, 18h, a 27/10, 06h. USB e sua homologação preservados; regra de descanso das novas escalas mantida.",
+    "ends_at": "2026-10-28T09:00:00+00:00",
+    "starts_at": "2026-10-27T21:00:00+00:00",
+    "created_at": "2026-11-15T01:22:30.047149+00:00",
+    "created_by": "3c374559-2460-4afc-bfb9-95191fd5c1d5",
+    "request_id": "7da6000e-0d43-447f-b8fc-7a24e93dacd9",
+    "student_id": "33333333-3333-3333-3333-333333333309",
+    "activity_id": "f33a4233-a392-425d-a00d-d7c1594323b2",
+    "source_hash": "eb7c0bf50cb5ab802a5b2b83ab93f511",
+    "paper_reference": "Confirmação da Coordenação comunicada neste chat em 14/11/2026: cumprimento das 20 participações T5; 12h de Liderança por participação.",
+    "request_payload": {
+      "paper": "Confirmação da Coordenação comunicada neste chat em 14/11/2026: cumprimento das 20 participações T5; 12h de Liderança por participação.",
+      "prior": "ed658949-2a5c-4a43-b69f-20f588c4337b",
+      "reason": "Registro histórico de Cristine expressamente confirmado pela Coordenação neste chat; apoio em 27/10, 18h, a 28/10, 06h, com 12h de Liderança. Intervalo histórico de 12h após USB de 26/10, 18h, a 27/10, 06h. USB e sua homologação preservados; regra de descanso das novas escalas mantida.",
+      "student": "33333333-3333-3333-3333-333333333309",
+      "activity": "f33a4233-a392-425d-a00d-d7c1594323b2",
+      "sourceHash": "eb7c0bf50cb5ab802a5b2b83ab93f511",
+      "supervisor": "Cap Trajano"
+    },
+    "supervisor_name": "Cap Trajano",
+    "prior_assignment_id": "ed658949-2a5c-4a43-b69f-20f588c4337b"
+  },
+  "preservation": {
+    "preexistingRowsChecked": 3637,
+    "before": [
+      {
+        "name": "duty_assignments",
+        "rows": 263,
+        "hash": "2fcda0d3cc1f84b1ab5aed4552319e7d"
+      },
+      {
+        "name": "duty_permanence_services",
+        "rows": 77,
+        "hash": "dffe3b608985e1f67db3ed57fffa2009"
+      },
+      {
+        "name": "duty_rosters",
+        "rows": 81,
+        "hash": "1d0f40032ea5fc41d8c9d52fccf97e0a"
+      },
+      {
+        "name": "internship_activity_types",
+        "rows": 5,
+        "hash": "159629dea5f6c493bbc221f155b8fb39"
+      },
+      {
+        "name": "internship_assignments",
+        "rows": 530,
+        "hash": "e77db0217338bbae54c31d0507d35605"
+      },
+      {
+        "name": "internship_cfsd_activities",
+        "rows": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "name": "internship_cfsd_turns",
+        "rows": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "name": "internship_evaluations",
+        "rows": 492,
+        "hash": "36c6e7cb89f576a42fcd379719441320"
+      },
+      {
+        "name": "internship_execution_records",
+        "rows": 396,
+        "hash": "64051dd3df87e3e88b15553bb7b2d0f9"
+      },
+      {
+        "name": "internship_official_workload",
+        "rows": 376,
+        "hash": "80871fca1b33731bd29d40c8907b98c8"
+      },
+      {
+        "name": "internship_operation_plans",
+        "rows": 20,
+        "hash": "619087f5631de4bd8642d3343af1ec08"
+      },
+      {
+        "name": "internship_programs",
+        "rows": 1,
+        "hash": "74d38b89ec64d6c2cdac8eda97d111ba"
+      },
+      {
+        "name": "internship_resources",
+        "rows": 11,
+        "hash": "30fde179b947e20462f2b6f4c314a3af"
+      },
+      {
+        "name": "internship_score_conversions",
+        "rows": 374,
+        "hash": "06090f3a8cdb64881802b94889cdf7e2"
+      },
+      {
+        "name": "internship_score_reviews",
+        "rows": 328,
+        "hash": "3831b47812bde32f1657b2caacc653e8"
+      },
+      {
+        "name": "internship_shift_templates",
+        "rows": 18,
+        "hash": "c3ba44b61a4570a4226899621dc03856"
+      },
+      {
+        "name": "internship_shifts",
+        "rows": 478,
+        "hash": "ce6b62aff1874fa9f604bd8c361834b0"
+      },
+      {
+        "name": "internship_sites",
+        "rows": 8,
+        "hash": "60123234c3c3eb9ab0d99fae0c83e73d"
+      },
+      {
+        "name": "schedule_assignments",
+        "rows": 132,
+        "hash": "f075a8e7a6ad7f70d14cc1da9244083f"
+      },
+      {
+        "name": "schedule_documents",
+        "rows": 47,
+        "hash": "4c642fca09aa0e3fed8cf2ccf6963358"
+      }
+    ],
+    "originalRowsAfter": [
+      {
+        "name": "duty_assignments",
+        "rows": 263,
+        "hash": "2fcda0d3cc1f84b1ab5aed4552319e7d"
+      },
+      {
+        "name": "duty_permanence_services",
+        "rows": 77,
+        "hash": "dffe3b608985e1f67db3ed57fffa2009"
+      },
+      {
+        "name": "duty_rosters",
+        "rows": 81,
+        "hash": "1d0f40032ea5fc41d8c9d52fccf97e0a"
+      },
+      {
+        "name": "internship_activity_types",
+        "rows": 5,
+        "hash": "159629dea5f6c493bbc221f155b8fb39"
+      },
+      {
+        "name": "internship_assignments",
+        "rows": 530,
+        "hash": "e77db0217338bbae54c31d0507d35605"
+      },
+      {
+        "name": "internship_cfsd_activities",
+        "rows": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "name": "internship_cfsd_turns",
+        "rows": 0,
+        "hash": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      {
+        "name": "internship_evaluations",
+        "rows": 492,
+        "hash": "36c6e7cb89f576a42fcd379719441320"
+      },
+      {
+        "name": "internship_execution_records",
+        "rows": 396,
+        "hash": "64051dd3df87e3e88b15553bb7b2d0f9"
+      },
+      {
+        "name": "internship_official_workload",
+        "rows": 376,
+        "hash": "80871fca1b33731bd29d40c8907b98c8"
+      },
+      {
+        "name": "internship_operation_plans",
+        "rows": 20,
+        "hash": "619087f5631de4bd8642d3343af1ec08"
+      },
+      {
+        "name": "internship_programs",
+        "rows": 1,
+        "hash": "74d38b89ec64d6c2cdac8eda97d111ba"
+      },
+      {
+        "name": "internship_resources",
+        "rows": 11,
+        "hash": "30fde179b947e20462f2b6f4c314a3af"
+      },
+      {
+        "name": "internship_score_conversions",
+        "rows": 374,
+        "hash": "06090f3a8cdb64881802b94889cdf7e2"
+      },
+      {
+        "name": "internship_score_reviews",
+        "rows": 328,
+        "hash": "3831b47812bde32f1657b2caacc653e8"
+      },
+      {
+        "name": "internship_shift_templates",
+        "rows": 18,
+        "hash": "c3ba44b61a4570a4226899621dc03856"
+      },
+      {
+        "name": "internship_shifts",
+        "rows": 478,
+        "hash": "ce6b62aff1874fa9f604bd8c361834b0"
+      },
+      {
+        "name": "internship_sites",
+        "rows": 8,
+        "hash": "60123234c3c3eb9ab0d99fae0c83e73d"
+      },
+      {
+        "name": "schedule_assignments",
+        "rows": 132,
+        "hash": "f075a8e7a6ad7f70d14cc1da9244083f"
+      },
+      {
+        "name": "schedule_documents",
+        "rows": 47,
+        "hash": "4c642fca09aa0e3fed8cf2ccf6963358"
+      }
+    ],
+    "allPreexistingRowsUnchanged": true,
+    "workloadDeltas": [
+      {
+        "studentId": "33333333-3333-3333-3333-333333333301",
+        "name": "RIVALDO",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333302",
+        "name": "IAN LIMA",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333303",
+        "name": "P. AMARAL",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333304",
+        "name": "V. MARTINS",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333305",
+        "name": "SABRINA",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333306",
+        "name": "CAXIAS",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333307",
+        "name": "GABRIEL",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333308",
+        "name": "PABLO",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333309",
+        "name": "CRISTINE",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333310",
+        "name": "GEOVAN",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333311",
+        "name": "GLEITON",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333312",
+        "name": "FERNANDES",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333313",
+        "name": "GIOVANNA",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333314",
+        "name": "ARIADNE",
+        "delta": 1440,
+        "expected": 1440
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333315",
+        "name": "CAMPOS",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333316",
+        "name": "DIAS JUNIOR",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333317",
+        "name": "SALES",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333318",
+        "name": "SERRA DIAS",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333319",
+        "name": "FREIRE",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333320",
+        "name": "T. SANTOS",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333321",
+        "name": "JOAO",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333322",
+        "name": "SAMILO",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333323",
+        "name": "M. NASCIMENTO",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333324",
+        "name": "ARTUR",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333325",
+        "name": "FREDSON",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333326",
+        "name": "SILVA NUNES",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333328",
+        "name": "J. BORGES",
+        "delta": 1440,
+        "expected": 1440
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333329",
+        "name": "CAROLINA",
+        "delta": 0,
+        "expected": 0
+      },
+      {
+        "studentId": "33333333-3333-3333-3333-333333333330",
+        "name": "JULIANA",
+        "delta": 720,
+        "expected": 720
+      },
+      {
+        "studentId": "711a0481-3a38-42e4-8aed-bec0cb22ef49",
+        "name": "HAMILTON",
+        "delta": 0,
+        "expected": 0
+      }
+    ],
+    "onlyExpected18CadetsGainedCredit": true,
+    "guardsBefore": [
+      {
+        "name": "internship_assert_rest_frequency",
+        "hash": "44113e5126386e039351563561367f55"
+      },
+      {
+        "name": "internship_check_assignment",
+        "hash": "f56aadf3cce3c3e26734306455831470"
+      },
+      {
+        "name": "internship_guard_execution",
+        "hash": "3e287cf398fbcbd23d6efc1e1ac270b1"
+      },
+      {
+        "name": "internship_guard_rest_frequency",
+        "hash": "a55c8be487cd6901d355635b360c5d2e"
+      },
+      {
+        "name": "internship_homologate_execution",
+        "hash": "4701e34f3bd948d51e91935a170500db"
+      }
+    ],
+    "guardsAfter": [
+      {
+        "name": "internship_assert_rest_frequency",
+        "hash": "44113e5126386e039351563561367f55"
+      },
+      {
+        "name": "internship_check_assignment",
+        "hash": "ca4269f2bada065c1bdf74abac745c6d"
+      },
+      {
+        "name": "internship_guard_execution",
+        "hash": "3e287cf398fbcbd23d6efc1e1ac270b1"
+      },
+      {
+        "name": "internship_guard_rest_frequency",
+        "hash": "a55c8be487cd6901d355635b360c5d2e"
+      },
+      {
+        "name": "internship_homologate_execution",
+        "hash": "4701e34f3bd948d51e91935a170500db"
+      }
+    ],
+    "guardChange": "Somente a condição de descanso da guarda central ganhou a consulta ao atesto histórico; demais condições e guardas idênticas."
+  },
+  "validation": {
+    "disposablePostgresChecks": 172,
+    "atomicWrite": true,
+    "postWriteVerificationAll30Cadets": true,
+    "productionUi": {
+      "activityAndSupervisorVisible": true,
+      "confirmedDirectTurns": 5,
+      "homologatedAbmEntries": 10,
+      "previewParticipations": 20,
+      "previewCadets": 18,
+      "previewApprovedHours": 240,
+      "historicalRestAlertRetained": true
+    },
+    "securityAdvisorChanges": {
+      "added": [],
+      "removed": []
+    },
+    "databaseSecurity": {
+      "audit_entries": 47,
+      "historical_rls": true,
+      "anonymous_functions": 0
+    }
+  },
+  "remainingWorkForThisRequest": []
+}

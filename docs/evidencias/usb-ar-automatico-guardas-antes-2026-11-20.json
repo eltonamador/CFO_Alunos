@@ -1,0 +1,47 @@
+[
+  {
+    "function_name": "internship_private.beach_instruction_conflict",
+    "arguments": "p_program_id uuid, p_start timestamp with time zone, p_end timestamp with time zone",
+    "hash": "05f8c314ca23e552a809768ae0c26a45"
+  },
+  {
+    "function_name": "internship_private.normalize_beach_execution",
+    "arguments": "",
+    "hash": "7506d6c5ba00912f63660e8928448250"
+  },
+  {
+    "function_name": "internship_private.process_beach_credits",
+    "arguments": "",
+    "hash": "979d858493be7dc3e50629938cb2e684"
+  },
+  {
+    "function_name": "public.internship_cfsd_guard_execution",
+    "arguments": "",
+    "hash": "7faccf3b1e78e6b4870dc5f95ab49a6e"
+  },
+  {
+    "function_name": "public.internship_guard_assignment",
+    "arguments": "",
+    "hash": "a89506ecd21e1f1d181d82c81315429b"
+  },
+  {
+    "function_name": "public.internship_guard_early_exit_approval",
+    "arguments": "",
+    "hash": "058eab4599fda1f8afbee8a2ff72c407"
+  },
+  {
+    "function_name": "public.internship_guard_execution",
+    "arguments": "",
+    "hash": "bc2bc16f30a9551d6d8c28776a0b9053"
+  },
+  {
+    "function_name": "public.internship_guard_shift",
+    "arguments": "",
+    "hash": "3ee37c2be9f82fa82184957b00dbb67e"
+  },
+  {
+    "function_name": "public.internship_homologate_execution",
+    "arguments": "p_assignment_id uuid, p_attendance_status text, p_actual_starts_at timestamp with time zone, p_actual_ends_at timestamp with time zone, p_approved_minutes integer, p_supervisor_name text, p_paper_reference text, p_occurrence_reason text, p_occurrence_justified boolean, p_decision_reason text",
+    "hash": "e2ccbcb956e8eaf28558883aec7aef36"
+  }
+]

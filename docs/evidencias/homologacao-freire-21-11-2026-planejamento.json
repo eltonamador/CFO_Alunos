@@ -1,0 +1,45 @@
+{
+  "payload": {
+    "batchId": "4d7d62df-28b1-454f-a843-4d9921c35de9",
+    "actorId": "3c374559-2460-4afc-bfb9-95191fd5c1d5",
+    "programId": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+    "rows": [
+      {
+        "exit": {
+          "id": "e97af3f8-432f-4efc-890b-ed15755e5682",
+          "assignment_id": "0299497f-1986-4676-86f1-1f060011f940",
+          "student_id": "33333333-3333-3333-3333-333333333319",
+          "point_type": "saida",
+          "recorded_at": "2026-11-21T10:59:44.138469+00:00",
+          "location_status": "fora"
+        },
+        "name": "FREIRE",
+        "entry": {
+          "id": "d9613b15-64c4-4b18-ab00-d716f592a909",
+          "assignment_id": "0299497f-1986-4676-86f1-1f060011f940",
+          "student_id": "33333333-3333-3333-3333-333333333319",
+          "point_type": "entrada",
+          "recorded_at": "2026-11-20T22:52:25.410493+00:00",
+          "location_status": "dentro"
+        },
+        "ends_at": "2026-11-21T09:00:00+00:00",
+        "activity": "usb",
+        "starts_at": "2026-11-20T21:00:00+00:00",
+        "student_id": "33333333-3333-3333-3333-333333333319",
+        "assignment_id": "0299497f-1986-4676-86f1-1f060011f940",
+        "evaluation_id": "a458f12a-2527-4d51-ab41-9f6a7e0499db",
+        "planned_minutes": 720,
+        "supervisor_name": "Tenente Di Lorena",
+        "evaluation_version": 1,
+        "source_fingerprint": "a5dfcab8376dc025512e5538ced69d87",
+        "approved_minutes": 720,
+        "actual_starts_at": "2026-11-20T22:52:00.000Z",
+        "actual_ends_at": "2026-11-21T09:00:00.000Z",
+        "attendance_status": "parcial",
+        "paper_reference": "Avaliação digital a458f12a-2527-4d51-ab41-9f6a7e0499db · v1 · Coordenação 21/11/2026 · lote 4d7d62df-28b1-454f-a843-4d9921c35de9",
+        "decision_reason": "Coordenação confirmou cumprimento, autorizou 12h e determinou considerar saída às 06h de 21/11; ponto posterior fora do local preservado.",
+        "occurrence_reason": "Saída às 06h atestada pela Coordenação; ponto original preservado."
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "payload": {
+    "batchId": "77e2b79a-1c7f-4628-aa09-0b90ea538e34",
+    "actorId": "3c374559-2460-4afc-bfb9-95191fd5c1d5",
+    "programId": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+    "rows": [
+      {
+        "exit": {
+          "id": "e9786b3a-a9d0-4e22-a882-684941e38db6",
+          "assignment_id": "1d5c58d9-8256-4062-abb2-763912094042",
+          "student_id": "33333333-3333-3333-3333-333333333329",
+          "point_type": "saida",
+          "recorded_at": "2026-11-18T20:56:49.293025+00:00",
+          "location_status": "fora"
+        },
+        "name": "CAROLINA",
+        "entry": {
+          "id": "093e8b33-d4fe-4a37-923b-4a25da95a449",
+          "assignment_id": "1d5c58d9-8256-4062-abb2-763912094042",
+          "student_id": "33333333-3333-3333-3333-333333333329",
+          "point_type": "entrada",
+          "recorded_at": "2026-11-18T00:04:31.741323+00:00",
+          "location_status": "dentro"
+        },
+        "ends_at": "2026-11-18T09:00:00+00:00",
+        "activity": "usb",
+        "starts_at": "2026-11-17T21:00:00+00:00",
+        "student_id": "33333333-3333-3333-3333-333333333329",
+        "assignment_id": "1d5c58d9-8256-4062-abb2-763912094042",
+        "evaluation_id": "244813da-44dd-49dc-a461-61cbfb821047",
+        "planned_minutes": 720,
+        "supervisor_name": "Ten Ranon",
+        "evaluation_version": 2,
+        "source_fingerprint": "36bf9e975d3a474f7f492fd84a553bae",
+        "approved_minutes": 720,
+        "actual_starts_at": "2026-11-18T00:04:00.000Z",
+        "actual_ends_at": "2026-11-18T09:00:00.000Z",
+        "attendance_status": "parcial",
+        "paper_reference": "Avaliação digital 244813da-44dd-49dc-a461-61cbfb821047 · v2 · atesto Coordenação 21/11/2026 · lote 77e2b79a-1c7f-4628-aa09-0b90ea538e34",
+        "decision_reason": "Coordenação confirmou cumprimento e determinou considerar saída às 06h de 18/11; ponto posterior fora do local preservado sem alteração. Autorização expressa reiterada pela Coordenação neste chat após revisão automática.",
+        "occurrence_reason": "Saída às 06h atestada pela Coordenação; ponto original preservado."
+      }
+    ]
+  }
+}

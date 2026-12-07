@@ -1,0 +1,132 @@
+[
+  {
+    "name": "duty_assignments",
+    "count": 279,
+    "hash": "ea2845a016b682c8a7d678bc2735ad8c"
+  },
+  {
+    "name": "duty_permanence_services",
+    "count": 84,
+    "hash": "60a79168e1501e3edf985a06eb9402c6"
+  },
+  {
+    "name": "duty_rosters",
+    "count": 88,
+    "hash": "6e5e3803ac3056e59b1ae8680ab6ab16"
+  },
+  {
+    "name": "internship_activity_types",
+    "count": 5,
+    "hash": "01b547a175cff2094f29cb6293e1a3f8"
+  },
+  {
+    "name": "internship_assignments",
+    "count": 594,
+    "hash": "d9105ff84b8151172b5643f71a1b029c"
+  },
+  {
+    "name": "internship_attendance_points",
+    "count": 801,
+    "hash": "2b04951622f65737b546c801a5616991"
+  },
+  {
+    "name": "internship_cadet_reports",
+    "count": 83,
+    "hash": "88c66a1fda4af03e4487c344a15930b9"
+  },
+  {
+    "name": "internship_cfsd_abm_executions",
+    "count": 12,
+    "hash": "09e56a6d41d2661de1cec1c366659dfe"
+  },
+  {
+    "name": "internship_cfsd_abm_links",
+    "count": 12,
+    "hash": "3d3594dc411654d175d6bed10e5961e6"
+  },
+  {
+    "name": "internship_cfsd_activities",
+    "count": 2,
+    "hash": "4fe244b95f3dcd44574e8880223a3135"
+  },
+  {
+    "name": "internship_cfsd_t5_authorizations",
+    "count": 2,
+    "hash": "9158183164de8585e93a89911fcf7b6f"
+  },
+  {
+    "name": "internship_cfsd_t5_historical_attestations",
+    "count": 1,
+    "hash": "74a1c4c7140e9f18eef1f7d76ea0f59d"
+  },
+  {
+    "name": "internship_cfsd_turns",
+    "count": 6,
+    "hash": "acb88ffdf1c37fa133b2525c82a0159c"
+  },
+  {
+    "name": "internship_evaluations",
+    "count": 542,
+    "hash": "a7cd64969404728c137ad1c3f80579c3"
+  },
+  {
+    "name": "internship_execution_records",
+    "count": 457,
+    "hash": "a5438c001187d1e1ff8284dce8c688f8"
+  },
+  {
+    "name": "internship_official_workload",
+    "count": 408,
+    "hash": "770caa22e478970e5a66b1406b193256"
+  },
+  {
+    "name": "internship_operation_plans",
+    "count": 23,
+    "hash": "b1f82693d2b64a06c217258ce19750d8"
+  },
+  {
+    "name": "internship_programs",
+    "count": 1,
+    "hash": "74d38b89ec64d6c2cdac8eda97d111ba"
+  },
+  {
+    "name": "internship_resources",
+    "count": 13,
+    "hash": "80ee85dc7fb81b9856b79d2a9b23ca0a"
+  },
+  {
+    "name": "internship_score_conversions",
+    "count": 384,
+    "hash": "a741b3c2227fa072ea858329f4ae534b"
+  },
+  {
+    "name": "internship_score_reviews",
+    "count": 338,
+    "hash": "86952a28c8bcbd03be17326594b70c6c"
+  },
+  {
+    "name": "internship_shift_templates",
+    "count": 18,
+    "hash": "0be393bd38bd595de7e4ca6e491d4d0e"
+  },
+  {
+    "name": "internship_shifts",
+    "count": 534,
+    "hash": "adbaad2337c3a503662284d82c856a90"
+  },
+  {
+    "name": "internship_sites",
+    "count": 10,
+    "hash": "874897ae8ee4ab3e667eaa6cfc39d71c"
+  },
+  {
+    "name": "schedule_assignments",
+    "count": 132,
+    "hash": "0b8378bf05c66d1a8f5cf8e188b7f27d"
+  },
+  {
+    "name": "schedule_documents",
+    "count": 48,
+    "hash": "60736efd84ab63455e742177d9d8d678"
+  }
+]

@@ -1,0 +1,349 @@
+{
+  "checkedAt": "2026-11-15T12:51:16.397Z",
+  "projectId": "prj_zn6bSa2tCzzLwDJdeHDOdQ2a9KwS",
+  "deploymentId": "dpl_Ez4Eqru2rzrhp7t2vGCxHTXtbbxb",
+  "status": "READY/PROMOTED",
+  "baseDeployment": "dpl_3xccMu4ChXKQ5Cn7wXMFPqCfRqt6",
+  "productionUrl": "https://cfo-alunos.vercel.app/coordenacao/estagio/monitoramento",
+  "authorizedScope": [
+    "Align Excel headings",
+    "Explain monitoring rest warning and recorded historical attestation",
+    "Display percentage progress and remaining deadline alongside cards",
+    "Show PDF ABM section caption; credits already included"
+  ],
+  "noMigrationOrDataWrites": true,
+  "tests": {
+    "targeted": 50,
+    "reportTestsAfterPdfChange": 38,
+    "typeScript": "passed",
+    "eslint": "passed",
+    "remoteBuild": "passed"
+  },
+  "preservation": {
+    "before": [
+      {
+        "name": "duty_assignments",
+        "rows": 263,
+        "hash": "2fcda0d3cc1f84b1ab5aed4552319e7d"
+      },
+      {
+        "name": "duty_permanence_services",
+        "rows": 77,
+        "hash": "dffe3b608985e1f67db3ed57fffa2009"
+      },
+      {
+        "name": "duty_rosters",
+        "rows": 81,
+        "hash": "1d0f40032ea5fc41d8c9d52fccf97e0a"
+      },
+      {
+        "name": "internship_activity_types",
+        "rows": 5,
+        "hash": "159629dea5f6c493bbc221f155b8fb39"
+      },
+      {
+        "name": "internship_assignments",
+        "rows": 540,
+        "hash": "4d873e4dd3eab8368fcc5ef718136773"
+      },
+      {
+        "name": "internship_cfsd_abm_executions",
+        "rows": 10,
+        "hash": "5d6d833e78bb42fa6c77bce5de47aaa3"
+      },
+      {
+        "name": "internship_cfsd_abm_links",
+        "rows": 10,
+        "hash": "c9c7e913b60f175ad965641e379a59f3"
+      },
+      {
+        "name": "internship_cfsd_activities",
+        "rows": 1,
+        "hash": "7f2fd1cf866e9efd517452dad5f71b67"
+      },
+      {
+        "name": "internship_cfsd_t5_authorizations",
+        "rows": 1,
+        "hash": "ca82a046b694c34b4762c5e6e15d131b"
+      },
+      {
+        "name": "internship_cfsd_t5_historical_attestations",
+        "rows": 1,
+        "hash": "74a1c4c7140e9f18eef1f7d76ea0f59d"
+      },
+      {
+        "name": "internship_cfsd_turns",
+        "rows": 5,
+        "hash": "4062238593c13691eb3bb1286abf9b73"
+      },
+      {
+        "name": "internship_evaluations",
+        "rows": 495,
+        "hash": "7b1c39f5c2bcb8d4df03de853d60978a"
+      },
+      {
+        "name": "internship_execution_records",
+        "rows": 406,
+        "hash": "671ffb091e9aa1a8cb60eae49b50666d"
+      },
+      {
+        "name": "internship_official_workload",
+        "rows": 396,
+        "hash": "e1d984da0172c974919d9bd38b0541bc"
+      },
+      {
+        "name": "internship_operation_plans",
+        "rows": 21,
+        "hash": "6178f789c321e936919377e18c4b583a"
+      },
+      {
+        "name": "internship_programs",
+        "rows": 1,
+        "hash": "74d38b89ec64d6c2cdac8eda97d111ba"
+      },
+      {
+        "name": "internship_resources",
+        "rows": 12,
+        "hash": "9a50576c461b4eafe86073fbcf8222fd"
+      },
+      {
+        "name": "internship_score_conversions",
+        "rows": 374,
+        "hash": "06090f3a8cdb64881802b94889cdf7e2"
+      },
+      {
+        "name": "internship_score_reviews",
+        "rows": 328,
+        "hash": "3831b47812bde32f1657b2caacc653e8"
+      },
+      {
+        "name": "internship_shift_templates",
+        "rows": 18,
+        "hash": "c3ba44b61a4570a4226899621dc03856"
+      },
+      {
+        "name": "internship_shifts",
+        "rows": 483,
+        "hash": "74fa1cc8d9fedead1bbe0e195966c20a"
+      },
+      {
+        "name": "internship_sites",
+        "rows": 9,
+        "hash": "f221a44083eca33e0edd3da5369d0f54"
+      },
+      {
+        "name": "schedule_assignments",
+        "rows": 132,
+        "hash": "f075a8e7a6ad7f70d14cc1da9244083f"
+      },
+      {
+        "name": "schedule_documents",
+        "rows": 47,
+        "hash": "4c642fca09aa0e3fed8cf2ccf6963358"
+      }
+    ],
+    "after": [
+      {
+        "name": "duty_assignments",
+        "rows": 263,
+        "hash": "2fcda0d3cc1f84b1ab5aed4552319e7d"
+      },
+      {
+        "name": "duty_permanence_services",
+        "rows": 77,
+        "hash": "dffe3b608985e1f67db3ed57fffa2009"
+      },
+      {
+        "name": "duty_rosters",
+        "rows": 81,
+        "hash": "1d0f40032ea5fc41d8c9d52fccf97e0a"
+      },
+      {
+        "name": "internship_activity_types",
+        "rows": 5,
+        "hash": "159629dea5f6c493bbc221f155b8fb39"
+      },
+      {
+        "name": "internship_assignments",
+        "rows": 540,
+        "hash": "4d873e4dd3eab8368fcc5ef718136773"
+      },
+      {
+        "name": "internship_cfsd_abm_executions",
+        "rows": 10,
+        "hash": "5d6d833e78bb42fa6c77bce5de47aaa3"
+      },
+      {
+        "name": "internship_cfsd_abm_links",
+        "rows": 10,
+        "hash": "c9c7e913b60f175ad965641e379a59f3"
+      },
+      {
+        "name": "internship_cfsd_activities",
+        "rows": 1,
+        "hash": "7f2fd1cf866e9efd517452dad5f71b67"
+      },
+      {
+        "name": "internship_cfsd_t5_authorizations",
+        "rows": 1,
+        "hash": "ca82a046b694c34b4762c5e6e15d131b"
+      },
+      {
+        "name": "internship_cfsd_t5_historical_attestations",
+        "rows": 1,
+        "hash": "74a1c4c7140e9f18eef1f7d76ea0f59d"
+      },
+      {
+        "name": "internship_cfsd_turns",
+        "rows": 5,
+        "hash": "4062238593c13691eb3bb1286abf9b73"
+      },
+      {
+        "name": "internship_evaluations",
+        "rows": 495,
+        "hash": "7b1c39f5c2bcb8d4df03de853d60978a"
+      },
+      {
+        "name": "internship_execution_records",
+        "rows": 406,
+        "hash": "671ffb091e9aa1a8cb60eae49b50666d"
+      },
+      {
+        "name": "internship_official_workload",
+        "rows": 396,
+        "hash": "e1d984da0172c974919d9bd38b0541bc"
+      },
+      {
+        "name": "internship_operation_plans",
+        "rows": 21,
+        "hash": "6178f789c321e936919377e18c4b583a"
+      },
+      {
+        "name": "internship_programs",
+        "rows": 1,
+        "hash": "74d38b89ec64d6c2cdac8eda97d111ba"
+      },
+      {
+        "name": "internship_resources",
+        "rows": 12,
+        "hash": "9a50576c461b4eafe86073fbcf8222fd"
+      },
+      {
+        "name": "internship_score_conversions",
+        "rows": 374,
+        "hash": "06090f3a8cdb64881802b94889cdf7e2"
+      },
+      {
+        "name": "internship_score_reviews",
+        "rows": 328,
+        "hash": "3831b47812bde32f1657b2caacc653e8"
+      },
+      {
+        "name": "internship_shift_templates",
+        "rows": 18,
+        "hash": "c3ba44b61a4570a4226899621dc03856"
+      },
+      {
+        "name": "internship_shifts",
+        "rows": 483,
+        "hash": "74fa1cc8d9fedead1bbe0e195966c20a"
+      },
+      {
+        "name": "internship_sites",
+        "rows": 9,
+        "hash": "f221a44083eca33e0edd3da5369d0f54"
+      },
+      {
+        "name": "schedule_assignments",
+        "rows": 132,
+        "hash": "f075a8e7a6ad7f70d14cc1da9244083f"
+      },
+      {
+        "name": "schedule_documents",
+        "rows": 47,
+        "hash": "4c642fca09aa0e3fed8cf2ccf6963358"
+      }
+    ],
+    "changed": []
+  },
+  "t5": {
+    "homologatedParticipations": 20,
+    "distinctCadets": 18,
+    "leadershipMinutes": 14400,
+    "abmLinks": 10,
+    "directAssignments": 10,
+    "duplicatedAbmCommitments": 0
+  },
+  "monitoring": {
+    "officialMinutes": 276840,
+    "remainingMinutes": 173160,
+    "minimumMinutes": 450000,
+    "completedPercent": 61.52,
+    "remainingPercent": 38.48,
+    "pendingMinutes": 4320,
+    "futureMinutes": 4560,
+    "shortRests": 1,
+    "overlaps": 0,
+    "historicalAttested": 1,
+    "unattestedIssues": 0,
+    "case": {
+      "cadet": "CRISTINE",
+      "previousEndLocal": "2026-10-27T06:00:00-03:00",
+      "nextStartLocal": "2026-10-27T18:00:00-03:00",
+      "restMinutes": 720
+    }
+  },
+  "browser": {
+    "coordinationSession": "FRANCIELTON ARAÚJO AMADOR",
+    "dashboardChartVerified": true,
+    "historicalDisclosureVerified": true,
+    "consoleErrors": 0,
+    "screenshot": "/Users/elton.amador/.codex/visualizations/2026/11/14/01a1dbac-7ef1-7772-a3ea-f8a51c57069f/estagio-monitoramento-publicado.png"
+  },
+  "releaseSource": {
+    "deployment": "dpl_Ez4Eqru2rzrhp7t2vGCxHTXtbbxb",
+    "sourceFiles": 1035,
+    "changedFiles": [
+      "src/app/(app)/coordenacao/estagio/monitoramento/page.tsx",
+      "src/lib/reports/builders.ts",
+      "src/lib/reports/internship-report.test.ts",
+      "src/lib/reports/pdf-builders.ts",
+      "src/modules/internship-management/domain/monitoring.ts",
+      "src/modules/internship-management/domain/monitoringProgress.test.ts",
+      "src/modules/internship-management/domain/monitoringProgress.ts",
+      "src/modules/internship-management/domain/monitoringRest.test.ts",
+      "src/modules/internship-management/domain/monitoringRest.ts",
+      "src/modules/internship-management/infrastructure/monitoring.ts",
+      "src/modules/internship-management/presentation/MonitoringOverview.tsx",
+      "src/modules/internship-management/presentation/MonitoringRestAlerts.tsx"
+    ],
+    "removed": [],
+    "mismatches": [],
+    "nodeVersion": "24.x",
+    "stageRequiresAppLogin": true
+  },
+  "reports": {
+    "xlsx": "/Users/elton.amador/Downloads/Controle_Estagio_CFO2026.1_2026-11-15 (2).xlsx",
+    "xlsxSha256": "91a520334c9ed5631f2be167a81666b6c7a8deb871fdb2d03ee6cbe55d103a55",
+    "headersAligned": true,
+    "unchangedDataAndFormulaCells": 7436,
+    "summaryCadets": 30,
+    "officialMinutes": 276840,
+    "abmEntries": 10,
+    "directEntries": 10,
+    "t5Minutes": 14400,
+    "pdfPages": 80,
+    "pdfSummaryMatchesAll30Cadets": true,
+    "pdfAbmEntries": 10,
+    "pdfDirectEntries": 10,
+    "pdfIncludesNoDoubleCountingCaption": true,
+    "pdfSource": "/Users/elton.amador/Downloads/Controle_Estagio_CFO2026.1_2026-11-15 (3).pdf",
+    "pdfSha256": "7e37712484bd637367f2817cc685f4718754bcd851f5615000c777753d072265",
+    "xlsxBaseline": "/Users/elton.amador/Downloads/Controle_Estagio_CFO2026.1_2026-11-15 (1).xlsx"
+  },
+  "observability": {
+    "errorLogEntriesAfterBrowserAndReports": 0,
+    "since": "2026-11-15T12:43:00Z",
+    "deployment": "dpl_Ez4Eqru2rzrhp7t2vGCxHTXtbbxb"
+  }
+}

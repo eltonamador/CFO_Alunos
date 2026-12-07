@@ -1,0 +1,18 @@
+{
+  "requests": {
+    "ACTIVITY": "fcf9b60b-60c8-5d3f-ba2f-9bc1be9ba67a",
+    "TURN": "022b2d2a-2274-5a2f-baed-5444640fc162",
+    "LINK1": "d0f21481-3610-513b-ac6f-bade3d412a88",
+    "LINK2": "83e14b63-b383-5618-b362-7ee724591f41"
+  },
+  "authorizedParticipants": 6,
+  "minutesEach": 720,
+  "totalMinutes": 4320,
+  "supervisor": "Cap Trajano",
+  "start": "2026-11-14T16:00:00-03:00",
+  "end": "2026-11-15T04:00:00-03:00",
+  "attestation": "Confirma\u00e7\u00e3o expressa da Coordena\u00e7\u00e3o neste chat em 20/11/2026",
+  "status": "homologated",
+  "activityId": "363ad707-eb98-43f7-a364-6c4576526dc7",
+  "pdfSha256": "035f35c0a084dd1ebe4c648eb553229ebd38f53f6e99d766cf7da90b1db7431f"
+}

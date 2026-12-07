@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-11-20T21:11:18.681512+00:00",
+  "batchId": "eca42755-32ea-5d15-a59f-b4ec799c9677",
+  "approvedRecords": 20,
+  "affectedCadets": 15,
+  "addedMinutes": 15300,
+  "totalMinutes": 305508,
+  "remainingRequiredMinutes": 144492,
+  "percent": 67.89066666666666,
+  "unresolved": 17,
+  "unresolvedNominalMinutes": 12480,
+  "officialUniqueParticipations": 428,
+  "all30BalancesMatchGeneratorAndOfficialLedger": true,
+  "allPrevious408CreditsPreserved": true,
+  "allPrevious457ExecutionRecordsPreservedByAtomicCheck": true,
+  "unchangedSourceHashes": 24,
+  "oldLeadershipMinutes": 18720,
+  "ui": {
+    "checkedAt": "2026-11-20T18:12:00-03:00",
+    "page": "https://cfo-alunos.vercel.app/coordenacao/estagio/monitoramento",
+    "approved": "5091 h 48 min",
+    "percent": "67,9%",
+    "pending": "208 h 00 min"
+  },
+  "tests": {
+    "disposableSql": 15,
+    "productionTestWrites": 0
+  },
+  "note": "Foram gravadas somente as homologações autorizadas. Sem geração/publicação de escala, migração, deploy, alteração de avaliação ou nova automação permanente."
+}

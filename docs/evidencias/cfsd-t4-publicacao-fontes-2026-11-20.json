@@ -1,0 +1,37 @@
+{
+  "base": "dpl_UME1iVVfzW5b198Nuip1UcZZhm7p",
+  "reused": 1042,
+  "changed": [
+    {
+      "path": "src/app/(app)/coordenacao/estagio/cfsd/page.tsx",
+      "sha1": "4811af846485ad7902ed911b570b956320e945df"
+    },
+    {
+      "path": "src/modules/internship-management/presentation/CfsdAbmPanel.tsx",
+      "sha1": "c550d122b2b5d07749a5f96d2d84eced5514ae74"
+    },
+    {
+      "path": "src/modules/internship-management/presentation/CfsdAbmForms.tsx",
+      "sha1": "e94d8ee1547f31fc74bfe234aad5cb46c84f4597"
+    },
+    {
+      "path": "src/modules/internship-management/presentation/CfsdForms.tsx",
+      "sha1": "5774baca325e172d7318e05aad83c794d6eea0e3"
+    },
+    {
+      "path": "supabase/migrations/20261120202628_internship_cfsd_t4_batismo_credit.sql",
+      "sha1": "aa9deb89a7ebc6b9f1240b560f994d699b70c049"
+    },
+    {
+      "path": "scripts/test-internship-cfsd-t4-db.mjs",
+      "sha1": "beeec9df7d2a10a5744bf101b14d497a3e71c70b"
+    },
+    {
+      "path": "scripts/test-internship-cfsd-t4-cases.mjs",
+      "sha1": "0696dcdabcc42236872326b3d668758f21be59dc"
+    }
+  ],
+  "deployment": "dpl_BfQ1ETZGiiLMfZzfsCLj1dEjDg6s",
+  "sourceFilesVerified": 1049,
+  "mismatches": 0
+}

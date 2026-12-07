@@ -1,0 +1,133 @@
+{
+  "batchId": "e114abc7-aaab-476b-8140-2782460841ef",
+  "authorization": "Coordenação confirmou integralidade para os cadetes abrangidos pelas liberações para compromissos na ABM em 02/12/2026",
+  "participations": [
+    {
+      "name": "ARIADNE",
+      "assignment_id": "f7ccedd2-53ed-470e-b873-710fcd34df6d",
+      "evaluation_id": "3f72c2b8-b846-4758-a4fd-43ad38450f03",
+      "evaluation_version": 1,
+      "approved_minutes": 720,
+      "attendance_status": "parcial"
+    },
+    {
+      "name": "V. MARTINS",
+      "assignment_id": "403f7c94-16e6-416c-b6fb-7f65645014c4",
+      "evaluation_id": "122d9824-0857-449d-952f-1e1c4f6d627e",
+      "evaluation_version": 1,
+      "approved_minutes": 720,
+      "attendance_status": "parcial"
+    },
+    {
+      "name": "GIOVANNA",
+      "assignment_id": "51b43c33-c2c4-4ed7-a8a7-cd9bb8d6838e",
+      "evaluation_id": "fd9bede4-c9cc-4a65-be1f-fa6735622013",
+      "evaluation_version": 1,
+      "approved_minutes": 720,
+      "attendance_status": "parcial"
+    },
+    {
+      "name": "SERRA DIAS",
+      "assignment_id": "6a41036a-10d1-4070-a939-d350cf201a6e",
+      "evaluation_id": "850498ea-498b-4b87-b61a-eb0bd7b87c90",
+      "evaluation_version": 2,
+      "approved_minutes": 720,
+      "attendance_status": "parcial"
+    },
+    {
+      "name": "CAXIAS",
+      "assignment_id": "67e2a614-bade-4e96-ab20-9665bf014d3b",
+      "evaluation_id": "fc5964e2-d814-4ee1-a1c1-dbfd4f33b36d",
+      "evaluation_version": 1,
+      "approved_minutes": 1440,
+      "attendance_status": "parcial"
+    },
+    {
+      "name": "FREDSON",
+      "assignment_id": "2692e5f9-7c0d-4a13-93c0-e052a5db04db",
+      "evaluation_id": "20001ffd-8d9d-4d6b-bdc2-ea733228ee3e",
+      "evaluation_version": 4,
+      "approved_minutes": 720,
+      "attendance_status": "parcial"
+    },
+    {
+      "name": "JOAO",
+      "assignment_id": "5fe799ba-d0ed-410b-82b4-b5267c908c20",
+      "evaluation_id": "09034b52-7126-493a-bb4d-1668a42b04ed",
+      "evaluation_version": 1,
+      "approved_minutes": 720,
+      "attendance_status": "integral"
+    },
+    {
+      "name": "JULIANA",
+      "assignment_id": "769f7f0b-2e80-4659-b1d9-adaa93ce858c",
+      "evaluation_id": "5c1acc13-af25-4cf2-9503-ae6e76825317",
+      "evaluation_version": 1,
+      "approved_minutes": 720,
+      "attendance_status": "integral"
+    }
+  ],
+  "dispense": {
+    "assignment_id": "a5e01817-7a41-472b-9f5b-975e3f493f34",
+    "execution_id": "6ceb80b3-15ca-4df7-b851-dafe7bd2364c",
+    "approved_minutes": 0,
+    "evidence_sha256": "70ca4120beb67c872c0221e275856a7d5a5cdb2ab4f1e25d99e56922aae2d67f"
+  },
+  "checks": {
+    "batch_disposable_sql": 15,
+    "dispense_disposable_sql": 11,
+    "official_records": 524,
+    "official_distinct_assignments": 524,
+    "official_minutes": 376068
+  },
+  "second_batch": {
+    "batchId": "5cceb467-d0d8-4266-83b6-16ddffa1a832",
+    "approved_minutes": 5580,
+    "participations": [
+      {
+        "name": "RIVALDO",
+        "assignment_id": "3e3fc182-5aec-4c86-8ec4-f27476f4b454",
+        "evaluation_id": "eb324458-6110-4768-b6a0-6957250d96d7",
+        "approved_minutes": 540,
+        "attendance_status": "parcial"
+      },
+      {
+        "name": "GEOVAN",
+        "assignment_id": "0617d279-2c38-452a-9cfe-4e77900fa8dd",
+        "evaluation_id": "12b5cf91-191d-4383-8f8a-9dd3c8fb3d75",
+        "approved_minutes": 1440,
+        "attendance_status": "parcial"
+      },
+      {
+        "name": "P. AMARAL",
+        "assignment_id": "98c38698-877e-4037-87fb-c2afcba7d7ae",
+        "evaluation_id": "af34c774-2248-489e-92cd-54055c9ea110",
+        "approved_minutes": 1440,
+        "attendance_status": "parcial"
+      },
+      {
+        "name": "DIAS JUNIOR",
+        "assignment_id": "79d74ac5-2e82-4298-871b-be19136f6094",
+        "evaluation_id": "b1312502-84d3-4719-bd4a-a5607f7d20f2",
+        "approved_minutes": 720,
+        "attendance_status": "parcial"
+      },
+      {
+        "name": "GEOVAN",
+        "assignment_id": "015094dc-969d-42ec-9665-3d6d1bbfd5c2",
+        "evaluation_id": "f506d47e-9c73-438e-96b5-996a921531db",
+        "approved_minutes": 720,
+        "attendance_status": "parcial"
+      },
+      {
+        "name": "JOAO",
+        "assignment_id": "d048c412-584a-438c-a36e-9233af968682",
+        "evaluation_id": "987d26f7-9098-4598-bdd4-ab18b87e7b25",
+        "approved_minutes": 720,
+        "attendance_status": "parcial"
+      }
+    ],
+    "checks": 15
+  },
+  "remaining_missing_officer_forms": 8
+}

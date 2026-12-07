@@ -1,0 +1,179 @@
+{
+  "verified_at": "2026-10-20",
+  "deployment": "dpl_xk1htgGzFgVy5FDruBUEkH8y1uYB",
+  "base_deployment": "dpl_A9rpbWZmkLxbiMZnJdHnJR3VEYkX",
+  "remote_migration_version": "20261020201704",
+  "local_migration_file": "20261020191845_internship_change_impact_context.sql",
+  "before": [
+    {
+      "table_name": "internship_shifts",
+      "count": 317,
+      "hash": "37f98a1a446229f0fc6f240271c69f2e"
+    },
+    {
+      "table_name": "internship_assignments",
+      "count": 358,
+      "hash": "189eeccbda4011a96658a6e7157e5dd4"
+    },
+    {
+      "table_name": "internship_change_requests",
+      "count": 8,
+      "hash": "a6ac6774ffb673328ad093515d428053"
+    },
+    {
+      "table_name": "internship_execution_records",
+      "count": 205,
+      "hash": "446bcc8993d6e70a10e370304c8e15a3"
+    },
+    {
+      "table_name": "duty_impediments",
+      "count": 3,
+      "hash": "a8459b0c3fc23e847921b9be31f32f2d"
+    },
+    {
+      "table_name": "duty_permanence_services",
+      "count": 46,
+      "hash": "b2e903a95605c12ae7c539697a6f07cb"
+    },
+    {
+      "table_name": "internship_cancellation_requests",
+      "count": 1,
+      "hash": "cc1f8b2ec9dcb83e29d7e1b72e5247f1"
+    },
+    {
+      "table_name": "internship_cancellation_request_items",
+      "count": 5,
+      "hash": "01098fa1386185470669d8ea6ef87ef2"
+    },
+    {
+      "table_name": "duty_assignments",
+      "count": 201,
+      "hash": "dedadcc6bf21b85c4aba56e1f3fe0c5c"
+    },
+    {
+      "table_name": "duty_rosters",
+      "count": 50,
+      "hash": "4db1e22da10ca4d43172184f48158d5f"
+    },
+    {
+      "table_name": "internship_evaluations",
+      "count": 251,
+      "hash": "88070759844dfb0b381f4665d04d274d"
+    }
+  ],
+  "after_migration": [
+    {
+      "table_name": "internship_shifts",
+      "count": 317,
+      "hash": "37f98a1a446229f0fc6f240271c69f2e"
+    },
+    {
+      "table_name": "internship_assignments",
+      "count": 358,
+      "hash": "189eeccbda4011a96658a6e7157e5dd4"
+    },
+    {
+      "table_name": "internship_change_requests",
+      "count": 8,
+      "hash": "a6ac6774ffb673328ad093515d428053"
+    },
+    {
+      "table_name": "internship_execution_records",
+      "count": 205,
+      "hash": "446bcc8993d6e70a10e370304c8e15a3"
+    },
+    {
+      "table_name": "duty_impediments",
+      "count": 3,
+      "hash": "a8459b0c3fc23e847921b9be31f32f2d"
+    },
+    {
+      "table_name": "duty_permanence_services",
+      "count": 46,
+      "hash": "b2e903a95605c12ae7c539697a6f07cb"
+    },
+    {
+      "table_name": "internship_cancellation_requests",
+      "count": 1,
+      "hash": "cc1f8b2ec9dcb83e29d7e1b72e5247f1"
+    },
+    {
+      "table_name": "internship_cancellation_request_items",
+      "count": 5,
+      "hash": "01098fa1386185470669d8ea6ef87ef2"
+    },
+    {
+      "table_name": "duty_assignments",
+      "count": 201,
+      "hash": "dedadcc6bf21b85c4aba56e1f3fe0c5c"
+    },
+    {
+      "table_name": "duty_rosters",
+      "count": 50,
+      "hash": "4db1e22da10ca4d43172184f48158d5f"
+    },
+    {
+      "table_name": "internship_evaluations",
+      "count": 251,
+      "hash": "88070759844dfb0b381f4665d04d274d"
+    }
+  ],
+  "after_browser": [
+    {
+      "table_name": "internship_shifts",
+      "count": 317,
+      "hash": "37f98a1a446229f0fc6f240271c69f2e"
+    },
+    {
+      "table_name": "internship_assignments",
+      "count": 358,
+      "hash": "189eeccbda4011a96658a6e7157e5dd4"
+    },
+    {
+      "table_name": "internship_change_requests",
+      "count": 8,
+      "hash": "a6ac6774ffb673328ad093515d428053"
+    },
+    {
+      "table_name": "internship_execution_records",
+      "count": 205,
+      "hash": "446bcc8993d6e70a10e370304c8e15a3"
+    },
+    {
+      "table_name": "duty_impediments",
+      "count": 3,
+      "hash": "a8459b0c3fc23e847921b9be31f32f2d"
+    },
+    {
+      "table_name": "duty_permanence_services",
+      "count": 46,
+      "hash": "b2e903a95605c12ae7c539697a6f07cb"
+    },
+    {
+      "table_name": "internship_cancellation_requests",
+      "count": 1,
+      "hash": "cc1f8b2ec9dcb83e29d7e1b72e5247f1"
+    },
+    {
+      "table_name": "internship_cancellation_request_items",
+      "count": 5,
+      "hash": "01098fa1386185470669d8ea6ef87ef2"
+    },
+    {
+      "table_name": "duty_assignments",
+      "count": 201,
+      "hash": "dedadcc6bf21b85c4aba56e1f3fe0c5c"
+    },
+    {
+      "table_name": "duty_rosters",
+      "count": 50,
+      "hash": "4db1e22da10ca4d43172184f48158d5f"
+    },
+    {
+      "table_name": "internship_evaluations",
+      "count": 251,
+      "hash": "88070759844dfb0b381f4665d04d274d"
+    }
+  ],
+  "all_tables_unchanged": true
+}

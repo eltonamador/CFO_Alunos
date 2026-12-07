@@ -1,0 +1,189 @@
+{
+  "payload": {
+    "batchId": "beef22a9-c1b4-4fb5-8904-bd64f0e383ed",
+    "actorId": "3c374559-2460-4afc-bfb9-95191fd5c1d5",
+    "programId": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+    "rows": [
+      {
+        "exit": {
+          "id": "61999319-5b4a-47bc-87bc-794a9648ee21",
+          "assignment_id": "2bc1472c-0822-47a2-a5e4-a89b4ec38c14",
+          "student_id": "33333333-3333-3333-3333-333333333310",
+          "point_type": "saida",
+          "recorded_at": "2026-11-21T21:02:10.008841+00:00",
+          "location_status": "praia_livre"
+        },
+        "name": "GEOVAN",
+        "entry": {
+          "id": "fe5651c6-456d-41c6-a689-52d262993032",
+          "assignment_id": "2bc1472c-0822-47a2-a5e4-a89b4ec38c14",
+          "student_id": "33333333-3333-3333-3333-333333333310",
+          "point_type": "entrada",
+          "recorded_at": "2026-11-21T16:46:59.423681+00:00",
+          "location_status": "praia_livre"
+        },
+        "ends_at": "2026-11-21T21:00:00+00:00",
+        "activity": "guarda_vida",
+        "starts_at": "2026-11-21T13:00:00+00:00",
+        "student_id": "33333333-3333-3333-3333-333333333310",
+        "assignment_id": "2bc1472c-0822-47a2-a5e4-a89b4ec38c14",
+        "evaluation_id": "0e74ea75-db0d-4408-b938-7ec5844f66b6",
+        "planned_minutes": 480,
+        "supervisor_name": "Cap Diego",
+        "evaluation_version": 1,
+        "source_fingerprint": "5191183d33c8f1b95a4066c2391f61ae",
+        "approved_minutes": 540,
+        "actual_starts_at": "2026-11-21T16:16:00.000Z",
+        "actual_ends_at": "2026-11-21T21:32:00.000Z",
+        "attendance_status": "parcial",
+        "paper_reference": "Avaliação digital 0e74ea75-db0d-4408-b938-7ec5844f66b6 · v1 · Coordenação 21/11/2026 · lote beef22a9-c1b4-4fb5-8904-bd64f0e383ed",
+        "decision_reason": "Coordenação autorizou expressamente crédito integral de 9h para as cinco praias de 21/11, apesar das entradas registradas, incluindo 30min de mobilização e 30min de desmobilização. Pontos originais preservados.",
+        "occurrence_reason": "Crédito integral de praia autorizado expressamente pela Coordenação."
+      },
+      {
+        "exit": {
+          "id": "6b8bcdb0-c527-422b-88c5-90249454307c",
+          "assignment_id": "17e54fe9-f502-4247-b786-f086b2a828a9",
+          "student_id": "33333333-3333-3333-3333-333333333313",
+          "point_type": "saida",
+          "recorded_at": "2026-11-21T21:05:18.68611+00:00",
+          "location_status": "praia_livre"
+        },
+        "name": "GIOVANNA",
+        "entry": {
+          "id": "a1c300a7-7a2c-4b38-8222-f85ec4bbeb5e",
+          "assignment_id": "17e54fe9-f502-4247-b786-f086b2a828a9",
+          "student_id": "33333333-3333-3333-3333-333333333313",
+          "point_type": "entrada",
+          "recorded_at": "2026-11-21T16:38:55.350385+00:00",
+          "location_status": "praia_livre"
+        },
+        "ends_at": "2026-11-21T21:00:00+00:00",
+        "activity": "guarda_vida",
+        "starts_at": "2026-11-21T13:00:00+00:00",
+        "student_id": "33333333-3333-3333-3333-333333333313",
+        "assignment_id": "17e54fe9-f502-4247-b786-f086b2a828a9",
+        "evaluation_id": "bb4ce585-f0b9-45b3-b492-fc71a5d62ca0",
+        "planned_minutes": 480,
+        "supervisor_name": "Cap Diego",
+        "evaluation_version": 1,
+        "source_fingerprint": "48f67ee3bf87cbfab389f6b8cf6a1737",
+        "approved_minutes": 540,
+        "actual_starts_at": "2026-11-21T16:08:00.000Z",
+        "actual_ends_at": "2026-11-21T21:35:00.000Z",
+        "attendance_status": "parcial",
+        "paper_reference": "Avaliação digital bb4ce585-f0b9-45b3-b492-fc71a5d62ca0 · v1 · Coordenação 21/11/2026 · lote beef22a9-c1b4-4fb5-8904-bd64f0e383ed",
+        "decision_reason": "Coordenação autorizou expressamente crédito integral de 9h para as cinco praias de 21/11, apesar das entradas registradas, incluindo 30min de mobilização e 30min de desmobilização. Pontos originais preservados.",
+        "occurrence_reason": "Crédito integral de praia autorizado expressamente pela Coordenação."
+      },
+      {
+        "exit": {
+          "id": "8843c68f-2b5f-45f7-afd7-23677dcc84a8",
+          "assignment_id": "f82b6e5e-5ac0-4ec1-b270-512c0f2a3b65",
+          "student_id": "33333333-3333-3333-3333-333333333314",
+          "point_type": "saida",
+          "recorded_at": "2026-11-21T21:07:36.755617+00:00",
+          "location_status": "praia_livre"
+        },
+        "name": "ARIADNE",
+        "entry": {
+          "id": "0a6e16f3-2b1d-41d4-8770-60af272343cc",
+          "assignment_id": "f82b6e5e-5ac0-4ec1-b270-512c0f2a3b65",
+          "student_id": "33333333-3333-3333-3333-333333333314",
+          "point_type": "entrada",
+          "recorded_at": "2026-11-21T16:49:07.310855+00:00",
+          "location_status": "praia_livre"
+        },
+        "ends_at": "2026-11-21T21:00:00+00:00",
+        "activity": "guarda_vida",
+        "starts_at": "2026-11-21T13:00:00+00:00",
+        "student_id": "33333333-3333-3333-3333-333333333314",
+        "assignment_id": "f82b6e5e-5ac0-4ec1-b270-512c0f2a3b65",
+        "evaluation_id": "95c68bb9-e572-4fc6-ac4e-f6f58c2780b5",
+        "planned_minutes": 480,
+        "supervisor_name": "Cap Diego",
+        "evaluation_version": 1,
+        "source_fingerprint": "c8be9c109dfb3e6ff765a3645f477859",
+        "approved_minutes": 540,
+        "actual_starts_at": "2026-11-21T16:19:00.000Z",
+        "actual_ends_at": "2026-11-21T21:37:00.000Z",
+        "attendance_status": "parcial",
+        "paper_reference": "Avaliação digital 95c68bb9-e572-4fc6-ac4e-f6f58c2780b5 · v1 · Coordenação 21/11/2026 · lote beef22a9-c1b4-4fb5-8904-bd64f0e383ed",
+        "decision_reason": "Coordenação autorizou expressamente crédito integral de 9h para as cinco praias de 21/11, apesar das entradas registradas, incluindo 30min de mobilização e 30min de desmobilização. Pontos originais preservados.",
+        "occurrence_reason": "Crédito integral de praia autorizado expressamente pela Coordenação."
+      },
+      {
+        "exit": {
+          "id": "6c7392d2-94df-4e97-9f9f-417ffcf5b728",
+          "assignment_id": "bbacb7c8-9a61-485e-b74b-c7154d7070f5",
+          "student_id": "33333333-3333-3333-3333-333333333324",
+          "point_type": "saida",
+          "recorded_at": "2026-11-21T21:00:55.393721+00:00",
+          "location_status": "praia_livre"
+        },
+        "name": "ARTUR",
+        "entry": {
+          "id": "6b6845b6-4338-4a25-b130-3b7857436f34",
+          "assignment_id": "bbacb7c8-9a61-485e-b74b-c7154d7070f5",
+          "student_id": "33333333-3333-3333-3333-333333333324",
+          "point_type": "entrada",
+          "recorded_at": "2026-11-21T17:49:20.750679+00:00",
+          "location_status": "praia_livre"
+        },
+        "ends_at": "2026-11-21T21:00:00+00:00",
+        "activity": "guarda_vida",
+        "starts_at": "2026-11-21T13:00:00+00:00",
+        "student_id": "33333333-3333-3333-3333-333333333324",
+        "assignment_id": "bbacb7c8-9a61-485e-b74b-c7154d7070f5",
+        "evaluation_id": "290a5c00-1d2b-413f-ae67-dd8360321f72",
+        "planned_minutes": 480,
+        "supervisor_name": "Cap Diego",
+        "evaluation_version": 1,
+        "source_fingerprint": "97018044db0641cd56fef41fd09e2459",
+        "approved_minutes": 540,
+        "actual_starts_at": "2026-11-21T17:19:00.000Z",
+        "actual_ends_at": "2026-11-21T21:30:00.000Z",
+        "attendance_status": "parcial",
+        "paper_reference": "Avaliação digital 290a5c00-1d2b-413f-ae67-dd8360321f72 · v1 · Coordenação 21/11/2026 · lote beef22a9-c1b4-4fb5-8904-bd64f0e383ed",
+        "decision_reason": "Coordenação autorizou expressamente crédito integral de 9h para as cinco praias de 21/11, apesar das entradas registradas, incluindo 30min de mobilização e 30min de desmobilização. Pontos originais preservados.",
+        "occurrence_reason": "Crédito integral de praia autorizado expressamente pela Coordenação."
+      },
+      {
+        "exit": {
+          "id": "50f95fde-dc92-48c1-acd1-108b51f9bd8d",
+          "assignment_id": "f1e9bf23-9993-4acf-8629-04e5bfb1aab7",
+          "student_id": "33333333-3333-3333-3333-333333333330",
+          "point_type": "saida",
+          "recorded_at": "2026-11-21T21:02:44.275292+00:00",
+          "location_status": "praia_livre"
+        },
+        "name": "JULIANA",
+        "entry": {
+          "id": "6b48b92b-a38d-42ed-af32-1271af773154",
+          "assignment_id": "f1e9bf23-9993-4acf-8629-04e5bfb1aab7",
+          "student_id": "33333333-3333-3333-3333-333333333330",
+          "point_type": "entrada",
+          "recorded_at": "2026-11-21T16:37:04.006945+00:00",
+          "location_status": "praia_livre"
+        },
+        "ends_at": "2026-11-21T21:00:00+00:00",
+        "activity": "guarda_vida",
+        "starts_at": "2026-11-21T13:00:00+00:00",
+        "student_id": "33333333-3333-3333-3333-333333333330",
+        "assignment_id": "f1e9bf23-9993-4acf-8629-04e5bfb1aab7",
+        "evaluation_id": "926b6bcc-4b3a-4b7e-a8af-dd40b9d2a0f7",
+        "planned_minutes": 480,
+        "supervisor_name": "Cap Diego",
+        "evaluation_version": 1,
+        "source_fingerprint": "d827a735c70c476918fb62336cb66236",
+        "approved_minutes": 540,
+        "actual_starts_at": "2026-11-21T16:07:00.000Z",
+        "actual_ends_at": "2026-11-21T21:32:00.000Z",
+        "attendance_status": "parcial",
+        "paper_reference": "Avaliação digital 926b6bcc-4b3a-4b7e-a8af-dd40b9d2a0f7 · v1 · Coordenação 21/11/2026 · lote beef22a9-c1b4-4fb5-8904-bd64f0e383ed",
+        "decision_reason": "Coordenação autorizou expressamente crédito integral de 9h para as cinco praias de 21/11, apesar das entradas registradas, incluindo 30min de mobilização e 30min de desmobilização. Pontos originais preservados.",
+        "occurrence_reason": "Crédito integral de praia autorizado expressamente pela Coordenação."
+      }
+    ]
+  }
+}

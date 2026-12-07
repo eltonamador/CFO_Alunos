@@ -1,0 +1,564 @@
+{
+  "status": "prepared_waiting_for_required_information",
+  "productionWrites": 0,
+  "programId": "345ddc36-01c1-4c86-8410-9bcd2d38ba6f",
+  "actorId": "3c374559-2460-4afc-bfb9-95191fd5c1d5",
+  "activity": {
+    "requestId": "989ed215-66ef-44af-bf8f-a9cca9af9cc3",
+    "title": "Semana Zero — Apoio ao CFSD T5 (2026.3), 26–30/10/2026",
+    "location": "Academia Bombeiro Militar (ABM)",
+    "startsOn": "2026-10-26",
+    "endsOn": "2026-10-31",
+    "creditPolicy": "cfsd_t5_semana_zero_2026_10_12h",
+    "supervisor": null,
+    "documentReference": "Escala cadetes apoio a semana Zero T5 CFSD.pdf, p. 1; enquadramento de 12h por participação determinado pela Coordenação neste chat."
+  },
+  "executionAttestation": {
+    "reference": null,
+    "supervisor": null,
+    "verified": false,
+    "reason": "A fonte recebida é escala prevista, sem atesto de presença efetiva."
+  },
+  "preservationBefore": [
+    {
+      "name": "duty_assignments",
+      "rows": 263,
+      "hash": "2fcda0d3cc1f84b1ab5aed4552319e7d"
+    },
+    {
+      "name": "duty_permanence_services",
+      "rows": 77,
+      "hash": "dffe3b608985e1f67db3ed57fffa2009"
+    },
+    {
+      "name": "duty_rosters",
+      "rows": 81,
+      "hash": "1d0f40032ea5fc41d8c9d52fccf97e0a"
+    },
+    {
+      "name": "internship_activity_types",
+      "rows": 5,
+      "hash": "159629dea5f6c493bbc221f155b8fb39"
+    },
+    {
+      "name": "internship_assignments",
+      "rows": 530,
+      "hash": "e77db0217338bbae54c31d0507d35605"
+    },
+    {
+      "name": "internship_cfsd_activities",
+      "rows": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "name": "internship_cfsd_turns",
+      "rows": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "name": "internship_evaluations",
+      "rows": 492,
+      "hash": "36c6e7cb89f576a42fcd379719441320"
+    },
+    {
+      "name": "internship_execution_records",
+      "rows": 396,
+      "hash": "64051dd3df87e3e88b15553bb7b2d0f9"
+    },
+    {
+      "name": "internship_official_workload",
+      "rows": 376,
+      "hash": "80871fca1b33731bd29d40c8907b98c8"
+    },
+    {
+      "name": "internship_operation_plans",
+      "rows": 20,
+      "hash": "619087f5631de4bd8642d3343af1ec08"
+    },
+    {
+      "name": "internship_programs",
+      "rows": 1,
+      "hash": "74d38b89ec64d6c2cdac8eda97d111ba"
+    },
+    {
+      "name": "internship_resources",
+      "rows": 11,
+      "hash": "30fde179b947e20462f2b6f4c314a3af"
+    },
+    {
+      "name": "internship_score_conversions",
+      "rows": 374,
+      "hash": "06090f3a8cdb64881802b94889cdf7e2"
+    },
+    {
+      "name": "internship_score_reviews",
+      "rows": 328,
+      "hash": "3831b47812bde32f1657b2caacc653e8"
+    },
+    {
+      "name": "internship_shift_templates",
+      "rows": 18,
+      "hash": "c3ba44b61a4570a4226899621dc03856"
+    },
+    {
+      "name": "internship_shifts",
+      "rows": 478,
+      "hash": "ce6b62aff1874fa9f604bd8c361834b0"
+    },
+    {
+      "name": "internship_sites",
+      "rows": 8,
+      "hash": "60123234c3c3eb9ab0d99fae0c83e73d"
+    },
+    {
+      "name": "schedule_assignments",
+      "rows": 132,
+      "hash": "f075a8e7a6ad7f70d14cc1da9244083f"
+    },
+    {
+      "name": "schedule_documents",
+      "rows": 47,
+      "hash": "4c642fca09aa0e3fed8cf2ccf6963358"
+    }
+  ],
+  "participations": [
+    {
+      "sourceRow": 1,
+      "studentId": "33333333-3333-3333-3333-333333333325",
+      "name": "FREDSON",
+      "startsAt": "2026-10-26T06:00:00-03:00",
+      "endsAt": "2026-10-27T06:00:00-03:00",
+      "documentFunction": "Cadete de Dia ao 1º Ano",
+      "creditMinutes": 720,
+      "registration": "link_existing_abm",
+      "requestId": "aca7b0c4-d90e-497c-b1c9-c12aedb7aa77",
+      "existingDutyId": "32f368ba-11d0-4798-84c7-5796249f971b",
+      "expectedSource": {
+        "end": "2026-10-27T09:00:00Z",
+        "date": "2026-10-26",
+        "start": "2026-10-26T09:00:00Z",
+        "roleId": "bb4af817-43df-45d4-b785-082be5a9c262",
+        "status": "confirmada",
+        "classId": "22222222-2222-2222-2222-222222222222",
+        "roleCode": "aluno_dia",
+        "rosterId": "d12a915a-9f69-434a-98c4-a155d044b7ed",
+        "studentId": "33333333-3333-3333-3333-333333333325",
+        "assignmentId": "32f368ba-11d0-4798-84c7-5796249f971b",
+        "rosterStatus": "publicada"
+      },
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 2,
+      "studentId": "33333333-3333-3333-3333-333333333328",
+      "name": "J. BORGES",
+      "startsAt": "2026-10-26T06:00:00-03:00",
+      "endsAt": "2026-10-27T06:00:00-03:00",
+      "documentFunction": "Apoio ao Dia ao 1º Ano",
+      "creditMinutes": 720,
+      "registration": "link_existing_abm",
+      "requestId": "0e093cc8-4695-4c5c-a1e8-e614f6e52f6f",
+      "existingDutyId": "6767b652-72a6-41a6-967a-97ed318543a0",
+      "expectedSource": {
+        "end": "2026-10-27T09:00:00Z",
+        "date": "2026-10-26",
+        "start": "2026-10-26T09:00:00Z",
+        "roleId": "4c20ab97-e0f5-4281-80b7-3a8071e7d38d",
+        "status": "confirmada",
+        "classId": "22222222-2222-2222-2222-222222222222",
+        "roleCode": "apoio_1",
+        "rosterId": "d12a915a-9f69-434a-98c4-a155d044b7ed",
+        "studentId": "33333333-3333-3333-3333-333333333328",
+        "assignmentId": "6767b652-72a6-41a6-967a-97ed318543a0",
+        "rosterStatus": "publicada"
+      },
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 3,
+      "studentId": "33333333-3333-3333-3333-333333333307",
+      "name": "GABRIEL",
+      "startsAt": "2026-10-26T18:00:00-03:00",
+      "endsAt": "2026-10-27T06:00:00-03:00",
+      "documentFunction": "Apoio ao CFSD 2026.3",
+      "creditMinutes": 720,
+      "registration": "new_cfsd_participation",
+      "requestId": "99d10c46-a9f0-46ee-a18b-561899f86eac",
+      "existingDutyId": null,
+      "expectedSource": null,
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 4,
+      "studentId": "33333333-3333-3333-3333-333333333312",
+      "name": "FERNANDES",
+      "startsAt": "2026-10-26T18:00:00-03:00",
+      "endsAt": "2026-10-27T06:00:00-03:00",
+      "documentFunction": "Apoio ao CFSD 2026.3",
+      "creditMinutes": 720,
+      "registration": "new_cfsd_participation",
+      "requestId": "b8322da7-cb93-4f2f-93f1-d8b367978d44",
+      "existingDutyId": null,
+      "expectedSource": null,
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 5,
+      "studentId": "33333333-3333-3333-3333-333333333314",
+      "name": "ARIADNE",
+      "startsAt": "2026-10-27T06:00:00-03:00",
+      "endsAt": "2026-10-28T06:00:00-03:00",
+      "documentFunction": "Cadete de Dia ao 1º Ano",
+      "creditMinutes": 720,
+      "registration": "link_existing_abm",
+      "requestId": "b35f81cb-36ee-41fe-b8eb-a2ef16857652",
+      "existingDutyId": "239a0321-9d75-4c2f-b2c7-e87042a0d1df",
+      "expectedSource": {
+        "end": "2026-10-28T09:00:00Z",
+        "date": "2026-10-27",
+        "start": "2026-10-27T09:00:00Z",
+        "roleId": "bb4af817-43df-45d4-b785-082be5a9c262",
+        "status": "confirmada",
+        "classId": "22222222-2222-2222-2222-222222222222",
+        "roleCode": "aluno_dia",
+        "rosterId": "1c9dcf49-93fc-41d5-9f52-12d22808fb22",
+        "studentId": "33333333-3333-3333-3333-333333333314",
+        "assignmentId": "239a0321-9d75-4c2f-b2c7-e87042a0d1df",
+        "rosterStatus": "publicada"
+      },
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 6,
+      "studentId": "33333333-3333-3333-3333-333333333317",
+      "name": "SALES",
+      "startsAt": "2026-10-27T06:00:00-03:00",
+      "endsAt": "2026-10-28T06:00:00-03:00",
+      "documentFunction": "Apoio ao Dia ao 1º Ano",
+      "creditMinutes": 720,
+      "registration": "link_existing_abm",
+      "requestId": "f732fed0-5f5f-4a58-b195-de1f9a32e91d",
+      "existingDutyId": "d6da8991-9b3f-49c2-9469-8a75acc24dc6",
+      "expectedSource": {
+        "end": "2026-10-28T09:00:00Z",
+        "date": "2026-10-27",
+        "start": "2026-10-27T09:00:00Z",
+        "roleId": "4c20ab97-e0f5-4281-80b7-3a8071e7d38d",
+        "status": "confirmada",
+        "classId": "22222222-2222-2222-2222-222222222222",
+        "roleCode": "apoio_1",
+        "rosterId": "1c9dcf49-93fc-41d5-9f52-12d22808fb22",
+        "studentId": "33333333-3333-3333-3333-333333333317",
+        "assignmentId": "d6da8991-9b3f-49c2-9469-8a75acc24dc6",
+        "rosterStatus": "publicada"
+      },
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 7,
+      "studentId": "33333333-3333-3333-3333-333333333308",
+      "name": "PABLO",
+      "startsAt": "2026-10-27T18:00:00-03:00",
+      "endsAt": "2026-10-28T06:00:00-03:00",
+      "documentFunction": "Apoio ao CFSD 2026.3",
+      "creditMinutes": 720,
+      "registration": "new_cfsd_participation",
+      "requestId": "94db94f4-9ab7-4fe7-847e-720561bab8e4",
+      "existingDutyId": null,
+      "expectedSource": null,
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 8,
+      "studentId": "33333333-3333-3333-3333-333333333309",
+      "name": "CRISTINE",
+      "startsAt": "2026-10-27T18:00:00-03:00",
+      "endsAt": "2026-10-28T06:00:00-03:00",
+      "documentFunction": "Apoio ao CFSD 2026.3",
+      "creditMinutes": 720,
+      "registration": "new_cfsd_participation",
+      "requestId": "7da6000e-0d43-447f-b8fc-7a24e93dacd9",
+      "existingDutyId": null,
+      "expectedSource": null,
+      "roleDifference": false,
+      "registrationBlocked": true
+    },
+    {
+      "sourceRow": 9,
+      "studentId": "33333333-3333-3333-3333-333333333323",
+      "name": "M. NASCIMENTO",
+      "startsAt": "2026-10-28T06:00:00-03:00",
+      "endsAt": "2026-10-29T06:00:00-03:00",
+      "documentFunction": "Cadete de Dia ao 1º Ano",
+      "creditMinutes": 720,
+      "registration": "link_existing_abm",
+      "requestId": "05870850-e300-44ce-8c4d-b1f371326831",
+      "existingDutyId": "1521c1c1-2d4e-4c1d-b456-1870101a4ccb",
+      "expectedSource": {
+        "end": "2026-10-29T09:00:00Z",
+        "date": "2026-10-28",
+        "start": "2026-10-28T09:00:00Z",
+        "roleId": "4c20ab97-e0f5-4281-80b7-3a8071e7d38d",
+        "status": "confirmada",
+        "classId": "22222222-2222-2222-2222-222222222222",
+        "roleCode": "apoio_1",
+        "rosterId": "92637a7f-ad59-4359-b900-d3e2d5ade7d7",
+        "studentId": "33333333-3333-3333-3333-333333333323",
+        "assignmentId": "1521c1c1-2d4e-4c1d-b456-1870101a4ccb",
+        "rosterStatus": "publicada"
+      },
+      "roleDifference": true,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 10,
+      "studentId": "33333333-3333-3333-3333-333333333328",
+      "name": "J. BORGES",
+      "startsAt": "2026-10-28T06:00:00-03:00",
+      "endsAt": "2026-10-29T06:00:00-03:00",
+      "documentFunction": "Apoio ao Dia ao 1º Ano",
+      "creditMinutes": 720,
+      "registration": "link_existing_abm",
+      "requestId": "106aa111-c7a2-41ee-ad90-9c4cce8bb5e0",
+      "existingDutyId": "0caabf18-0617-418f-bcab-f09ca5da47b8",
+      "expectedSource": {
+        "end": "2026-10-29T09:00:00Z",
+        "date": "2026-10-28",
+        "start": "2026-10-28T09:00:00Z",
+        "roleId": "bb4af817-43df-45d4-b785-082be5a9c262",
+        "status": "confirmada",
+        "classId": "22222222-2222-2222-2222-222222222222",
+        "roleCode": "aluno_dia",
+        "rosterId": "92637a7f-ad59-4359-b900-d3e2d5ade7d7",
+        "studentId": "33333333-3333-3333-3333-333333333328",
+        "assignmentId": "0caabf18-0617-418f-bcab-f09ca5da47b8",
+        "rosterStatus": "publicada"
+      },
+      "roleDifference": true,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 11,
+      "studentId": "33333333-3333-3333-3333-333333333311",
+      "name": "GLEITON",
+      "startsAt": "2026-10-28T18:00:00-03:00",
+      "endsAt": "2026-10-29T06:00:00-03:00",
+      "documentFunction": "Apoio ao CFSD 2026.3",
+      "creditMinutes": 720,
+      "registration": "new_cfsd_participation",
+      "requestId": "b17afeb0-a104-4bcb-9591-4c4a184df43d",
+      "existingDutyId": null,
+      "expectedSource": null,
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 12,
+      "studentId": "33333333-3333-3333-3333-333333333315",
+      "name": "CAMPOS",
+      "startsAt": "2026-10-28T18:00:00-03:00",
+      "endsAt": "2026-10-29T06:00:00-03:00",
+      "documentFunction": "Apoio ao CFSD 2026.3",
+      "creditMinutes": 720,
+      "registration": "new_cfsd_participation",
+      "requestId": "b503b0ab-91e3-4bbd-b12a-f8ad8687c239",
+      "existingDutyId": null,
+      "expectedSource": null,
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 13,
+      "studentId": "33333333-3333-3333-3333-333333333321",
+      "name": "JOAO",
+      "startsAt": "2026-10-29T06:00:00-03:00",
+      "endsAt": "2026-10-30T06:00:00-03:00",
+      "documentFunction": "Cadete de Dia ao 1º Ano",
+      "creditMinutes": 720,
+      "registration": "link_existing_abm",
+      "requestId": "bbf04e8b-c312-4409-9958-d2e798629e32",
+      "existingDutyId": "cbb04f9b-413e-4019-9fb4-81f666e430f6",
+      "expectedSource": {
+        "end": "2026-10-30T09:00:00Z",
+        "date": "2026-10-29",
+        "start": "2026-10-29T09:00:00Z",
+        "roleId": "bb4af817-43df-45d4-b785-082be5a9c262",
+        "status": "confirmada",
+        "classId": "22222222-2222-2222-2222-222222222222",
+        "roleCode": "aluno_dia",
+        "rosterId": "aa838e71-bfc2-430c-9d5b-62fee13a8c34",
+        "studentId": "33333333-3333-3333-3333-333333333321",
+        "assignmentId": "cbb04f9b-413e-4019-9fb4-81f666e430f6",
+        "rosterStatus": "publicada"
+      },
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 14,
+      "studentId": "33333333-3333-3333-3333-333333333322",
+      "name": "SAMILO",
+      "startsAt": "2026-10-29T06:00:00-03:00",
+      "endsAt": "2026-10-30T06:00:00-03:00",
+      "documentFunction": "Apoio ao Dia ao 1º Ano",
+      "creditMinutes": 720,
+      "registration": "link_existing_abm",
+      "requestId": "10a77710-ed62-4a1a-9498-1908c9b7587c",
+      "existingDutyId": "2b102c34-f9cc-4362-b7bd-e648b5e8faca",
+      "expectedSource": {
+        "end": "2026-10-30T09:00:00Z",
+        "date": "2026-10-29",
+        "start": "2026-10-29T09:00:00Z",
+        "roleId": "4c20ab97-e0f5-4281-80b7-3a8071e7d38d",
+        "status": "confirmada",
+        "classId": "22222222-2222-2222-2222-222222222222",
+        "roleCode": "apoio_1",
+        "rosterId": "aa838e71-bfc2-430c-9d5b-62fee13a8c34",
+        "studentId": "33333333-3333-3333-3333-333333333322",
+        "assignmentId": "2b102c34-f9cc-4362-b7bd-e648b5e8faca",
+        "rosterStatus": "publicada"
+      },
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 15,
+      "studentId": "33333333-3333-3333-3333-333333333314",
+      "name": "ARIADNE",
+      "startsAt": "2026-10-29T18:00:00-03:00",
+      "endsAt": "2026-10-30T06:00:00-03:00",
+      "documentFunction": "Apoio ao CFSD 2026.3",
+      "creditMinutes": 720,
+      "registration": "new_cfsd_participation",
+      "requestId": "005f62c0-6896-42cd-bb46-71b361f79558",
+      "existingDutyId": null,
+      "expectedSource": null,
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 16,
+      "studentId": "33333333-3333-3333-3333-333333333318",
+      "name": "SERRA DIAS",
+      "startsAt": "2026-10-29T18:00:00-03:00",
+      "endsAt": "2026-10-30T06:00:00-03:00",
+      "documentFunction": "Apoio ao CFSD 2026.3",
+      "creditMinutes": 720,
+      "registration": "new_cfsd_participation",
+      "requestId": "aedf0825-cda8-4eb7-88da-75aa7204b3c4",
+      "existingDutyId": null,
+      "expectedSource": null,
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 17,
+      "studentId": "33333333-3333-3333-3333-333333333316",
+      "name": "DIAS JUNIOR",
+      "startsAt": "2026-10-30T06:00:00-03:00",
+      "endsAt": "2026-10-31T06:00:00-03:00",
+      "documentFunction": "Cadete de Dia ao 1º Ano",
+      "creditMinutes": 720,
+      "registration": "link_existing_abm",
+      "requestId": "bb1f5a6a-0c1c-43fb-b4cf-8dc33c953bf1",
+      "existingDutyId": "54184af6-204d-4806-b70d-f69c63706469",
+      "expectedSource": {
+        "end": "2026-10-31T09:00:00Z",
+        "date": "2026-10-30",
+        "start": "2026-10-30T09:00:00Z",
+        "roleId": "bb4af817-43df-45d4-b785-082be5a9c262",
+        "status": "confirmada",
+        "classId": "22222222-2222-2222-2222-222222222222",
+        "roleCode": "aluno_dia",
+        "rosterId": "05312571-3d0c-43cc-aed7-66cd94eb9cb9",
+        "studentId": "33333333-3333-3333-3333-333333333316",
+        "assignmentId": "54184af6-204d-4806-b70d-f69c63706469",
+        "rosterStatus": "publicada"
+      },
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 18,
+      "studentId": "33333333-3333-3333-3333-333333333330",
+      "name": "JULIANA",
+      "startsAt": "2026-10-30T06:00:00-03:00",
+      "endsAt": "2026-10-31T06:00:00-03:00",
+      "documentFunction": "Apoio ao Dia ao 1º Ano",
+      "creditMinutes": 720,
+      "registration": "link_existing_abm",
+      "requestId": "183e27b2-a2a8-4dd9-b44e-4565cb42c57e",
+      "existingDutyId": "3dc27cf3-0353-4bdc-b216-4cb4b79f31e6",
+      "expectedSource": {
+        "end": "2026-10-31T09:00:00Z",
+        "date": "2026-10-30",
+        "start": "2026-10-30T09:00:00Z",
+        "roleId": "4c20ab97-e0f5-4281-80b7-3a8071e7d38d",
+        "status": "confirmada",
+        "classId": "22222222-2222-2222-2222-222222222222",
+        "roleCode": "apoio_1",
+        "rosterId": "05312571-3d0c-43cc-aed7-66cd94eb9cb9",
+        "studentId": "33333333-3333-3333-3333-333333333330",
+        "assignmentId": "3dc27cf3-0353-4bdc-b216-4cb4b79f31e6",
+        "rosterStatus": "publicada"
+      },
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 19,
+      "studentId": "33333333-3333-3333-3333-333333333303",
+      "name": "P. AMARAL",
+      "startsAt": "2026-10-30T18:00:00-03:00",
+      "endsAt": "2026-10-31T06:00:00-03:00",
+      "documentFunction": "Apoio ao CFSD 2026.3",
+      "creditMinutes": 720,
+      "registration": "new_cfsd_participation",
+      "requestId": "81dc490d-60b1-4c9b-b856-dbfe8a7f4bd3",
+      "existingDutyId": null,
+      "expectedSource": null,
+      "roleDifference": false,
+      "registrationBlocked": false
+    },
+    {
+      "sourceRow": 20,
+      "studentId": "33333333-3333-3333-3333-333333333304",
+      "name": "V. MARTINS",
+      "startsAt": "2026-10-30T18:00:00-03:00",
+      "endsAt": "2026-10-31T06:00:00-03:00",
+      "documentFunction": "Apoio ao CFSD 2026.3",
+      "creditMinutes": 720,
+      "registration": "new_cfsd_participation",
+      "requestId": "1770e1a4-b4b5-4dca-9095-03c66d38ba6b",
+      "existingDutyId": null,
+      "expectedSource": null,
+      "roleDifference": false,
+      "registrationBlocked": false
+    }
+  ],
+  "blockingFacts": [
+    {
+      "kind": "required_supervisor_missing"
+    },
+    {
+      "kind": "execution_attestation_not_found"
+    },
+    {
+      "kind": "historical_rest_conflict",
+      "student": "CRISTINE",
+      "sourceRow": 8,
+      "restHours": 12,
+      "minimumHours": 24,
+      "existingAssignmentId": "ed658949-2a5c-4a43-b69f-20f588c4337b"
+    }
+  ],
+  "roleDiscrepancies": "M. Nascimento e J. Borges em 28/10: preservar função publicada e registrar diferença documental no vínculo.",
+  "safeNextAction": "Cadastrar a atividade somente após identificar o oficial supervisor; cadastrar vínculos/turnos pelas RPCs oficiais, sem desabilitar guardas nem modificar registros existentes. Homologação condicionada a atesto e tratamento da ocorrência histórica."
+}
