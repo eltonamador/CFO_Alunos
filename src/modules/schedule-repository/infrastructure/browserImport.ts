@@ -1,8 +1,8 @@
 import { PDFDocument } from "pdf-lib";
 import type { Worker } from "tesseract.js";
 import type { ImportOfficer, ImportRow, ImportStudent, ImportToken } from "../domain/importPreview";
-import { previewCadetTable } from "../domain/importPreview";
-import { parseOfficerRosterItems } from "../domain/officerRoster";
+import { previewScheduleRows } from "../domain/importPreview";
+import { isAcademyOfficerSchedule } from "../domain/officerRoster";
 import { prepareOcrPixels } from "./prepareOcrPixels";
 
 export interface BrowserImportResult {
@@ -19,6 +19,7 @@ export async function readScheduleFile(
   officers: ImportOfficer[],
   defaultFunction: string,
   progress: (message: string) => void,
+  kind: ImportRow["kind"] | "auto" = isAcademyOfficerSchedule(defaultFunction) ? "officer" : "auto",
 ): Promise<BrowserImportResult> {
   if (file.size > 20 * 1024 * 1024) throw new Error("O arquivo excede 20 MiB.");
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -26,8 +27,7 @@ export async function readScheduleFile(
   const image = /^image\/(jpeg|png|webp)$/.test(file.type);
   if (!pdf && !image)
     throw new Error("Selecione um PDF, JPG, PNG ou WebP. Para HEIC, exporte a foto como JPG.");
-  const tokens: ImportToken[] = [],
-    officerRows: ImportRow[] = [];
+  const tokens: ImportToken[] = [];
   let outputFile = file,
     pages = 1,
     usedOcr = false;
@@ -92,28 +92,6 @@ export async function readScheduleFile(
           const content = await page.getTextContent();
           const items = content.items.flatMap((item) =>
             "str" in item && item.str.trim() ? [item] : [],
-          );
-          const recognized = parseOfficerRosterItems(
-            items.map((item) => ({ text: item.str, x: item.transform[4], y: item.transform[5] })),
-            viewport.width,
-            officers.map((officer) => ({
-              serviceAlias: officer.person,
-              profileId: officer.profileId,
-            })),
-          );
-          officerRows.push(
-            ...recognized.map((entry) => ({
-              kind: "officer" as const,
-              person: entry.display_name,
-              studentId: "",
-              profileId: entry.profile_id ?? "",
-              date: entry.duty_date,
-              dutyFunction: entry.duty_function,
-              shift: entry.shift,
-              startsAt: entry.starts_at,
-              endsAt: entry.ends_at,
-              sourceLine: entry.source_line,
-            })),
           );
           if (items.reduce((count, item) => count + item.str.length, 0) > 40) {
             tokens.push(
@@ -184,9 +162,7 @@ export async function readScheduleFile(
         URL.revokeObjectURL(url);
       }
     }
-    const rows = officerRows.length
-      ? officerRows
-      : previewCadetTable(tokens, students, defaultFunction);
+    const rows = previewScheduleRows(tokens, students, officers, defaultFunction, kind);
     if (rows.length > 500)
       throw new Error("A extração excedeu 500 linhas. Divida a escala em arquivos menores.");
     return {

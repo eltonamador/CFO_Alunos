@@ -11,9 +11,7 @@ export type ScheduleActionResult = { ok: boolean; message: string };
 
 async function activeCoordination() {
   const session = await getSession();
-  return session?.active && !session.isFirstAccess && canPublishSchedules(session)
-    ? session
-    : null;
+  return session?.active && !session.isFirstAccess && canPublishSchedules(session) ? session : null;
 }
 
 function scheduleCode(name: string) {
@@ -113,9 +111,20 @@ export async function processScheduleNowAction(documentId: string): Promise<Sche
   try {
     const result = await processScheduleDocumentNow(documentId);
     revalidatePath("/coordenacao/escalas");
+    if (result?.status === "succeeded") {
+      for (const path of ["/coordenacao", "/coordenacao/estagio", "/aluno", "/aluno/estagio"]) {
+        revalidatePath(path);
+      }
+    }
     if (!result) return { ok: true, message: "O PDF já está sendo processado." };
     if (result.status === "failed")
       return { ok: false, message: "O PDF precisa de revisão no repositório." };
+    if (result.status === "partial")
+      return {
+        ok: false,
+        message:
+          "O PDF foi lido parcialmente. Confira as pendências antes de usar os dados extraídos.",
+      };
     return { ok: true, message: "PDF processado agora." };
   } catch {
     return { ok: true, message: "PDF publicado; a fila automática concluirá o processamento." };

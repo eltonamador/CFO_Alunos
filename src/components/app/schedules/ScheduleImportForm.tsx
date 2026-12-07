@@ -18,6 +18,8 @@ import type {
 } from "@/modules/schedule-repository/application/types";
 import type { ScheduleDatabase } from "@/modules/schedule-repository/infrastructure/extendedDatabase";
 import type { BrowserImportResult } from "@/modules/schedule-repository/infrastructure/browserImport";
+import type { ParsedDopRoster } from "@/modules/internship-management/domain/dopRosterParser";
+import { DopRosterImportReview } from "./DopRosterImportReview";
 import {
   emptyImportRow,
   type ImportOfficer,
@@ -47,6 +49,7 @@ export function ScheduleImportForm({
   const [source, setSource] = useState<File | null>(null);
   const [sourceUrl, setSourceUrl] = useState("");
   const [preview, setPreview] = useState<BrowserImportResult | null>(null);
+  const [dopPreview, setDopPreview] = useState<ParsedDopRoster | null>(null);
   const [rows, setRows] = useState<ImportRow[]>([]);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState("");
@@ -57,6 +60,8 @@ export function ScheduleImportForm({
   const selectedStudents = students.filter((student) => student.classId === classId);
   const typeName = types.find((type) => type.id === typeId)?.name ?? "Serviço de escala";
   const availableTypes = types.filter((item) => item.active && item.code !== "qts");
+  const isDop = types.find((type) => type.id === typeId)?.code === "superior_comando_socorro";
+  const isAcademyOfficer = types.find((type) => type.id === typeId)?.code === "oficial_dia";
   useEffect(() => {
     if (!source) {
       setSourceUrl("");
@@ -83,6 +88,13 @@ export function ScheduleImportForm({
     setError(null);
     setProgress("Preparando a leitura…");
     try {
+      if (isDop) {
+        const { readDopRosterPdf } =
+          await import("@/modules/internship-management/infrastructure/dopPdfBrowser");
+        const result = await readDopRosterPdf(source, setProgress);
+        setDopPreview(result.parsed);
+        return;
+      }
       const { readScheduleFile } =
         await import("@/modules/schedule-repository/infrastructure/browserImport");
       const result = await readScheduleFile(
@@ -91,6 +103,7 @@ export function ScheduleImportForm({
         officers,
         typeName,
         setProgress,
+        isAcademyOfficer ? "officer" : "auto",
       );
       setPreview(result);
       setRows(result.rows);
@@ -103,7 +116,9 @@ export function ScheduleImportForm({
       if (!end && dates.length) setEnd(dates[dates.length - 1]!);
       if (!result.rows.length)
         setError(
-          "Não consegui identificar atribuições neste formato. Consulte o original e adicione as linhas para conferência.",
+          isAcademyOfficer
+            ? "Não consegui identificar os serviços de oficiais neste formato. Consulte o original e adicione as linhas de oficiais para conferência."
+            : "Não consegui identificar atribuições neste formato. Consulte o original e adicione as linhas para conferência.",
         );
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Não foi possível ler o arquivo.");
@@ -224,7 +239,10 @@ export function ScheduleImportForm({
         </Link>
         , onde os horários e atividades são conferidos antes da publicação.
       </Alert>
-      <fieldset disabled={busy || Boolean(preview)} className="grid gap-3 sm:grid-cols-2">
+      <fieldset
+        disabled={busy || Boolean(preview || dopPreview)}
+        className="grid gap-3 sm:grid-cols-2"
+      >
         <label className="space-y-1 text-sm">
           Turma
           <Select required value={classId} onChange={(event) => setClassId(event.target.value)}>
@@ -251,14 +269,19 @@ export function ScheduleImportForm({
           PDF ou foto da escala
           <Input
             type="file"
-            accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp"
+            accept={
+              isDop
+                ? "application/pdf,.pdf"
+                : "application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp"
+            }
             onChange={(event) => setSource(event.target.files?.[0] ?? null)}
           />
         </label>
       </fieldset>
       <p className="text-xs text-muted-foreground">
-        Até 20 MiB e 15 páginas. A leitura da foto acontece neste aparelho. A imagem será preservada
-        dentro do PDF da publicação.
+        {isDop
+          ? "Até 20 MiB e 15 páginas. A DOP será lida neste aparelho; confirme as quatro posições de cada dia antes de publicar."
+          : "Até 20 MiB e 15 páginas. A leitura da foto acontece neste aparelho. A imagem será preservada dentro do PDF da publicação."}
       </p>
       {sourceUrl && (
         <a
@@ -270,7 +293,7 @@ export function ScheduleImportForm({
           Abrir arquivo original para conferir
         </a>
       )}
-      {!preview && (
+      {!preview && !dopPreview && (
         <Button
           type="button"
           onClick={() => void extract()}
@@ -278,6 +301,15 @@ export function ScheduleImportForm({
         >
           Ler arquivo e conferir
         </Button>
+      )}
+      {dopPreview && source && (
+        <DopRosterImportReview
+          parsed={dopPreview}
+          file={source}
+          classId={classId}
+          typeId={typeId}
+          documents={documents}
+        />
       )}
       {preview && (
         <>
@@ -351,6 +383,7 @@ export function ScheduleImportForm({
                   Categoria
                   <Select
                     value={row.kind}
+                    disabled={isAcademyOfficer}
                     onChange={(event) =>
                       updateRow(index, {
                         kind: event.target.value as ImportRow["kind"],
@@ -504,7 +537,10 @@ export function ScheduleImportForm({
               type="button"
               variant="secondary"
               onClick={() => {
-                setRows((values) => [...values, emptyImportRow(typeName, start)]);
+                setRows((values) => [
+                  ...values,
+                  emptyImportRow(typeName, start, isAcademyOfficer ? "officer" : "cadet"),
+                ]);
                 setReviewed(false);
               }}
               disabled={rows.length >= 500}

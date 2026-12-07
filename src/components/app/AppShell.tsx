@@ -17,12 +17,14 @@ import {
   ClipboardCheck,
   History,
   Info,
+  LogOut,
   type LucideIcon,
 } from "lucide-react";
 import { logoutWithCleanup as logoutAction } from "@/modules/schedule-repository/presentation/logoutWithCleanup";
 import type { SessionProfile } from "@/modules/identity/presentation/session";
 import { Button } from "@/components/ui/Button";
 import { NavLink } from "@/components/app/NavLink";
+import { MobileNavigation } from "@/components/app/MobileNavigation";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { getStudentSigla } from "@/lib/utils";
 
@@ -31,15 +33,16 @@ interface NavItem {
   label: string;
   /** Usado apenas na barra inferior do celular, onde o espaço é apertado. */
   shortLabel?: string;
+  shortcut?: boolean;
   icon: LucideIcon;
   exact?: boolean;
-  badge?: React.ReactNode;
+  badge?: number;
 }
 
 const NAV_BY_ROLE: Record<SessionProfile["role"], NavItem[]> = {
   coordenacao: [
-    { href: "/coordenacao", label: "Início", icon: Home, exact: true },
-    { href: "/coordenacao/alunos", label: "Alunos", icon: Users },
+    { href: "/coordenacao", shortcut: true, label: "Início", icon: Home, exact: true },
+    { href: "/coordenacao/alunos", shortcut: true, label: "Alunos", icon: Users },
     { href: "/coordenacao/equipe", label: "Equipe", icon: UsersRound },
     {
       href: "/coordenacao/academico",
@@ -55,7 +58,7 @@ const NAV_BY_ROLE: Record<SessionProfile["role"], NavItem[]> = {
       icon: ClipboardCheck,
     },
     { href: "/coordenacao/operacional", label: "Operacional", icon: CalendarDays },
-    { href: "/coordenacao/estagio", label: "Estágio", icon: ClipboardList },
+    { href: "/coordenacao/estagio", shortcut: true, label: "Estágio", icon: ClipboardList },
     { href: "/coordenacao/comunicados", label: "Comunicados", icon: Megaphone },
     { href: "/coordenacao/pendencias", label: "Pendências", icon: AlertTriangle },
     { href: "/coordenacao/relatorios", label: "Relatórios", icon: FileText },
@@ -73,28 +76,35 @@ const NAV_BY_ROLE: Record<SessionProfile["role"], NavItem[]> = {
     { href: "/secretaria/relatorios", label: "Relatórios", icon: FileText },
   ],
   instrutor: [
-    { href: "/instrutor", label: "Buscar", icon: Search, exact: true },
+    { href: "/instrutor", shortcut: true, label: "Buscar", icon: Search, exact: true },
     {
       href: "/instrutor/academico",
+      shortcut: true,
       label: "Disciplinas e diário",
       shortLabel: "Acadêmico",
       icon: GraduationCap,
     },
     { href: "/instrutor/escalas", label: "Escalas PDF", icon: Folder },
-    { href: "/instrutor/operacional", label: "Operacional", icon: CalendarDays },
+    { href: "/instrutor/operacional", shortcut: true, label: "Operacional", icon: CalendarDays },
     { href: "/instrutor/turma", label: "Turma", icon: GraduationCap },
   ],
   aluno: [
-    { href: "/aluno", label: "Início", icon: Home, exact: true },
+    { href: "/aluno", shortcut: true, label: "Início", icon: Home, exact: true },
     {
       href: "/aluno/academico",
       label: "Minhas disciplinas",
       shortLabel: "Acadêmico",
       icon: GraduationCap,
     },
-    { href: "/aluno/escalas", label: "Escalas PDF", shortLabel: "Escalas", icon: Folder },
+    {
+      href: "/aluno/escalas",
+      shortcut: true,
+      label: "Escalas PDF",
+      shortLabel: "Escalas",
+      icon: Folder,
+    },
     { href: "/aluno/operacional", label: "Operacional", icon: CalendarDays },
-    { href: "/aluno/estagio", label: "Meu Estágio", icon: ClipboardList },
+    { href: "/aluno/estagio", shortcut: true, label: "Meu Estágio", icon: ClipboardList },
     { href: "/aluno/comunicados", label: "Comunicados", icon: Megaphone },
     {
       href: "/aluno/acompanhamento",
@@ -139,14 +149,14 @@ function getUserDisplayName(session: SessionProfile): string {
 
 export function AppShell({
   session,
-  unreadAnnouncements,
-  pendingFollowUps,
+  unreadAnnouncements = 0,
+  pendingFollowUps = 0,
   children,
 }: {
   session: SessionProfile;
-  unreadAnnouncements?: React.ReactNode;
+  unreadAnnouncements?: number;
   /** FO− aguardando manifestação (aluno) ou decisão (coordenação). */
-  pendingFollowUps?: React.ReactNode;
+  pendingFollowUps?: number;
   children: React.ReactNode;
 }) {
   const baseNav = [...NAV_BY_ROLE[session.role]];
@@ -167,10 +177,10 @@ export function AppShell({
     });
   }
   const nav: NavItem[] = baseNav.map((item) => {
-    if (item.href === "/aluno/comunicados") {
+    if (item.href === "/aluno/comunicados" && unreadAnnouncements > 0) {
       return { ...item, badge: unreadAnnouncements };
     }
-    if (item.href.endsWith("/acompanhamento")) {
+    if (item.href.endsWith("/acompanhamento") && pendingFollowUps > 0) {
       return { ...item, badge: pendingFollowUps };
     }
     return item;
@@ -179,40 +189,29 @@ export function AppShell({
   const userDisplayName = getUserDisplayName(session);
 
   return (
-    <div className="flex min-h-screen bg-background">
-      {/* ===== Sidebar (desktop) ===== */}
-      <aside
-        className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-black/20 text-white md:flex"
-        style={{ backgroundColor: "#16140f" }}
+    <div className="flex min-h-svh bg-background">
+      <a
+        href="#conteudo"
+        className="sr-only z-50 rounded-md bg-card p-3 focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
       >
-        <div className="flex h-16 items-center gap-3 border-b border-white/10 px-5">
-          <div
-            className="flex h-10 w-10 items-center justify-center rounded-md font-display text-sm font-bold tracking-wider text-white"
-            style={{ backgroundColor: "#8b1a1f" }}
-          >
-            CFO
+        Pular para o conteúdo
+      </a>
+      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col bg-[var(--academy-navy)] text-white lg:flex">
+        <Link
+          href={`/${session.role}`}
+          className="flex min-h-20 shrink-0 items-center gap-2.5 border-b border-white/15 px-4 focus-visible:outline-white"
+        >
+          <Image src="/brasao-abm-256.png" alt="ABM" width={44} height={44} priority />
+          <div>
+            <p className="font-display text-2xl font-semibold leading-none">CFO Alunos</p>
+            <p className="mt-1 text-xs font-medium text-white/70">Academia de Bombeiro Militar</p>
           </div>
-          <div className="leading-tight">
-            <p className="font-display text-sm font-bold uppercase tracking-[0.12em] text-white">
-              CFO Alunos
-            </p>
-            <div className="mt-0.5 flex items-center gap-1.5">
-              <Image
-                src="/brasao-abm-256.png"
-                alt="ABM"
-                width={16}
-                height={16}
-                className="object-contain opacity-70"
-                draggable={false}
-              />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">
-                CBMAP · ABM
-              </p>
-            </div>
-          </div>
-        </div>
+        </Link>
 
-        <nav aria-label="Navegação principal" className="flex-1 space-y-1 px-3 py-4">
+        <nav
+          aria-label="Navegação principal"
+          className="min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-3 py-3"
+        >
           {nav.map((item) => (
             <NavLink
               key={item.href}
@@ -225,73 +224,71 @@ export function AppShell({
           ))}
         </nav>
 
-        <div className="border-t border-white/10 p-3">
-          <div className="mb-2 flex items-center gap-2.5 rounded-md px-2 py-1.5">
-            <div
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-xs font-semibold text-white"
-              style={{ backgroundColor: "#8b1a1f" }}
-            >
+        <div className="shrink-0 border-t border-white/15 px-4 py-3">
+          <div className="mb-1 flex items-center gap-2.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-white/20 font-display text-base font-semibold">
               {userInitials}
-            </div>
+            </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold text-white">{userDisplayName}</p>
-              <p className="text-[10px] uppercase tracking-[0.12em] text-white/70">
-                {ROLE_LABEL[session.role]}
-              </p>
+              <p className="truncate text-sm font-semibold">{userDisplayName}</p>
+              <p className="text-xs text-white/70">{ROLE_LABEL[session.role]}</p>
             </div>
+            <ThemeToggle
+              showLabel={false}
+              className="text-white/80 hover:bg-white/10 hover:text-white focus-visible:ring-white"
+            />
           </div>
-          <ThemeToggle className="mb-1 w-full text-white/85 hover:bg-white/10 hover:text-white" />
-          <Link
-            href="/sobre"
-            className="mb-1 flex min-h-[44px] w-full items-center gap-2 rounded-md px-3 text-sm font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-          >
-            <Info className="h-4 w-4" aria-hidden />
-            <span>Sobre o aplicativo</span>
-          </Link>
-          <form action={logoutAction}>
-            <Button
-              type="submit"
-              variant="ghost"
-              size="sm"
-              className="w-full justify-start text-white/85 hover:bg-white/10 hover:text-white"
+          <div className="flex items-center justify-between gap-1">
+            <Link
+              href="/sobre"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 text-sm text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-white"
             >
-              Sair
-            </Button>
-          </form>
+              <Info size={16} aria-hidden /> Sobre o aplicativo
+            </Link>
+            <form action={logoutAction}>
+              <Button
+                type="submit"
+                variant="ghost"
+                size="sm"
+                className="px-2 text-white/80 hover:bg-white/10 hover:text-white focus-visible:ring-white"
+              >
+                <LogOut size={15} aria-hidden /> Sair
+              </Button>
+            </form>
+          </div>
         </div>
       </aside>
 
-      {/* ===== Coluna direita ===== */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top bar (apenas mobile — desktop usa sidebar) */}
-        <header className="sticky top-0 z-20 border-b border-border bg-card pt-[env(safe-area-inset-top)] md:hidden">
-          <div className="flex h-14 items-center justify-between gap-3 px-4">
+        <header className="sticky top-0 z-20 bg-[var(--academy-navy)] pt-[env(safe-area-inset-top)] text-white lg:hidden">
+          <div className="flex h-14 items-center justify-between gap-2 px-3 sm:px-5">
             <Link
-              href={`/${session.role === "coordenacao" ? "coordenacao" : session.role}`}
-              className="flex items-center gap-2"
+              href={`/${session.role}`}
+              className="inline-flex min-h-11 items-center gap-2 focus-visible:outline-white"
             >
-              <div
-                className="flex h-8 w-8 items-center justify-center rounded-md font-display text-[10px] font-bold text-white"
-                style={{ backgroundColor: "#8b1a1f" }}
-              >
-                CFO
-              </div>
-              <span className="font-display text-sm font-bold uppercase tracking-[0.1em] text-foreground">
-                CFO Alunos
-              </span>
+              <Image src="/brasao-abm-256.png" alt="ABM" width={32} height={32} />
+              <span className="font-display text-xl font-semibold">CFO Alunos</span>
             </Link>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center">
               <Link
                 href="/sobre"
                 aria-label="Sobre o aplicativo"
                 title="Sobre o aplicativo"
-                className="flex h-11 w-11 items-center justify-center rounded-md text-foreground/60 transition-colors hover:bg-secondary hover:text-foreground"
+                className="flex h-11 w-11 items-center justify-center rounded-md text-white/80 hover:bg-white/10 focus-visible:outline-white"
               >
-                <Info className="h-[18px] w-[18px]" aria-hidden />
+                <Info size={18} aria-hidden />
               </Link>
-              <ThemeToggle showLabel={false} />
+              <ThemeToggle
+                showLabel={false}
+                className="text-white/80 hover:bg-white/10 hover:text-white focus-visible:ring-white"
+              />
               <form action={logoutAction}>
-                <Button type="submit" variant="ghost" size="sm">
+                <Button
+                  type="submit"
+                  variant="ghost"
+                  size="sm"
+                  className="text-white/80 hover:bg-white/10 hover:text-white focus-visible:ring-white"
+                >
                   Sair
                 </Button>
               </form>
@@ -299,31 +296,20 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 px-4 py-6 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-8 md:py-8 md:pb-8">{children}</main>
-      </div>
-
-      {/* ===== Bottom nav (mobile) ===== */}
-      <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
-        <div
-          className="grid h-16 min-w-full items-center overflow-x-auto"
-          // Colunas de 74px: alvo de toque confortavel. Com muitos itens a
-          // barra rola na horizontal em vez de espremer os rotulos.
-          style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(84px, 1fr))` }}
+        <main
+          id="conteudo"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-[100rem] flex-1 px-4 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-5 sm:px-6 sm:pt-7 lg:px-8 lg:py-8 xl:px-10"
         >
-          {nav.map((item) => (
-            <NavLink
-              key={item.href}
-              href={item.href}
-              label={item.label}
-              shortLabel={item.shortLabel}
-              variant="bottom"
-              exact={item.exact}
-              badge={item.badge}
-              icon={<item.icon className="h-5 w-5" />}
-            />
-          ))}
-        </div>
-      </nav>
+          {children}
+        </main>
+      </div>
+      <MobileNavigation
+        items={nav.map(({ icon: Icon, ...item }) => ({
+          ...item,
+          icon: <Icon className="h-5 w-5" aria-hidden />,
+        }))}
+      />
     </div>
   );
 }

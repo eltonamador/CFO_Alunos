@@ -5,24 +5,42 @@ import {
   formatReportDateTime,
 } from "@/lib/reports/internship-report-data";
 import { readAll } from "@/modules/internship-management/infrastructure/readAll";
+import { loadReviewShortcuts } from "@/modules/internship-management/infrastructure/reviewShortcuts";
 import { internshipPending } from "@/modules/internship-management/domain/pending";
+import { currentAttendanceByAssignment } from "@/modules/internship-management/domain/agendaWorkload";
 export const dynamic = "force-dynamic";
 export default async function PendingPage({ searchParams }: { searchParams?: { tipo?: string } }) {
   await requireInternshipManager();
   const db = createSupabaseServerClient();
   const data = await loadInternshipReportData(db);
-  const evaluations = await readAll((from, to) =>
-    db
-      .from("internship_evaluations")
-      .select("assignment_id,version,status,expires_at")
-      .order("id")
-      .range(from, to),
-  );
+  const [reviewShortcuts, records, evaluations] = await Promise.all([
+    loadReviewShortcuts(db, data.program.id),
+    readAll((from, to) =>
+      db
+        .from("internship_execution_records")
+        .select("id,assignment_id,revision_of_id,attendance_status,assignment:internship_assignments!inner(shift:internship_shifts!inner(program_id))")
+        .eq("assignment.shift.program_id", data.program.id)
+        .order("id")
+        .range(from, to),
+    ),
+    readAll((from, to) =>
+      db
+        .from("internship_evaluations")
+        .select("assignment_id,version,status,expires_at")
+        .order("id")
+        .range(from, to),
+    ),
+  ]);
+  const attendance = currentAttendanceByAssignment(records);
   const active = new Set(data.workload.map((r) => r.student_id));
   const tasks = data.schedule
     .filter((r) => r.student_id && active.has(r.student_id))
     .flatMap((row) =>
-      internshipPending(row, evaluations, Date.now()).map((task) => ({ row, ...task })),
+      internshipPending(
+        { ...row, attendance_status: attendance.get(row.assignment_id ?? "") },
+        evaluations,
+        Date.now(),
+      ).map((task) => ({ row, ...task })),
     )
     .sort((a, b) => a.row.ends_at.localeCompare(b.row.ends_at));
   const types = [...new Map(tasks.map((t) => [t.key, t.label])).entries()];
@@ -34,27 +52,34 @@ export default async function PendingPage({ searchParams }: { searchParams?: { t
       </a>
       <h1 className="text-3xl font-bold">Pendências do estágio</h1>
       <p>
-        Providências por plantão. Horas só entram no contador após homologação; avaliações são
-        conferidas separadamente. Plantões futuros não são fichas atrasadas.
+        Providências por plantão. A avaliação e as horas podem ser conferidas na mesma tela. Horas
+        só entram no contador após homologação. Plantões futuros não são fichas atrasadas.
       </p>
       {data.workload
         .filter((c) => c.open_occurrences > 0)
-        .map((c) => (
-          <article className="rounded-lg border border-amber-500 p-4" key={c.student_id}>
-            <h2 className="font-bold">
-              {c.student_number} · {c.war_name} — relatos para conferir
-            </h2>
-            <p>
-              {c.open_occurrences} plantão(ões) com ocorrência ainda não conferida na homologação.
-            </p>
-            <a
-              className="text-primary underline"
-              href={`/coordenacao/estagio?carga=todos&cadete=${c.student_id}#fichas`}
-            >
-              Conferir relatos e ficha
-            </a>
-          </article>
-        ))}
+        .map((c) => {
+          const shortcut = reviewShortcuts[c.student_id];
+          return (
+            <article className="rounded-lg border border-amber-500 p-4" key={c.student_id}>
+              <h2 className="font-bold">
+                {c.student_number} · {c.war_name} — relatos para conferir
+              </h2>
+              <p>
+                {c.open_occurrences} plantão(ões) com ocorrência ainda não conferida na homologação.
+              </p>
+              <a
+                className="text-primary underline"
+                href={
+                  shortcut?.href.endsWith("#relatos")
+                    ? shortcut.href
+                    : `/coordenacao/estagio?carga=todos&cadete=${c.student_id}#fichas`
+                }
+              >
+                Conferir relatos e ficha
+              </a>
+            </article>
+          );
+        })}
       <nav className="flex flex-wrap gap-3">
         <a href="/coordenacao/estagio/pendencias" className="rounded border p-3">
           Todas ({tasks.length})
@@ -85,13 +110,15 @@ export default async function PendingPage({ searchParams }: { searchParams?: { t
           </div>
           <a
             className="rounded bg-primary p-3 text-primary-foreground"
-            href={
-              t.action === "avaliacao"
-                ? `/coordenacao/estagio/avaliacao/${t.row.assignment_id}`
-                : `/coordenacao/estagio?carga=todos&cadete=${t.row.student_id}#fichas`
-            }
+            href={t.key === "homologar_lideranca" ? `/coordenacao/estagio/cfsd?programa=${data.program.id}#participacao-${t.row.assignment_id}` : `/coordenacao/estagio/avaliacao/${t.row.assignment_id}${
+              t.action === "horas"
+                ? "#homologacao"
+                : t.key === "revisar"
+                  ? "#avaliacao-recebida"
+                  : ""
+            }`}
           >
-            {t.action === "avaliacao" ? "Abrir avaliação" : "Abrir ficha e horas"}
+            {t.action === "avaliacao" ? "Abrir avaliação" : "Conferir ficha e horas"}
           </a>
         </article>
       ))}

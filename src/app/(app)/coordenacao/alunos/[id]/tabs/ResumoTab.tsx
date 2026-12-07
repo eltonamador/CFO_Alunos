@@ -73,10 +73,10 @@ function Field({
 }) {
   return (
     <div className="space-y-0.5">
-      <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+      <dt className="text-sm font-medium text-muted-foreground">
         {label}
       </dt>
-      <dd className={`text-sm font-medium text-foreground ${mono ? "num-mono" : ""}`}>
+      <dd className={`break-words text-base font-medium text-foreground ${mono ? "num-mono" : ""}`}>
         {value ?? <span className="text-muted-foreground">—</span>}
       </dd>
     </div>
@@ -253,7 +253,7 @@ export function ResumoTab({
                 }
               />
               <div className="space-y-0.5">
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                <dt className="text-sm font-medium text-muted-foreground">
                   Matrícula
                 </dt>
                 <dd className="flex flex-wrap items-center gap-2 text-sm font-medium text-foreground">

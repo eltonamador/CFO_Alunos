@@ -28,7 +28,7 @@ export function FirstAccessForm() {
   return (
     <form action={formAction} className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="password" className="text-white font-semibold">Nova senha</Label>
+        <Label htmlFor="password">Nova senha</Label>
         <Input
           id="password"
           name="password"
@@ -36,13 +36,14 @@ export function FirstAccessForm() {
           autoComplete="new-password"
           required
           minLength={8}
+          aria-describedby="password-hint"
         />
-        <p className="text-xs text-slate-200 font-medium">
+        <p id="password-hint" className="text-sm text-muted-foreground">
           Mínimo 8 caracteres, com ao menos 1 maiúscula e 1 número.
         </p>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="confirm" className="text-white font-semibold">Confirmar senha</Label>
+        <Label htmlFor="confirm">Confirmar senha</Label>
         <Input id="confirm" name="confirm" type="password" autoComplete="new-password" required />
       </div>
 

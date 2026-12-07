@@ -12,6 +12,7 @@ const withSerwist = withSerwistInit({
     "brasao-*-256.png",
     "*-offline.html",
     "offline.html",
+    "schedule-readers/qts-display.mjs",
   ],
   disable: process.env.NODE_ENV === "development",
 });

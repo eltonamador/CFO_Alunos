@@ -76,8 +76,8 @@ values (pg_temp.it_id('resource'),pg_temp.it_id('site'),'usb1','USB 1','usb');
 insert into public.internship_shifts(id,program_id,activity_type_id,site_id,resource_id,
   starts_at,ends_at,capacity,status,planned_supervisor_name,created_by,published_by,published_at)
 values (pg_temp.it_id('shift'),pg_temp.it_id('program'),pg_temp.it_id('activity'),
-  pg_temp.it_id('site'),pg_temp.it_id('resource'),'2026-09-10 08:00-03',
-  '2026-09-10 20:00-03',1,'publicado','Oficial de teste',pg_temp.it_id('coord'),
+  pg_temp.it_id('site'),pg_temp.it_id('resource'),now()-interval '2 days',
+  now()-interval '36 hours',1,'publicado','Oficial de teste',pg_temp.it_id('coord'),
   pg_temp.it_id('coord'),now());
 
 select is(pg_temp.it_try('coord', $q$
@@ -200,5 +200,16 @@ select is((select phone from public.internship_verified_officer_contacts where o
 select is((select count(*)::integer from public.internship_verified_officer_contacts),1,'Liberação cria um contato confirmado');
 select is(pg_temp.it_count('secretaria','select count(*) from public.internship_verified_officer_contacts'),0,'Secretaria não consulta contatos de oficiais');
 select ok(exists(select 1 from public.audit_logs where entity = 'internship_verified_officer_contacts'),'Contato de oficial tem auditoria');
+select is(pg_temp.ev_call('aluno1',$q$select public.internship_officer_choices(pg_temp.it_id('program'))$q$),
+  '[{"officer_name":"Cap. Teste","phone":"5596991111111"}]'::jsonb,
+  'Cadete escolhe nome e número confirmados do seu programa, sem metadados de auditoria');
+select is(pg_temp.ev_call('coord',$q$select public.internship_officer_choices(pg_temp.it_id('program'))$q$),
+  '[{"officer_name":"Cap. Teste","phone":"5596991111111"}]'::jsonb,'Gestor consulta a mesma agenda');
+select is(pg_temp.ev_try('aluno1',$q$select public.internship_officer_choices(pg_temp.it_id('outro_programa'))$q$),'42501','Cadete não consulta outro programa');
+select is(pg_temp.ev_try('secretaria',$q$select public.internship_officer_choices(pg_temp.it_id('program'))$q$),'42501','Secretaria não consulta agenda');
+select is(pg_temp.ev_try('instrutor',$q$select public.internship_officer_choices(pg_temp.it_id('program'))$q$),'42501','Instrutor não consulta agenda');
+select is(pg_temp.ev_try('inativo',$q$select public.internship_officer_choices(pg_temp.it_id('program'))$q$),'42501','Conta inativa não consulta agenda');
+select is(pg_temp.ev_try('anon',$q$select public.internship_officer_choices(pg_temp.it_id('program'))$q$),'42501','Anônimo não consulta agenda');
+select is(pg_temp.it_count('aluno1','select count(*) from public.internship_verified_officer_contacts'),0,'Tabela de contatos e auditoria permanece restrita');
 select * from finish();
 rollback;

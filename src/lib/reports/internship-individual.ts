@@ -1,5 +1,6 @@
 import PDFDocument from "pdfkit";
 import ExcelJS from "exceljs";
+import { appendAbmLeadershipSheet } from "./internship-abm-leadership";
 import type { Database } from "@/lib/supabase/types";
 import { formatMinutes } from "@/modules/internship-management/domain/workload";
 import {
@@ -44,7 +45,7 @@ function sections(data: IndividualReport, term: boolean) {
       title: "Cumprimento da carga horária",
       lines: [
         `Conforme os registros homologados no CFO Alunos na data desta emissão, o cadete acima identificado cumpriu ${formatMinutes(cadet.validated_minutes)} de estágio supervisionado, atingindo o mínimo de ${formatMinutes(data.program.required_minutes)} exigido no programa.`,
-        `O serviço do Dia ao 1º Ano não integra este total. Este documento comprova a carga registrada; a certificação do curso e demais requisitos dependem da Coordenação.`,
+        "Créditos de Liderança vinculados ao apoio CFSD T5, quando homologados, já integram este total. A ocupação operacional ABM não é somada novamente. Este documento comprova a carga registrada; a certificação do curso e demais requisitos dependem da Coordenação.",
         `Identificador do programa: ${data.program.id}`,
         `Identificador do cadete: ${cadet.student_id}`,
         `Conferência e assinatura da Coordenação: __________________________________`,
@@ -60,6 +61,18 @@ function sections(data: IndividualReport, term: boolean) {
         `${internshipStatusLabel(row)} | Previstas ${formatMinutes(row.planned_minutes)} | Realizadas ${row.performed_minutes === null ? "não registradas" : formatMinutes(row.performed_minutes)} | Homologadas ${row.approved_minutes === null ? "não homologadas" : formatMinutes(row.approved_minutes)}`,
         `Supervisor: ${row.supervisor_name || "não informado"} | Referência: ${row.document_reference || "não informada"}`,
         ...(row.movement_reason ? [`Movimentação: ${row.movement_reason}`] : []),
+      ],
+    });
+  for (const row of (data.abmLeadership ?? []).filter((entry) => entry.student_id === cadet.student_id))
+    result.push({
+      title: "Liderança — CFSD T5 vinculada ao ABM",
+      lines: [
+        row.source_function + ": " + formatReportDateTime(row.starts_at) + " a " + formatReportDateTime(row.ends_at),
+        "Crédito proposto: " + formatMinutes(row.credit_minutes) + " | Homologadas: " +
+          (row.approved_minutes === null ? "aguardando atesto" : formatMinutes(row.approved_minutes)),
+        "Supervisor: " + (row.supervisor_name ?? "não informado") + " | Atesto: " + (row.paper_reference ?? "não informado"),
+        "Compromisso ABM preservado: " + row.duty_assignment_id + ". Valores já incluídos no total curricular.",
+        ...(row.source_matches ? [] : ["Fonte ABM alterada; crédito anterior preservado para conferência."]),
       ],
     });
   for (const e of data.evaluations) {
@@ -165,7 +178,7 @@ export async function buildIndividualExcel(data: IndividualReport): Promise<Buff
     ["Homologadas (horas)", c.validated_minutes / 60],
     ["Mínimo (horas)", data.program.required_minutes / 60],
     ["Restantes (horas)", c.missing_required_minutes / 60],
-    ["Dia ao 1º Ano", "Não integra a carga curricular"],
+    ["Dia ao 1º Ano", "Crédito de Liderança somente com vínculo CFSD T5 autorizado e homologado, já incluído no total."],
   ]);
   const shifts = book.addWorksheet("Plantões");
   shifts.addRow([
@@ -194,6 +207,7 @@ export async function buildIndividualExcel(data: IndividualReport): Promise<Buff
       r.document_reference,
     ]),
   );
+  appendAbmLeadershipSheet(book, (data.abmLeadership ?? []).filter((row) => row.student_id === c.student_id));
   const evals = book.addWorksheet("Avaliações");
   evals.addRow([
     "Participação",

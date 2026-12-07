@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import ExcelJS from "exceljs";
+import { appendAbmLeadershipSheet } from "./internship-abm-leadership";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   formatReportDate,
@@ -30,7 +31,7 @@ const ALT_ROW_FILL: ExcelJS.Fill = {
 };
 
 function applyHeaderRow(row: ExcelJS.Row, columns: string[]) {
-  row.values = ["", ...columns]; // offset 1 (ExcelJS is 1-indexed)
+  row.values = columns;
   row.eachCell((cell) => {
     cell.fill = HEADER_FILL;
     cell.font = HEADER_FONT;
@@ -373,7 +374,7 @@ export async function buildEmergenciaWorkbook(
 export async function buildInternshipWorkbook(
   supabase: SupabaseClient<any, any, any>,
 ): Promise<ExcelJS.Buffer> {
-  const { program, workload, schedule } = await loadInternshipReportData(supabase);
+  const { program, workload, schedule, abmLeadership = [] } = await loadInternshipReportData(supabase);
   const wb = new ExcelJS.Workbook();
   wb.creator = "CFO Alunos";
   wb.created = new Date();
@@ -556,6 +557,7 @@ export async function buildInternshipWorkbook(
   autoWidth(agenda, 10, 32);
   agenda.getColumn(4).width = 28;
   agenda.getColumn(16).width = 32;
+  appendAbmLeadershipSheet(wb, abmLeadership);
 
   return wb.xlsx.writeBuffer();
 }

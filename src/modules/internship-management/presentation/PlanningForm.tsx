@@ -26,14 +26,17 @@ export function PlanningForm({ program, cadets, sites, templates = [], lifeguard
   const [selected, setSelected] = useState<string[]>(Array(lifeguard ? 5 : 1).fill(""));
   const [result, setResult] = useState<RotationResult | null>(null);
   const [loading, setLoading] = useState(false);
+  const [swapNotice, setSwapNotice] = useState("");
   const request = useRef(0);
   const invalidate = () => {
+    setSwapNotice("");
     request.current += 1;
     setResult(null);
     setLoading(false);
     setSelected(Array(lifeguard ? 5 : 1).fill(""));
   };
   const consult = async () => {
+    setSwapNotice("");
     const sequence = ++request.current;
     setLoading(true);
     setResult(null);
@@ -54,8 +57,28 @@ export function PlanningForm({ program, cadets, sites, templates = [], lifeguard
   };
   const candidates = result?.candidates;
   const eligible = candidates?.filter((row) => !row.reasons.length) ?? [];
-  const selectCadet = (index: number, id: string) =>
+  const selectCadet = (index: number, id: string) => {
+    setSwapNotice("");
+    if (candidates?.find((cadet) => cadet.id === id)?.reasons.length) return;
+    const other = selected.findIndex((value, i) => i !== index && value === id);
+    if (id && other >= 0) {
+      // All five beach posts share the consulted service interval and eligibility.
+      if (
+        !lifeguard ||
+        !candidates ||
+        candidates.find((cadet) => cadet.id === selected[index])?.reasons.length
+      )
+        return;
+      setSelected((current) =>
+        current.map((value, i) => (i === index ? id : i === other ? current[index]! : value)),
+      );
+      setSwapNotice(
+        "Troca entre os postos aplicada à prévia. A carga horária de cada cadete foi mantida.",
+      );
+      return;
+    }
     setSelected((current) => current.map((value, i) => (i === index ? id : value)));
+  };
   const hasBlockedSelection = selected.some(
     (id) => candidates?.find((row) => row.id === id)?.reasons.length,
   );
@@ -143,10 +166,17 @@ export function PlanningForm({ program, cadets, sites, templates = [], lifeguard
       </div>
       <div className="space-y-3 rounded-lg border p-3 text-sm md:col-span-2" aria-live="polite">
         <p>
-          Prioridade: descanso, fins de semana livres e carga equilibrada; depois tipo e local.
-          Com 72h ou mais de intervalo, o equilíbrio dos fins de semana ganha prioridade.
-          No máximo três descansos de 24h em qualquer período de 28 dias.
+          Em praia e AR, prioridade para quem está sem avaliação válida e sem outro serviço
+          reservado na modalidade. Dentro dessa fila e nas demais vagas, menor carga de estágio,
+          somando horas homologadas e reservas. Descanso, fins de semana, tipo e local desempatam
+          cargas iguais. O descanso mínimo obrigatório é de 24h em todos os casos, incluindo
+          praia e GBM (USB/AR). O limite de três descansos exatos de 24h em 28 dias continua
+          obrigatório.
         </p>
+        {lifeguard && candidates && (
+          <p>Escolha um cadete de outro posto para trocar os dois nomes de uma vez.</p>
+        )}
+        {swapNotice && <p role="status">{swapNotice}</p>}
         {result?.error && (
           <p role="alert" className="text-destructive">
             {result.error}
@@ -174,8 +204,9 @@ export function PlanningForm({ program, cadets, sites, templates = [], lifeguard
             <div className="overflow-x-auto">
               <table className="w-full min-w-[880px] text-left text-xs">
                 <caption className="pb-2 text-left">
-                  Rodízio: descanso, fins de semana, carga e experiência.
-                  O serviço do Dia ao 1º Ano não soma horas curriculares.
+                  Rodízio: cobertura de praia e AR; menor carga de estágio com as reservas já
+                  previstas; depois descanso, fins de semana e experiência. O serviço do Dia ao 1º
+                  Ano não soma horas curriculares.
                 </caption>
                 <thead>
                   <tr>
@@ -212,15 +243,19 @@ export function PlanningForm({ program, cadets, sites, templates = [], lifeguard
                       <td className="p-2">
                         {restLabel(row.restBeforeMinutes)} / {restLabel(row.restAfterMinutes)}
                       </td>
-                      <td className="p-2">{row.reasons.join("; ") || "Disponível"}<RotationSummary candidate={row} /></td>
+                      <td className="p-2">
+                        {row.reasons.join("; ") || "Disponível"}
+                        <RotationSummary candidate={row} />
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
             <p className="text-xs text-muted-foreground">
-              Descanso calculado pelos horários de estágio e serviço do Dia ao 1º Ano publicados. “Sem plantão”
-              indica ausência de compromisso anterior ou seguinte no histórico consultado.
+              Descanso calculado pelos horários de estágio e serviço do Dia ao 1º Ano publicados.
+              “Sem plantão” indica ausência de compromisso anterior ou seguinte no histórico
+              consultado.
             </p>
           </>
         )}
@@ -242,21 +277,27 @@ export function PlanningForm({ program, cadets, sites, templates = [], lifeguard
               onChange={(event) => selectCadet(index, event.target.value)}
             >
               <option value="">Selecione o cadete</option>
-              {(candidates ?? cadets).map((cadet) => (
-                <option
-                  key={cadet.id}
-                  value={cadet.id}
-                  disabled={
-                    selected.some((value, i) => i !== index && value === cadet.id) ||
-                    Boolean(candidates?.find((row) => row.id === cadet.id)?.reasons.length)
-                  }
-                >
-                  {cadet.war_name} — {String(cadet.student_number ?? "").padStart(2, "0")}
-                  {candidates?.find((row) => row.id === cadet.id)?.reasons.length
-                    ? " · Indisponível"
-                    : ""}
-                </option>
-              ))}
+              {(candidates ?? cadets).map((cadet) => {
+                const other = selected.findIndex((value, i) => i !== index && value === cadet.id);
+                const ranked = candidates?.find((row) => row.id === cadet.id);
+                return (
+                  <option
+                    key={cadet.id}
+                    value={cadet.id}
+                    disabled={
+                      (other >= 0 && (!lifeguard || !candidates)) || Boolean(ranked?.reasons.length)
+                    }
+                  >
+                    {cadet.war_name} — {String(cadet.student_number ?? "").padStart(2, "0")}
+                    {ranked ? ` · ${formatMinutes(ranked.committedMinutes)} comprometidas` : ""}
+                    {ranked?.reasons.length
+                      ? ` · ${ranked.reasons.join("; ")}`
+                      : other >= 0
+                        ? ` · trocar com ${sites.find((site) => site.code === `praia_${other + 1}`)?.name ?? `Posto ${other + 1}`}`
+                        : ""}
+                  </option>
+                );
+              })}
             </select>
             {candidate && (
               <span className="block text-xs text-muted-foreground">
@@ -296,9 +337,7 @@ export function PlanningForm({ program, cadets, sites, templates = [], lifeguard
         </select>
       </label>
       <label className="space-y-1 text-sm md:col-span-2">
-        <span className="font-medium">
-          Oficial responsável pelo serviço (opcional)
-        </span>
+        <span className="font-medium">Oficial responsável pelo serviço (opcional)</span>
         <input
           name={lifeguard ? "officerName" : "supervisorName"}
           minLength={3}

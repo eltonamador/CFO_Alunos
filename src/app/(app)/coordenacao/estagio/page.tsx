@@ -1,4 +1,5 @@
 import { InstructionPanel } from "@/modules/internship-management/presentation/InstructionPanel";
+import { OfficerDutyToday } from "@/components/app/internship/OfficerDutyToday";
 import { loadInstructions } from "@/modules/internship-management/infrastructure/instructions";
 import { ScalePdfPanel } from "@/modules/internship-management/presentation/ScalePdfPanel";
 import { CancelPermanencePanel } from "@/modules/internship-management/presentation/CancelPermanencePanel";
@@ -10,6 +11,8 @@ import { evaluationStatus } from "@/modules/internship-management/domain/evaluat
 import { LocationConfig } from "@/modules/internship-management/presentation/LocationConfig";
 import { locationLabels } from "@/modules/internship-management/domain/attendance";
 import { HomologationForm } from "@/modules/internship-management/presentation/HomologationForm";
+import { evaluationVehiclePrefix } from "@/modules/internship-management/domain/officerContact";
+import { loadReviewShortcuts } from "@/modules/internship-management/infrastructure/reviewShortcuts";
 import { WeeklyPlanningForm } from "@/modules/internship-management/presentation/WeeklyPlanningForm";
 import { CadetWorkloadList } from "@/modules/internship-management/presentation/CadetWorkloadList";
 import { InternshipProgress } from "@/modules/internship-management/presentation/InternshipProgress";
@@ -18,6 +21,7 @@ import { requireInternshipManager } from "@/modules/internship-management/presen
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isDispensedWithoutCredit } from "@/modules/internship-management/domain/pending";
 import { formatMinutes } from "@/modules/internship-management/domain/workload";
 import { AssignmentMovementForms } from "@/modules/internship-management/presentation/AssignmentMovementForms";
 import { saveEvaluationWhatsAppContacts } from "@/modules/internship-management/presentation/whatsappActions";
@@ -86,6 +90,7 @@ export default async function InternshipCoordinationPage({
     cadete?: string;
     escala?: string;
     ajustes?: string;
+    aposRevisao?: string;
   };
 }) {
   const manager = await requireInternshipManager();
@@ -130,32 +135,39 @@ export default async function InternshipCoordinationPage({
         .maybeSingle()
     : { data: null };
 
-  const [sitesResult, coordinationWorkloadResult, shiftResult, cadetsResult, templatesResult] =
-    program
-      ? await Promise.all([
-          supabase
-            .from("internship_sites")
-            .select("id, name, site_type, code")
-            .eq("program_id", program.id),
-          supabase.rpc("internship_coordination_workload", { p_program_id: program.id }),
-          supabase
-            .from("internship_shifts")
-            .select("id", { count: "exact", head: true })
-            .eq("program_id", program.id)
-            .eq("status", "publicado"),
-          supabase
-            .rpc("internship_planning_cadets", { p_program_id: program.id })
-            .order("student_number"),
-          supabase
-            .from("internship_shift_templates")
-            .select(
-              "id, code, name, start_weekdays, journey_minutes, includes_travel, counting_start_time, abm_departure_time, obm_arrival_time, obm_departure_time, abm_return_time, end_day_offset",
-            )
-            .eq("program_id", program.id)
-            .eq("active", true)
-            .order("code"),
-        ])
-      : [null, null, null, null, null];
+  const [
+    sitesResult,
+    coordinationWorkloadResult,
+    shiftResult,
+    cadetsResult,
+    templatesResult,
+    reviewShortcuts,
+  ] = program
+    ? await Promise.all([
+        supabase
+          .from("internship_sites")
+          .select("id, name, site_type, code")
+          .eq("program_id", program.id),
+        supabase.rpc("internship_coordination_workload", { p_program_id: program.id }),
+        supabase
+          .from("internship_shifts")
+          .select("id", { count: "exact", head: true })
+          .eq("program_id", program.id)
+          .eq("status", "publicado"),
+        supabase
+          .rpc("internship_planning_cadets", { p_program_id: program.id })
+          .order("student_number"),
+        supabase
+          .from("internship_shift_templates")
+          .select(
+            "id, code, name, start_weekdays, journey_minutes, includes_travel, counting_start_time, abm_departure_time, obm_arrival_time, obm_departure_time, abm_return_time, end_day_offset",
+          )
+          .eq("program_id", program.id)
+          .eq("active", true)
+          .order("code"),
+        loadReviewShortcuts(supabase, program.id),
+      ])
+    : [null, null, null, null, null, {}];
   const instructions =
     program?.status === "publicado" ? await loadInstructions(supabase, program.id) : null;
   const resetResult =
@@ -205,7 +217,9 @@ export default async function InternshipCoordinationPage({
         ? selectedShiftIds.length > 0
           ? await supabase
               .from("internship_shifts")
-              .select("id, site_id, starts_at, ends_at, planned_minutes, planned_supervisor_name")
+              .select(
+                "id, site_id, starts_at, ends_at, planned_minutes, planned_supervisor_name,activity:internship_activity_types(name),resource:internship_resources(display_name)",
+              )
               .in("id", selectedShiftIds)
               .eq("status", "publicado")
               .order("starts_at", { ascending: false })
@@ -240,7 +254,7 @@ export default async function InternshipCoordinationPage({
   const { data: evaluations } = assignmentIds.length
     ? await supabase
         .from("internship_evaluations")
-        .select("id, assignment_id, status, version, evaluator_name, incident")
+        .select("id, assignment_id, status, version, evaluator_name, incident, details")
         .in("assignment_id", assignmentIds)
         .order("version", { ascending: false })
     : { data: [] };
@@ -294,9 +308,13 @@ export default async function InternshipCoordinationPage({
   )
     ? requestedWorkloadFilter
     : "todos";
-  const scale = ["gbm", "praia", "permanencia"].includes(searchParams?.escala ?? "")
+  const scale = ["geral", "gbm", "praia", "permanencia"].includes(searchParams?.escala ?? "")
     ? searchParams!.escala
     : null;
+  const prepared = program && (scale === "gbm" || scale === "geral")
+    ? await supabase.rpc("internship_prepared_gbm_weeks", { p_program_id: program.id })
+    : null;
+
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -311,10 +329,19 @@ export default async function InternshipCoordinationPage({
           </p>
         </div>
         <div className="flex flex-wrap gap-2 text-sm">
+          <a
+            href="/coordenacao/estagio/monitoramento"
+            className="rounded-lg border px-3 py-3 font-medium"
+          >
+            Prazo e distribuição
+          </a>
           <a href="/coordenacao/estagio/agenda" className="rounded-lg border px-3 py-3 font-medium">
             Escalas publicadas
           </a>
-          <a href="/coordenacao/estagio/realizados" className="rounded-lg border px-3 py-3 font-medium">
+          <a
+            href="/coordenacao/estagio/realizados"
+            className="rounded-lg border px-3 py-3 font-medium"
+          >
             Plantões realizados
           </a>
           <a
@@ -330,6 +357,11 @@ export default async function InternshipCoordinationPage({
             Relatórios
           </a>
           {manager.role === "coordenacao" ? (
+            <a href="/coordenacao/estagio/pontuacao" className="inline-flex min-h-11 items-center rounded-md border px-4 font-semibold">
+              Pontuação interna
+            </a>
+          ) : null}
+          {manager.role === "coordenacao" ? (
             <a
               href="/coordenacao/estagio/ocorrencias"
               className="rounded-lg border px-3 py-3 font-medium"
@@ -339,6 +371,7 @@ export default async function InternshipCoordinationPage({
           ) : null}
         </div>
       </header>
+      <OfficerDutyToday manageHref="/coordenacao/estagio/oficiais" />
       {message && (
         <p role="status" className="rounded-lg border bg-muted p-3 text-sm">
           {message}
@@ -445,11 +478,16 @@ export default async function InternshipCoordinationPage({
                     Folga mínima de 24h · conferida ao publicar
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
                   {[
+                    {
+                      id: "geral",
+                      name: "Prévia geral",
+                      detail: "GBM + praia · folgas do Dia ao 1º Ano",
+                    },
                     { id: "gbm", name: "GBM", detail: "USB e AR" },
                     { id: "praia", name: "Praia", detail: "Guarda-vidas" },
-                    { id: "permanencia", name: "Dia ao 1º Ano", detail: "06h–06h · 1 a 4 apoios" },
+                    { id: "permanencia", name: "Dia ao 1º Ano", detail: "06h–06h · um Dia e um Apoio" },
                   ].map((item) => (
                     <a
                       key={item.id}
@@ -470,11 +508,13 @@ export default async function InternshipCoordinationPage({
                 >
                   <div className="flex items-center justify-between gap-3">
                     <h2 className="text-xl font-semibold">
-                      {scale === "gbm"
-                        ? "Gerar escala de GBM"
-                        : scale === "praia"
-                          ? "Gerar escala de praia"
-                          : "Gerar serviço do Dia ao 1º Ano"}
+                      {scale === "geral"
+                        ? "Prévia geral da semana"
+                        : scale === "gbm"
+                          ? "Gerar escala de GBM"
+                          : scale === "praia"
+                            ? "Gerar escala de praia"
+                            : "Gerar serviço do Dia ao 1º Ano"}
                     </h2>
                     <a href="/coordenacao/estagio" className="text-sm text-primary underline">
                       Fechar
@@ -485,10 +525,14 @@ export default async function InternshipCoordinationPage({
                   ) : (
                     <WeeklyPlanningForm
                       key={scale}
+                      preparedSlots={prepared?.data ?? []}
+                      preparedLoadFailed={Boolean(prepared?.error)}
                       program={program}
                       sites={gbms}
                       templates={templatesResult?.data ?? []}
-                      serviceType={scale === "praia" ? "praia" : "gbm"}
+                      serviceType={
+                        scale === "geral" ? "geral" : scale === "praia" ? "praia" : "gbm"
+                      }
                     />
                   )}
                 </section>
@@ -526,6 +570,8 @@ export default async function InternshipCoordinationPage({
                 rows={workloadRows}
                 initialFilter={workloadFilter}
                 selectedId={selectedWorkload?.student_id}
+                reviewShortcuts={reviewShortcuts}
+                afterReviewStudentId={searchParams?.aposRevisao}
               />
               {program.status === "publicado" && selectedWorkload && (
                 <section id="fichas" className="scroll-mt-24 space-y-3">
@@ -557,6 +603,7 @@ export default async function InternshipCoordinationPage({
                     const shift = recentShifts?.find((s) => s.id === assignment.shift_id);
                     if (!shift) return null;
                     const current = currentRecords.get(assignment.id);
+                    const dispensed = isDispensedWithoutCredit(current);
                     const evaluation = evaluations?.find(
                       (e) => e.assignment_id === assignment.id && e.status !== "revogada",
                     );
@@ -574,11 +621,13 @@ export default async function InternshipCoordinationPage({
                           {sitesResult?.data?.find((site) => site.id === shift.site_id)?.name} ·{" "}
                           {formatMinutes(shift.planned_minutes ?? 0)}
                           <span className="mt-1 block text-xs text-muted-foreground">
-                            {current?.validation_status === "homologado"
-                              ? "Horas confirmadas"
-                              : Date.parse(shift.ends_at) > Date.now()
-                                ? "Serviço previsto · abrir opções"
-                                : "Conferir horas e avaliação"}
+                            {dispensed
+                              ? "Dispensada · zero horas homologadas"
+                              : current?.validation_status === "homologado"
+                                ? "Horas confirmadas"
+                                : Date.parse(shift.ends_at) > Date.now()
+                                  ? "Serviço previsto · abrir opções"
+                                  : "Conferir horas e avaliação"}
                           </span>
                         </summary>
                         <div className="space-y-4 px-4 pb-4 text-sm">
@@ -592,10 +641,9 @@ export default async function InternshipCoordinationPage({
                             className="inline-flex min-h-11 items-center rounded border px-3 font-semibold text-primary"
                             href={`/coordenacao/estagio/avaliacao/${assignment.id}`}
                           >
-                            Avaliação do oficial ·{" "}
-                            {evaluation
-                              ? evaluationStatus[evaluation.status]
-                              : "abrir ou enviar link"}
+                            {dispensed
+                              ? "Histórico da participação dispensada"
+                              : `Avaliação do oficial · ${evaluation ? evaluationStatus[evaluation.status] : "abrir ou enviar link"}`}
                           </a>
                           {evaluation?.incident && (
                             <p className="rounded border border-amber-400 p-3">
@@ -634,6 +682,18 @@ export default async function InternshipCoordinationPage({
                             startsAt={shift.starts_at}
                             endsAt={shift.ends_at}
                             plannedMinutes={shift.planned_minutes ?? 0}
+                            service={{
+                              siteName:
+                                sitesResult?.data?.find((site) => site.id === shift.site_id)
+                                  ?.name ?? "Local não informado",
+                              activityName: shift.activity?.name ?? "Serviço de estágio",
+                              resourceName: shift.resource?.display_name,
+                              vehiclePrefix: evaluationVehiclePrefix(evaluation?.details),
+                              entryAt: points.find((point) => point.point_type === "entrada")
+                                ?.recorded_at,
+                              exitAt: points.find((point) => point.point_type === "saida")
+                                ?.recorded_at,
+                            }}
                             supervisor={
                               evaluation?.status === "liberada"
                                 ? evaluation.evaluator_name
@@ -647,7 +707,7 @@ export default async function InternshipCoordinationPage({
                                 ? `Avaliação digital ${evaluation.id} · versão ${evaluation.version}`
                                 : undefined
                             }
-                            evaluationStatus={evaluation?.status}
+                            evaluationStatus={dispensed ? undefined : evaluation?.status}
                             evaluationUrl={`/coordenacao/estagio/avaliacao/${assignment.id}`}
                             earlyExitAt={earlyExitReport?.reported_exit_at}
                             earlyExitReason={earlyExitReport?.reason}
@@ -694,6 +754,16 @@ export default async function InternshipCoordinationPage({
                 homologadas na turma.
               </p>
               <div className="flex flex-wrap gap-4 text-sm">
+                {manager.role === "coordenacao" ? (
+                  <a className="text-primary underline" href={`/coordenacao/estagio/cfsd?programa=${program.id}`}>
+                    Atividades e turnos de apoio ao CFSD T5
+                  </a>
+                ) : null}
+                {manager.role === "coordenacao" ? (
+                  <a className="text-primary underline" href={`/coordenacao/estagio/modalidades?programa=${program.id}`}>
+                    Modalidades e vertentes do estágio
+                  </a>
+                ) : null}
                 <a className="text-primary underline" href="/coordenacao/estagio?ajustes=1">
                   Locais e configurações
                 </a>

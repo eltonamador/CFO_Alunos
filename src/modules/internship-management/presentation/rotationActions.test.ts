@@ -82,6 +82,8 @@ it("combina homologações, reserva futura e impedimentos vindos das consultas p
       ),
     ),
     rpc: vi.fn((name: string) => {
+      if(name === "internship_planning_state") return Promise.resolve({data:{ fingerprint: "a".repeat(64), asOf: "2026-11-15T15:00:00Z", beachRule:null, modalityLimits:[] },error:null});
+      if(name === "internship_cfsd_abm_workload") return Promise.resolve({data:[],error:null});
       if(name === "permanence_planning_context") return Promise.resolve({data:[],error:null});
       if (name === "internship_planning_cadets") return chain(records.students);
       if (name === "internship_planning_constraints") return chain([{id:"duty",student_id:"1",kind:"abm",starts_on:"2026-10-10",ends_on:"2026-10-10"},{id:"impediment",student_id:"2",kind:"impedimento",starts_on:"2026-10-10",ends_on:"2026-10-10"}]);

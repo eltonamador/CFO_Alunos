@@ -127,10 +127,10 @@ export default async function CoordenacaoAlunosPage({ searchParams }: PageProps)
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-4 border-b pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
           <SectionEyebrow>CFO 2026.1 · CBMAP</SectionEyebrow>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
+          <h1 className="page-heading">
             Alunos do CFO
           </h1>
           <p className="text-sm text-muted-foreground">
@@ -142,7 +142,7 @@ export default async function CoordenacaoAlunosPage({ searchParams }: PageProps)
           </p>
         </div>
         <div className="w-full sm:w-80">
-          <SearchInput placeholder="Buscar por número, nome de guerra ou nome completo" />
+          <SearchInput aria-label="Buscar aluno" placeholder="Buscar por número, nome de guerra ou nome completo" />
         </div>
       </header>
 
@@ -178,7 +178,7 @@ export default async function CoordenacaoAlunosPage({ searchParams }: PageProps)
           </p>
         </div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {sorted.map((e) => {
             const s = e.bundle.student;
             const progress: ProgressResult = e.progress;

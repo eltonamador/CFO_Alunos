@@ -14,7 +14,7 @@ const target = service("2026-10-10T10:00:00-03:00", 8);
 const cadets = ["a", "b"].map((id, i) => ({ id, war_name: id, student_number: i + 1 }));
 
 describe("descanso e fins de semana no rodízio", () => {
-  it("prefere 72h a 24h mesmo com carga maior e mais experiência no serviço", () => {
+  it("prioriza menor carga entre elegíveis mesmo com descanso de 24h contra 72h", () => {
     const assignments = [
       { studentId: "a", ...service("2026-10-08T22:00:00-03:00"), activityCode: "ar" },
       { studentId: "b", ...service("2026-10-06T10:00:00-03:00", 24), activityCode: "usb" },
@@ -33,8 +33,9 @@ describe("descanso e fins de semana no rodízio", () => {
       blocked: {},
       targetActivityCode: "usb",
     });
-    expect(result.map((x) => x.id)).toEqual(["b", "a"]);
-    expect(result[0]!.restBeforeMinutes).toBe(72 * 60);
+    expect(result.map((x) => x.id)).toEqual(["a", "b"]);
+    expect(result[0]!.restBeforeMinutes).toBe(24 * 60);
+    expect(result.every((x) => x.reasons.length === 0)).toBe(true);
   });
   it("com recuperação suficiente preserva quem trabalhou no fim de semana anterior", () => {
     const assignments = [

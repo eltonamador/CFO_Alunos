@@ -1,4 +1,5 @@
 import { UpcomingInternshipSchedule } from "@/components/app/internship/UpcomingInternshipSchedule";
+import { OfficerDutyToday } from "@/components/app/internship/OfficerDutyToday";
 import {
   AlertCircle,
   AlertTriangle,
@@ -26,15 +27,15 @@ export const dynamic = "force-dynamic";
 function ProgressBar({ done, total, label }: { done: number; total: number; label: string }) {
   const pct = total === 0 ? 100 : Math.round((done / total) * 100);
   return (
-    <div className="space-y-1.5 rounded-lg border bg-card p-4 shadow-card-sm transition-shadow hover:shadow-card-md">
-      <div className="flex items-baseline justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+    <div className="space-y-2 border-t pt-3">
+      <div className="flex items-baseline justify-between gap-2 text-sm font-medium text-muted-foreground">
         <span>{label}</span>
         <span className="font-display text-sm font-bold text-foreground">
           {String(done).padStart(2, "0")} / {String(total).padStart(2, "0")}{" "}
           <span className="text-[10px] font-normal text-muted-foreground">({pct}%)</span>
         </span>
       </div>
-      <div className="h-2 w-full overflow-hidden rounded bg-muted/30">
+      <div className="h-2 w-full overflow-hidden rounded bg-muted">
         <div
           className={pct === 100 ? "h-full rounded bg-green-500" : "h-full rounded bg-primary"}
           style={{ width: `${pct}%` }}
@@ -92,6 +93,7 @@ async function DutySection() {
   return (
     <>
       <TodayTomorrowDuty overview={overview} schedulesHref="/coordenacao/escalas" />
+      <OfficerDutyToday manageHref="/coordenacao/estagio/oficiais" />
       <UpcomingInternshipSchedule detailsHref="/coordenacao/estagio/agenda" />
     </>
   );
@@ -108,7 +110,7 @@ async function BirthdaySection() {
 }
 
 function DashboardCardFallback() {
-  return <div className="h-24 animate-pulse rounded-xl border bg-muted/30" aria-hidden />;
+  return <div className="h-24 animate-pulse rounded-xl border bg-muted" aria-hidden />;
 }
 
 export default async function CoordenacaoHome() {
@@ -127,25 +129,25 @@ export default async function CoordenacaoHome() {
   };
   const kpis = [
     {
-      label: "Total de Alunos",
+      label: "Total de alunos",
       value: metrics.totalStudents,
       icon: Users,
-      color: "text-blue-500 bg-blue-50 dark:bg-blue-950/20",
+      color: "text-muted-foreground bg-secondary",
     },
     {
-      label: "Cadastros Completos",
+      label: "Cadastros completos",
       value: metrics.completedProfiles,
       icon: CheckCircle2,
       color: "text-green-500 bg-green-50 dark:bg-green-950/20",
     },
     {
-      label: "Docs Validados",
+      label: "Documentos validados",
       value: metrics.documentsValidated,
       icon: FileText,
-      color: "text-purple-500 bg-purple-50 dark:bg-purple-950/20",
+      color: "text-muted-foreground bg-secondary",
     },
     {
-      label: "Pendências Abertas",
+      label: "Pendências abertas",
       value: metrics.openPendingItems,
       icon: AlertCircle,
       color: "text-orange-500 bg-orange-50 dark:bg-orange-950/20",
@@ -154,16 +156,9 @@ export default async function CoordenacaoHome() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-          CBMAP · ACADEMIA DE BOMBEIRO MILITAR
-        </p>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-          Olá, {session.fullName}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Bem-vindo ao Painel de Controle Operacional do <strong>CFO 2026.1</strong>.
-        </p>
+      <header className="space-y-1 border-b pb-4 sm:pb-5">
+        <p className="text-sm font-semibold text-muted-foreground">Coordenação <span className="mx-1 text-muted-foreground/60" aria-hidden>/</span> CFO 2026.1</p>
+        <h1 className="page-heading">Olá, {session.fullName}</h1>
       </header>
       <Suspense fallback={<DashboardCardFallback />}>
         <DutySection />
@@ -172,17 +167,17 @@ export default async function CoordenacaoHome() {
         <QtsSection />
       </Suspense>
       <AcademicInstructionDashboardAlert role="coordenacao" />
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((kpi) => (
           <div
             key={kpi.label}
-            className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-card-sm transition-all hover:shadow-card-md"
+            className="flex min-w-0 items-center gap-3 bg-card p-4"
           >
-            <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${kpi.color}`}>
-              <kpi.icon className="h-6 w-6" />
+            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${kpi.color}`}>
+              <kpi.icon className="h-5 w-5" aria-hidden />
             </div>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <p className="text-sm font-medium leading-tight text-muted-foreground">
                 {kpi.label}
               </p>
               <p className="mt-0.5 font-display text-2xl font-bold tracking-tight text-foreground">

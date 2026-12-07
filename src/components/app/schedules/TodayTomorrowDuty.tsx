@@ -27,11 +27,12 @@ function DayCard({
   const groups: DutyRosterEntry["kind"][] =
     firstGroup === "officer" ? ["officer", "cadet"] : ["cadet", "officer"];
   return (
-    <div className="rounded-xl border border-border bg-card p-4 shadow-card-sm">
-      <div className="flex items-center gap-2">
-        <CalendarDays className="h-5 w-5 text-primary" aria-hidden />
-        <h3 className="font-display text-base font-bold">{title}</h3>
-        <span className="ml-auto text-xs text-muted-foreground">{dateLabel(date)}</span>
+    <div className="min-w-0 bg-card p-4 sm:p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-border pb-2">
+        <h3 className="font-display text-2xl font-semibold">{title}</h3>
+        <time dateTime={date} className="text-sm font-medium tabular-nums text-muted-foreground">
+          {dateLabel(date)}
+        </time>
       </div>
       {entries.length ? (
         <div className="mt-3 space-y-4">
@@ -41,7 +42,7 @@ function DayCard({
             const orderedGroup = kind === "cadet" ? sortCadetDuties(group) : group;
             return (
               <div key={kind}>
-                <h4 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                <h4 className="font-sans text-sm font-semibold text-muted-foreground">
                   {kind === "cadet" ? "Cadetes" : "Oficiais e coordenação"}
                 </h4>
                 <ul className="mt-1 divide-y divide-border">
@@ -50,13 +51,13 @@ function DayCard({
                       key={entry.id}
                       className="flex flex-wrap items-center gap-x-2 gap-y-1 py-2 text-sm"
                     >
-                      <span className="font-semibold">{entry.person}</span>
+                      <span className="break-words text-base font-semibold">{entry.person}</span>
                       {entry.mine && (
                         <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
                           Você
                         </span>
                       )}
-                      <span className="w-full text-xs text-muted-foreground sm:ml-auto sm:w-auto">
+                      <span className="w-full text-sm tabular-nums text-muted-foreground xl:ml-auto xl:w-auto">
                         {entry.duty}
                       </span>
                     </li>
@@ -123,50 +124,49 @@ export function TodayTomorrowDuty({
           </div>
         </div>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <p className="section-eyebrow">Consulta rápida</p>
-          <h2 id="today-tomorrow-duty-title" className="font-display text-xl font-bold">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-card-sm">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 bg-[var(--academy-navy)] px-4 py-2 text-white sm:px-5">
+          <h2 id="today-tomorrow-duty-title" className="py-1 font-display text-2xl font-semibold">
             Quem está de serviço
           </h2>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href="/escalas/calendario"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
-          >
-            Calendário <CalendarDays className="h-4 w-4" aria-hidden />
-          </Link>
-          {schedulesHref && (
+          <div className="flex flex-wrap gap-x-4">
             <Link
-              href={schedulesHref}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+              href="/escalas/calendario"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white/90 hover:underline focus-visible:outline-white"
             >
-              Ver escalas <ArrowRight className="h-4 w-4" aria-hidden />
+              <CalendarDays size={16} aria-hidden /> Calendário
             </Link>
-          )}
+            {schedulesHref && (
+              <Link
+                href={schedulesHref}
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white/90 hover:underline focus-visible:outline-white"
+              >
+                Ver escalas <ArrowRight size={16} aria-hidden />
+              </Link>
+            )}
+          </div>
         </div>
+        {overview.unavailable ? (
+          <p className="p-4 text-sm text-muted-foreground">
+            Não foi possível carregar as escalas agora. Consulte o repositório de PDFs.
+          </p>
+        ) : (
+          <div className="grid gap-px bg-border md:grid-cols-2">
+            <DayCard
+              title="Hoje"
+              date={overview.today}
+              entries={today}
+              firstGroup={overview.firstGroup}
+            />
+            <DayCard
+              title="Amanhã"
+              date={overview.tomorrow}
+              entries={tomorrow}
+              firstGroup={overview.firstGroup}
+            />
+          </div>
+        )}
       </div>
-      {overview.unavailable ? (
-        <p className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
-          Não foi possível carregar as escalas agora. Consulte o repositório de PDFs.
-        </p>
-      ) : (
-        <div className="grid gap-3 md:grid-cols-2">
-          <DayCard
-            title="Hoje"
-            date={overview.today}
-            entries={today}
-            firstGroup={overview.firstGroup}
-          />
-          <DayCard
-            title="Amanhã"
-            date={overview.tomorrow}
-            entries={tomorrow}
-            firstGroup={overview.firstGroup}
-          />
-        </div>
-      )}
     </section>
   );
 }

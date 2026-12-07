@@ -4,60 +4,43 @@
 
 @layer base {
   :root {
-    /* Paper background + ink (warm institutional) */
-    --background: 48 35% 97%;          /* paper #fafaf3 */
-    --foreground: 43 18% 7%;           /* ink-900 #16140f */
-
+    --background: 200 14% 96%;
+    --foreground: 206 28% 17%;
     --card: 0 0% 100%;
-    --card-foreground: 43 18% 7%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 43 18% 7%;
-
-    /* Brand red — primary */
-    --primary: 358 69% 32%;            /* brand-red-700 #8b1a1f */
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: 357 68% 32%;
     --primary-foreground: 0 0% 100%;
-
-    /* Warm secondary (ink-50) */
-    --secondary: 45 36% 93%;           /* ink-50 #f5f2e6 */
-    --secondary-foreground: 43 18% 7%;
-
-    --muted: 45 30% 88%;               /* ink-100 */
-    --muted-foreground: 42 9% 32%;     /* ink-600 */
-
-    --accent: 45 36% 93%;
-    --accent-foreground: 43 18% 7%;
-
-    --destructive: 355 68% 41%;        /* danger-500 #b22234 */
+    --secondary: 204 21% 93%;
+    --secondary-foreground: var(--foreground);
+    --muted: 204 18% 90%;
+    --muted-foreground: 207 14% 36%;
+    --accent: var(--secondary);
+    --accent-foreground: var(--foreground);
+    --destructive: 355 68% 41%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 45 23% 83%;              /* ink-200 #ddd9c9 */
-    --input: 45 23% 83%;
-    --ring: 358 69% 32%;
-
-    --radius: 0.5rem;
+    --border: 205 16% 85%;
+    --input: 205 12% 54%;
+    --ring: var(--primary);
+    --radius: 0.625rem;
+    --academy-navy: #202e39;
+    --academy-gold: #d4b373;
   }
 
   .dark {
-    --background: 43 18% 7%;
-    --foreground: 48 35% 97%;
-    --card: 40 16% 12%;
-    --card-foreground: 48 35% 97%;
-    --popover: 40 16% 12%;
-    --popover-foreground: 48 35% 97%;
-    --primary: 357 57% 46%;            /* brand-red-500 — mais visível no escuro */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 40 14% 20%;
-    --secondary-foreground: 48 35% 97%;
-    --muted: 40 14% 20%;
-    --muted-foreground: 45 10% 72%;
-    --accent: 40 14% 20%;
-    --accent-foreground: 48 35% 97%;
-    --destructive: 355 68% 41%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 40 14% 20%;
-    --input: 40 14% 20%;
-    --ring: 357 57% 46%;
+    --background: 210 23% 10%;
+    --foreground: 204 24% 94%;
+    --card: 207 23% 15%;
+    --primary: 352 80% 76%;
+    --primary-foreground: 351 60% 15%;
+    --secondary: 208 18% 22%;
+    --muted: 207 18% 24%;
+    --muted-foreground: 207 16% 72%;
+    --destructive: 351 85% 76%;
+    --destructive-foreground: 351 55% 15%;
+    --border: 208 15% 30%;
+    --input: 207 12% 48%;
   }
 
   * {
@@ -72,7 +55,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display), "Barlow Condensed", system-ui, sans-serif;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
   }
 
   /* Alvos de toque mínimos (botões e ações com role=button) */
@@ -97,8 +80,7 @@
 
 @layer components {
   .section-eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-primary;
-    font-family: var(--font-display), "Barlow Condensed", system-ui, sans-serif;
+    @apply text-sm font-semibold text-muted-foreground;
   }
 
   .sensitive-banner {
@@ -111,47 +93,38 @@
     letter-spacing: 0.02em;
   }
 
-  /* ─── Inputs sobre fundo escuro (tela de login) ───────────────────
-     Resolve o problema clássico do autofill do Chrome/Edge que aplica
-     fundo amarelo + texto preto sobre nosso fundo escuro, deixando
-     o input ilegível. Também garante contraste no estado preenchido,
-     foco e hover.                                                    */
-  .input-on-dark {
-    color: #ffffff;
-    caret-color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.2);
+  .academy-panel {
+    background-color: var(--academy-navy);
   }
-  .input-on-dark::placeholder {
-    color: rgba(255, 255, 255, 0.45);
-    opacity: 1;
+
+  /* Faixa e dois frisos acompanham a diagonal do escudo da EFO. */
+  .academy-panel::before,
+  .academy-panel::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: -100%;
+    right: 8%;
+    width: 24%;
+    transform: rotate(28deg);
+    background: rgb(255 255 255 / 4%);
+    pointer-events: none;
   }
-  .input-on-dark:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.3);
+
+  .academy-panel::after {
+    right: 4%;
+    width: 2%;
+    border-inline: 1px solid rgb(212 179 115 / 45%);
+    background: transparent;
   }
-  .input-on-dark:focus,
-  .input-on-dark:focus-visible {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.14);
-    border-color: hsl(var(--primary));
-    outline: none;
+
+  .academy-pennant {
+    @apply relative -mt-6 shrink-0 self-start px-1 pb-3 pt-5 md:-mt-10 md:px-3 md:pb-6 md:pt-10 lg:-mt-12 lg:pt-12;
+    background: #1a1915;
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 50% 100%, 0 86%);
   }
-  /* Autofill Chrome/Edge — força texto branco + fundo escuro via inset shadow.
-     A pseudo-classe roda mesmo quando o navegador injeta sua própria UA style. */
-  .input-on-dark:-webkit-autofill,
-  .input-on-dark:-webkit-autofill:hover,
-  .input-on-dark:-webkit-autofill:focus,
-  .input-on-dark:-webkit-autofill:active {
-    -webkit-text-fill-color: #ffffff !important;
-    caret-color: #ffffff !important;
-    -webkit-box-shadow: 0 0 0 1000px #2a261f inset !important;
-    box-shadow: 0 0 0 1000px #2a261f inset !important;
-    border-color: rgba(255, 255, 255, 0.25) !important;
-    transition: background-color 9999s ease-in-out 0s; /* impede o flash amarelo */
-  }
-  /* Erro */
-  .input-on-dark[aria-invalid="true"] {
-    border-color: hsl(var(--destructive));
+
+  .page-heading {
+    @apply font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl;
   }
 }

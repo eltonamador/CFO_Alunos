@@ -1,3 +1,7 @@
+import { proposedCreditMinutes } from "./planningCredit";
+import type { ModalityLimit } from "./modalityLimits";
+import { balanceWeeklySelections, slotActivityCode, type BalanceSummary } from "./weeklyBalance";
+import { improveWeekendRotation, type WeekendBalanceSummary } from "./weeklyWeekendBalance";
 import {
   rankRotationCandidates,
   rotationRestAvailability,
@@ -5,6 +9,8 @@ import {
   type RotationCadet,
   type RotationCommitment,
   type RotationCandidate,
+  type ModalityCoverage,
+  type RotationCurricularCredit,
 } from "./rotation";
 import { minutesBetween } from "./workload";
 
@@ -14,12 +20,31 @@ export type WeeklySlot = {
   templateCode: string;
   siteId: string;
   siteName: string;
+  siteType?: string;
+  projectedCreditMinutes?: number;
   startsAt: string;
   endsAt: string;
   blocked: Record<string, string[]>;
 };
 import type { RotationDuty } from "./permanence";
 export type WeeklyContext = {
+  programId?: string;
+  planningFingerprint?: string;
+  modalityLimits?: ModalityLimit[];
+  coverageNeeds?: ModalityCoverage[];
+  coverageAsOf?: string;
+  coordinationConfirmedApprovals?: { studentId: string; minutes: number }[];
+  curricularCredits?: RotationCurricularCredit[];
+  registeredServices?: {
+    id: string;
+    studentId: string;
+    kind: "gbm" | "praia" | "permanencia" | "lideranca";
+    label: string;
+    date: string;
+    startsAt: string | null;
+    endsAt: string | null;
+  }[];
+  instructionCount?: number;
   recordedLifeguardDays?: { date: string; publishedCount: number; draftCount: number }[];
   duties?: RotationDuty[];
   cadets: RotationCadet[];
@@ -33,23 +58,27 @@ export type WeeklyChoice = {
   studentId: string;
   candidates: RotationCandidate[];
   error: string | null;
+  previewRestException?: string;
 };
 
 export type WeeklyPlan = {
   choices: WeeklyChoice[];
   searchStatus: "not-needed" | "complete" | "exhausted" | "limited";
   recoveredSlots: number;
+  balance?: BalanceSummary;
+  weekendBalance?: WeekendBalanceSummary;
 };
 type Selections = Record<string, string>;
-type SearchOptions = { maxNodes?: number; maxChecks?: number };
-const activityCode = (slot: WeeklySlot) =>
-  slot.templateCode === "GUARDA-VIDA"
-    ? "guarda_vida"
-    : slot.templateCode.includes("USB")
-      ? "usb"
-      : "ar";
+type SearchOptions = {
+  maxNodes?: number;
+  maxChecks?: number;
+  maxBalanceIterations?: number;
+  /** Previously suggested cadets stay soft preferences as current constraints change. */
+  preferredSelections?: Selections;
+};
+const activityCode = slotActivityCode;
 
-/** Keep the fair greedy result when complete. Otherwise search alternatives without
+/** Fill by coverage and workload, recover holes, then balance combinations without
  * changing explicit manual choices (including a deliberately empty selection).
  * The deterministic budget bounds work in the browser; exhaustion is never reported
  * as proof that no complete assignment exists.
@@ -76,6 +105,7 @@ export function planWeekWithAlternatives(
         activityCode: activityCode(other),
         siteName: other.siteName,
         plannedMinutes: minutesBetween(other.startsAt, other.endsAt),
+        projectedCreditMinutes: proposedCreditMinutes(other),
         approvedMinutes: null,
         active: true,
       }));
@@ -85,14 +115,35 @@ export function planWeekWithAlternatives(
       endsAt: slot.endsAt,
       targetActivityCode: activityCode(slot),
       targetSiteName: slot.siteName,
+      targetSiteType: slot.siteType,
+      projectedCreditMinutes: proposedCreditMinutes(slot),
       blocked: slot.blocked,
       assignments: [...context.assignments, ...drafts],
       commitments: [...context.commitments, ...drafts],
     });
   };
   const greedy: Selections = { ...fixed };
-  for (const slot of automatic)
-    greedy[slot.id] = rank(slot, greedy).find((c) => !c.reasons.length)?.id ?? "";
+  // Reserve compatible opportunities first for operational modality limits.
+  for (const slot of automatic) {
+    const candidate = rank(slot, greedy).find((c) => c.modalityPriority && !c.reasons.length);
+    if (candidate) greedy[slot.id] = candidate.id;
+  }
+  // Reserve one missing modality opportunity before other services can consume its
+  // rest window. Every choice still passes all availability checks; manual choices
+  // and published commitments remain fixed. Subsequent choices recalculate hours.
+  for (const slot of context.coverageNeeds?.length ? automatic : []) {
+    if (greedy[slot.id]) continue;
+    if (!["ar", "guarda_vida"].includes(activityCode(slot))) continue;
+    const candidate = rank(slot, greedy).find((c) => c.coveragePriority && !c.reasons.length);
+    if (candidate) greedy[slot.id] = candidate.id;
+  }
+  for (const slot of automatic) {
+    if (greedy[slot.id]) continue;
+    const eligible = rank(slot, greedy).filter((candidate) => !candidate.reasons.length);
+    const preferredId = options.preferredSelections?.[slot.id];
+    greedy[slot.id] =
+      eligible.find((candidate) => candidate.id === preferredId)?.id ?? eligible[0]?.id ?? "";
+  }
   const filled = (choices: Selections) => automatic.filter((s) => choices[s.id]).length;
   const initialCount = filled(greedy);
   let best = { ...greedy };
@@ -145,9 +196,15 @@ export function planWeekWithAlternatives(
           }
           const services = [
             ...(baseServices.get(id) ?? []),
-            ...slots.filter((other) => other.id !== slot.id && choices[other.id] === id),
+            ...slots
+              .filter((other) => other.id !== slot.id && choices[other.id] === id)
+              .map((other) => ({ ...other, activityCode: activityCode(other) })),
           ];
-          if (!rotationRestAvailability(services, slot).reasons.length) available.push(id);
+          if (
+            !rotationRestAvailability(services, { ...slot, activityCode: activityCode(slot) })
+              .reasons.length
+          )
+            available.push(id);
         }
         domains.set(slot.id, available);
       }
@@ -178,7 +235,7 @@ export function planWeekWithAlternatives(
       );
       const next = possible.filter((s) => s.id !== slot.id);
       const eligible = new Set(domains.get(slot.id));
-      // Branch order still follows the shared rest/weekend/workload ranking.
+      // Each branch includes its new reservations in the curricular workload ranking.
       for (const candidate of rank(slot, choices)) {
         if (!eligible.has(candidate.id)) continue;
         choices[slot.id] = candidate.id;
@@ -192,7 +249,40 @@ export function planWeekWithAlternatives(
     search(automatic, { ...fixed }, 0);
     searchStatus = bestCount === automatic.length ? "complete" : limited ? "limited" : "exhausted";
   }
+  const beforeBalance = { ...best };
+  const protectedChoices = { ...fixed };
+  for (const slot of automatic) {
+    const candidate = rank(slot, best).find((c) => c.id === best[slot.id]);
+    if (candidate?.modalityPriority && !candidate.reasons.length) protectedChoices[slot.id] = candidate.id;
+    const preferredId = options.preferredSelections?.[slot.id];
+    const preferred = rank(slot, best).find((c) => c.id === preferredId);
+    if (preferred && best[slot.id] === preferred.id && !preferred.reasons.length)
+      protectedChoices[slot.id] = preferred.id;
+  }
+  const balanced = balanceWeeklySelections(
+    context,
+    slots,
+    best,
+    protectedChoices,
+    rank,
+    options.maxBalanceIterations,
+  );
+  best = balanced.selections;
+  const weekends = improveWeekendRotation(
+    context,
+    slots,
+    best,
+    protectedChoices,
+    rank,
+    options.maxBalanceIterations,
+  );
+  best = weekends.selections;
   return {
+    balance: {
+      ...balanced.summary,
+      changedSlots: slots.filter((slot) => beforeBalance[slot.id] !== best[slot.id]).length,
+    },
+    weekendBalance: weekends.summary,
     searchStatus,
     recoveredSlots: bestCount - initialCount,
     choices: slots.map((slot) => {
@@ -203,6 +293,9 @@ export function planWeekWithAlternatives(
         slot,
         studentId,
         candidates,
+        ...(candidate?.previewRestException
+          ? { previewRestException: candidate.previewRestException }
+          : {}),
         error: !studentId
           ? "Escolha um cadete disponível."
           : !candidate

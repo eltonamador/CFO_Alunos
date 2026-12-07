@@ -1,10 +1,12 @@
 import type { QtsDraftActivity } from "./qts";
+import { isQtsLesson } from "./qtsDisplay";
 
 export type QtsSourceToken = {
   text: string;
   page: number;
   x: number;
   y: number;
+  width?: number;
 };
 
 export type QtsParseResult = {
@@ -13,6 +15,8 @@ export type QtsParseResult = {
   qtsNumber: string | null;
   rows: QtsDraftActivity[];
 };
+
+export type QtsConfirmedPeriod = { start: string; end: string; reason: string };
 
 type TimedRow = {
   page: number;
@@ -28,9 +32,9 @@ type TimedRow = {
   sourceLine: string;
 };
 
-const TIME = /\b([01]?\d|2[0-3])h([0-5]\d)\b/gi;
-const HAS_TIME = /\b([01]?\d|2[0-3])h([0-5]\d)\b/i;
-const DATE = /\b(\d{2})\/(\d{2})\/(\d{2,4})\b/;
+const TIME = /\b([01]?\d|2[0-3])h[-:]?([0-5]\d)\b/gi;
+const HAS_TIME = /\b([01]?\d|2[0-3])h[-:]?([0-5]\d)\b/i;
+const DATE = /\b(\d{2})\/(\d{2})\/?(\d{4}|\d{2})\b/;
 
 function isoDate(day: string, month: string, year: string) {
   const fullYear = year.length === 2 ? `20${year}` : year;
@@ -41,6 +45,7 @@ function clean(value: string) {
   const normalized = value
     .replace(/[‐‑‒–—]/g, "-")
     .replace(/\s+/g, " ")
+    .replace(/\s*\/\s*/g, "/")
     .trim();
   return /^[-—\s]*$/.test(normalized) ? "" : normalized;
 }
@@ -64,17 +69,42 @@ function normalizeTime(value: string) {
 
 function columnText(tokens: QtsSourceToken[], from: number, to: number) {
   return clean(
-    tokens
-      .filter(
+    textLines(
+      tokens.filter(
         (token) =>
           token.x >= from &&
           token.x < to &&
-          !/autenticidade do documento|sigdoc\.ap\.gov\.br|c[óo]d\.?(?:\s+verificador|\s+crc)|marcio fonseca da costa/i.test(token.text),
-      )
-      .sort((a, b) => a.y - b.y || a.x - b.x)
-      .map((token) => token.text)
+          !/autenticidade do documento|sigdoc\.ap\.gov\.br|c[óo]d\.?(?:\s+verificador|\s+crc)|marcio fonseca da costa/i.test(
+            token.text,
+          ),
+      ),
+    )
+      .map((line) => line.text)
       .join(" "),
   );
+}
+
+// O PDF pode dividir uma palavra, data ou horário em vários itens contíguos.
+function textLines(tokens: QtsSourceToken[]) {
+  const groups: QtsSourceToken[][] = [];
+  for (const token of [...tokens].sort((a, b) => a.page - b.page || a.y - b.y || a.x - b.x)) {
+    const last = groups.at(-1);
+    if (!last || last[0]!.page !== token.page || Math.abs(last[0]!.y - token.y) > 0.003)
+      groups.push([token]);
+    else last.push(token);
+  }
+  return groups.map((group) => {
+    const sorted = group.sort((a, b) => a.x - b.x);
+    const text = sorted
+      .map((token, index) => {
+        const previous = sorted[index - 1];
+        const contiguous =
+          previous?.width !== undefined && token.x - previous.x - previous.width < 0.001;
+        return `${index && !contiguous ? " " : ""}${token.text}`;
+      })
+      .join("");
+    return { text: clean(text), page: group[0]!.page, y: group[0]!.y, tokens: group };
+  });
 }
 
 function closeGroup<T extends { y: number }>(groups: T[][], token: T, distance: number) {
@@ -85,7 +115,7 @@ function closeGroup<T extends { y: number }>(groups: T[][], token: T, distance: 
 
 // Aceita "PERÍODO DE 21 A 27/09/2026", "PERÍODO DE 28/09 A 04/10/2026" e datas completas.
 function periodFromText(text: string) {
-  const match = text.match(
+  const match = clean(text).match(
     /PER[ÍI]ODO\s+DE\s+(\d{1,2})(?:\/(\d{1,2})(?:\/(\d{2,4}))?)?\s+(?:A|AT[ÉE])\s+(\d{1,2})\/(\d{1,2})\/(\d{2,4})/i,
   );
   if (!match) throw new Error("Não encontrei o período de vigência no PDF do QTS.");
@@ -99,10 +129,25 @@ function periodFromText(text: string) {
       ? endMonth - 1 || 12
       : endMonth;
   const startYear = firstYear ?? String(Number(end.slice(0, 4)) - (startMonth > endMonth ? 1 : 0));
-  return {
+  const period = {
     start: isoDate(firstDay!.padStart(2, "0"), String(startMonth).padStart(2, "0"), startYear),
     end,
   };
+  validatePeriod(period);
+  return period;
+}
+
+function validatePeriod(period: { start: string; end: string }) {
+  for (const value of [period.start, period.end]) {
+    const date = new Date(`${value}T12:00:00Z`);
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+      !Number.isFinite(date.getTime()) ||
+      date.toISOString().slice(0, 10) !== value
+    )
+      throw new Error("A vigência do QTS contém uma data inválida. Confira o PDF original.");
+  }
+  if (period.end < period.start) throw new Error("A vigência do QTS termina antes de começar.");
 }
 
 function rowsFromTokens(tokens: QtsSourceToken[]) {
@@ -111,13 +156,19 @@ function rowsFromTokens(tokens: QtsSourceToken[]) {
   for (const page of pages) {
     const pageTokens = tokens.filter((token) => token.page === page);
     const timeTokens = pageTokens
-      .filter((token) => token.x >= 0.35 && token.x < 0.49 && HAS_TIME.test(token.text))
+      .filter((token) => token.x >= 0.369 && token.x < 0.48)
       .sort((a, b) => a.y - b.y || a.x - b.x);
     const groups: QtsSourceToken[][] = [];
     for (const token of timeTokens) closeGroup(groups, token, 0.006);
     const bands = groups
+      .filter((group) => HAS_TIME.test(columnText(group, 0.369, 0.48)))
       .map((group) => ({ y: group.reduce((sum, item) => sum + item.y, 0) / group.length, group }))
       .sort((a, b) => a.y - b.y);
+    const assessmentLines = textLines(
+      pageTokens.filter((token) => token.x >= 0.139 && token.x < 0.369),
+    )
+      .filter((line) => /^\((?:PROVA|AVALIA[ÇC][ÃA]O)/i.test(line.text))
+      .map((line) => ({ ...line, band: bands.findLastIndex((band) => band.y <= line.y) }));
     for (const [index, band] of bands.entries()) {
       const previous = bands[index - 1];
       const next = bands[index + 1];
@@ -127,13 +178,22 @@ function rowsFromTokens(tokens: QtsSourceToken[]) {
       const start = previous ? (previous.y + band.y) / 2 : band.y - 0.009;
       const end = next ? (next.y + band.y) / 2 : band.y + 0.009;
       const area = pageTokens.filter((token) => token.y >= start && token.y < end);
-      const timeText = columnText(area, 0.35, 0.49);
-      const clock = [...timeText.matchAll(TIME)].map((match) => normalizeTime(`${match[1]}:${match[2]}`));
+      const timeText = columnText(band.group, 0.369, 0.48);
+      const clock = [...timeText.matchAll(TIME)].map((match) =>
+        normalizeTime(`${match[1]}:${match[2]}`),
+      );
       TIME.lastIndex = 0;
       if (clock.length < 2) continue;
-      const activity = columnText(area, 0.16, 0.35);
+      const assessmentTokens = new Set(assessmentLines.flatMap((line) => line.tokens));
+      const activityArea = area.filter((token) => !assessmentTokens.has(token));
+      activityArea.push(
+        ...assessmentLines
+          .filter((line) => line.band === index && line.y - band.y < 0.03)
+          .flatMap((line) => line.tokens),
+      );
+      const activity = columnText(activityArea, 0.139, 0.369);
       if (!activity || /^HOR[ÁA]RIO$/i.test(activity)) continue;
-      const workload = columnText(area, 0.49, 0.54) || null;
+      const workload = columnText(area, 0.48, 0.54) || null;
       const instructor = cleanAuxiliary(columnText(area, 0.54, 0.68)) || null;
       const uniform = columnText(area, 0.68, 0.8) || null;
       const location = cleanLocation(columnText(area, 0.8, 0.99)) || null;
@@ -160,14 +220,12 @@ function rowsFromTokens(tokens: QtsSourceToken[]) {
 }
 
 function documentDates(tokens: QtsSourceToken[]) {
-  return tokens
-    .filter((token) => token.x < 0.16)
-    .flatMap((token) => {
-      const match = token.text.match(DATE);
-      return match
-        ? [{ value: isoDate(match[1]!, match[2]!, match[3]!), globalY: token.page + token.y }]
-        : [];
-    });
+  return textLines(tokens.filter((token) => token.x < 0.139)).flatMap((line) => {
+    const match = line.text.match(DATE);
+    return match
+      ? [{ value: isoDate(match[1]!, match[2]!, match[3]!), globalY: line.page + line.y }]
+      : [];
+  });
 }
 
 function activityIsBreak(activity: string) {
@@ -178,20 +236,38 @@ function activityIsBreak(activity: string) {
  * Lê o layout tabular nativo dos QTS do CFO. A data impressa fica no centro
  * do bloco diário; por isso ela é associada ao grupo cronológico mais próximo.
  */
-export function parseQtsTokens(tokens: QtsSourceToken[]): QtsParseResult {
+export function parseQtsTokens(
+  tokens: QtsSourceToken[],
+  confirmedPeriod?: QtsConfirmedPeriod,
+): QtsParseResult {
   if (!tokens.length) throw new Error("O PDF não contém texto legível para montar o QTS.");
-  const allText = tokens.map((token) => token.text).join(" ");
-  const period = periodFromText(allText);
+  const allText = textLines(tokens)
+    .map((line) => line.text)
+    .join(" ");
+  const period = confirmedPeriod ?? periodFromText(allText);
+  validatePeriod(period);
+  if (
+    confirmedPeriod &&
+    (confirmedPeriod.reason.trim().length < 10 || confirmedPeriod.reason.trim().length > 500)
+  )
+    throw new Error(
+      "Informe o motivo da vigência confirmada pela Coordenação (10 a 500 caracteres).",
+    );
+  const periodSource = confirmedPeriod
+    ? ` | Vigência confirmada pela Coordenação: ${period.start} a ${period.end}. Motivo: ${confirmedPeriod.reason.trim()}. PDF original preservado.`
+    : "";
   const qtsNumber = allText.match(/QTS\s*N[ºO°]?\s*(\d+)/i)?.[1] ?? null;
   const timedRows = rowsFromTokens(tokens);
   if (!timedRows.length)
-    throw new Error("Não encontrei horários no QTS. Confira se o PDF é a versão original, não uma foto.");
+    throw new Error(
+      "Não encontrei horários no QTS. Confira se o PDF é a versão original, não uma foto.",
+    );
 
   const groups: TimedRow[][] = [];
   for (const row of timedRows) {
     const current = groups.at(-1);
     const previous = current?.at(-1);
-    if (!current || (previous && minutes(row.startsAt) < minutes(previous.startsAt) && minutes(previous.startsAt) >= 12 * 60))
+    if (!current || (previous && minutes(row.startsAt) < minutes(previous.startsAt)))
       groups.push([row]);
     else current.push(row);
   }
@@ -204,13 +280,22 @@ export function parseQtsTokens(tokens: QtsSourceToken[]): QtsParseResult {
   const rows: QtsDraftActivity[] = [];
   for (const [groupIndex, group] of groups.entries()) {
     const closestPrinted = printedDates
+      .filter(
+        (printed) =>
+          printed.globalY >= group[0]!.globalY - 0.01 &&
+          printed.globalY <= group.at(-1)!.globalY + 0.03,
+      )
       .map((printed) => ({
         ...printed,
         distance: Math.min(...group.map((row) => Math.abs(row.globalY - printed.globalY))),
       }))
       .sort((a, b) => a.distance - b.distance)[0];
     const date = closestPrinted?.value ?? fallbackDates[groupIndex]!;
+    if (date < period.start || date > period.end)
+      throw new Error("Uma data extraída está fora da vigência do QTS. Confira o PDF original.");
     for (const row of group) {
+      if (!isQtsLesson({ activity: row.activity, isBreak: activityIsBreak(row.activity) }))
+        continue;
       rows.push({
         id: `draft-${rows.length + 1}`,
         date,
@@ -220,10 +305,10 @@ export function parseQtsTokens(tokens: QtsSourceToken[]): QtsParseResult {
         activity: row.activity,
         instructor: row.instructor,
         workload: row.workload,
-        uniform: row.uniform,
+        uniform: null,
         location: row.location,
         isBreak: activityIsBreak(row.activity),
-        sourceLine: row.sourceLine,
+        sourceLine: row.sourceLine + periodSource,
       });
     }
   }

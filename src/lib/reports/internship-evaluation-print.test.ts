@@ -23,7 +23,9 @@ describe('Impressão de avaliação', () => {
   it('imprime a ficha em branco sem induzir respostas', () => {
     const html=evaluationPrintHtml(context);
     expect(html).not.toContain('●');
-    expect(html.match(/○/g)).toHaveLength(32);
+    expect(html.match(/○/g)).toHaveLength(40);
+    expect(html).toContain("<th>I</th>");
+    expect(html).toContain("Fato observado (obrigatório para R ou I)");
     expect(html).toContain('Pontualidade');
     expect(html).toContain('Não observado');
     expect(html).toContain('Reconhecimento e preparo');
@@ -46,6 +48,7 @@ describe('Impressão de avaliação', () => {
     expect(html).toContain('&lt;script&gt;');
     expect(html).not.toContain('<script>');
     expect(html.match(/●/g)).toHaveLength(8);
+    expect(html).not.toContain("<th>I</th>");
   });
   it('identifica a avaliação e a conferência do remetente no comprovante', () => {
     const html = evaluationPrintHtml(context, {

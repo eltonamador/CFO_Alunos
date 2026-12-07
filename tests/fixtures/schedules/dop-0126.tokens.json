@@ -1,0 +1,2368 @@
+[
+  [
+    {
+      "str": "(0126/2026-DOP)",
+      "hasEOL": true
+    },
+    {
+      "str": "ESCALA DE SUPERIOR DE DIA Nº 360101.0077.6720.02",
+      "hasEOL": false
+    },
+    {
+      "str": "66",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "–",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00 (000",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "/0000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "–",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "DOP)",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "DATA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "DIA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "OFICIAL",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "SUPERIOR",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "MATRÍCULA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "TELEFONE",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "21",
+      "hasEOL": false
+    },
+    {
+      "str": "/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Quarta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "MAJ BENTES",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "22",
+      "hasEOL": false
+    },
+    {
+      "str": "/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Quinta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "TEN CEL",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "JAIRO",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "23",
+      "hasEOL": false
+    },
+    {
+      "str": "/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Sexta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "MAJ",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "GAMA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "24",
+      "hasEOL": false
+    },
+    {
+      "str": "/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Sábado",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "TEN CEL FERREIRA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "25",
+      "hasEOL": false
+    },
+    {
+      "str": "/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Domingo",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "MAJ",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "CH",
+      "hasEOL": false
+    },
+    {
+      "str": "AR",
+      "hasEOL": false
+    },
+    {
+      "str": "LLYS",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "26",
+      "hasEOL": false
+    },
+    {
+      "str": "/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Segunda",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "TEN CEL",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "HELDER",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "7",
+      "hasEOL": false
+    },
+    {
+      "str": "/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Terça",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "MAJ",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "VILHENA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    }
+  ],
+  [
+    {
+      "str": "1º GBM",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "(Macapá/Centro)",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "DATA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "DIA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "OFICIAL CHEFE DO",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "SOS",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "MATRÍCULA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "TELEFONE",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "1",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "1",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Quarta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "CAP NEGREIROS",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "0000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "22/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Quinta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "CAP ANDSON",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "0000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "23/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Sexta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "CAP A. SOUSA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "0000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "4/10/202",
+      "hasEOL": false
+    },
+    {
+      "str": "6",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Sábado",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "CAP TEIXEIRA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "0000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "25/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Domingo",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN MARCEL",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "6",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "1",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "26",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Segunda",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "CAP LEANDRO DIAS",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "0000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "27/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Terça",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN PAULO ROBERTO",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "29/05/2025",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Controle de Horas:",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    }
+  ],
+  [
+    {
+      "str": "2º GBM",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "–",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "(Macapá/Norte)",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "DATA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "DIA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "MILITAR",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "MATRÍCULA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "TELEFONE",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "1",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "1",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "6",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Quarta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "1º",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "TEN GI",
+      "hasEOL": false
+    },
+    {
+      "str": "LSON",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "1",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "26",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Quinta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "PINHO",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000",
+      "hasEOL": false
+    },
+    {
+      "str": "000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "23/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Sexta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "RILSON",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "4",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "1",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "/",
+      "hasEOL": false
+    },
+    {
+      "str": "2",
+      "hasEOL": false
+    },
+    {
+      "str": "026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Sábado",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "T",
+      "hasEOL": false
+    },
+    {
+      "str": "E",
+      "hasEOL": false
+    },
+    {
+      "str": "N",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "DENIS",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "25/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Domingo",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "NILSON",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "26/10/",
+      "hasEOL": false
+    },
+    {
+      "str": "2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Segunda",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "TEN THIAGO",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "27/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Terça",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "RILSON",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "5º GBM",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "–",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "(Santana/AP)",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "DATA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "DIA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "MILITAR",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "MATRÍCULA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "TELEFONE",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "21/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Quarta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "GIANC",
+      "hasEOL": false
+    },
+    {
+      "str": "ARLO",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "22/10/202",
+      "hasEOL": false
+    },
+    {
+      "str": "6",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Quinta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "1º TEN ISOCLEUMA",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "23/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Sexta",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "1º TEN",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "RO",
+      "hasEOL": false
+    },
+    {
+      "str": "NN",
+      "hasEOL": false
+    },
+    {
+      "str": "IE",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "24/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Sábado",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "ANNE",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "25/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Domingo",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "DOMINIQUE",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00000",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "26/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Segunda",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "DAIANE",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    },
+    {
+      "str": "27/10/2026",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "Terça",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "feira",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "2º TEN",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "ALBERTO",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "00",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": " ",
+      "hasEOL": false
+    },
+    {
+      "str": "000",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "0",
+      "hasEOL": false
+    },
+    {
+      "str": "-",
+      "hasEOL": false
+    },
+    {
+      "str": "0000",
+      "hasEOL": false
+    },
+    {
+      "str": "",
+      "hasEOL": true
+    }
+  ]
+]

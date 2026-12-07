@@ -35,16 +35,12 @@ export default async function InstrutorHome({ searchParams }: PageProps) {
 
   return (
     <div className="space-y-4">
-      <TodayTomorrowDuty overview={dutyOverview} schedulesHref="/instrutor/escalas" />
-      <UpcomingInternshipSchedule />
-      <QtsDashboardCard overview={qtsOverview} />
-      <AcademicInstructionDashboardAlert role="instrutor" />
-      <header>
-        <h1 className="text-2xl font-bold">Buscar aluno</h1>
+      <header className="space-y-1 border-b pb-4 sm:pb-5">
+        <h1 className="page-heading">Buscar aluno</h1>
         <p className="text-sm text-muted-foreground">Por número ou nome de guerra</p>
       </header>
 
-      <SearchInput placeholder="Ex.: 07 ou Águia" className="text-lg" />
+      <SearchInput placeholder="Ex.: 07 ou Águia" aria-label="Buscar aluno por número ou nome de guerra" />
 
       {cardsWithPhotos.length === 0 ? (
         <div className="rounded-lg border bg-card p-8 text-center text-sm text-muted-foreground">
@@ -66,6 +62,10 @@ export default async function InstrutorHome({ searchParams }: PageProps) {
           ))}
         </div>
       )}
+      <TodayTomorrowDuty overview={dutyOverview} schedulesHref="/instrutor/escalas" />
+      <UpcomingInternshipSchedule />
+      <QtsDashboardCard overview={qtsOverview} />
+      <AcademicInstructionDashboardAlert role="instrutor" />
     </div>
   );
 }

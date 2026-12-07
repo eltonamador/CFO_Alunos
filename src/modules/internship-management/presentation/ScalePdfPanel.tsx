@@ -396,6 +396,21 @@ export function ScalePdfPanel({
       </div>
       {valid && service === "gbm" ? (
         <div className="grid gap-3 sm:grid-cols-3">
+          {gbms.length > 0 && (
+            <div className="rounded-lg border bg-muted/30 p-3 sm:col-span-3">
+              <p className="mb-2 text-sm text-muted-foreground">
+                Reúna USB e AR de todos os GBM do período selecionado em um único PDF.
+              </p>
+              <a
+                href={`/api/estagio/escala?inicio=${start}&fim=${end}&servico=gbm&assinatura=${signatory}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground"
+              >
+                Imprimir todos os GBM
+              </a>
+            </div>
+          )}
           {gbms.map((gbm) => (
             <div key={gbm.id} className="rounded-lg border p-3">
               <p className="mb-2 font-semibold">{gbm.name}</p>

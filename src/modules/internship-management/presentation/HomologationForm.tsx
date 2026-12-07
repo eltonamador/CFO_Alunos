@@ -4,6 +4,7 @@ import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/Button";
 import { formatMinutes } from "../domain/workload";
 import { homologateInternshipAction } from "./actions";
+import { ServiceSummary, type ServiceInformation } from "./ServiceSummary";
 
 type RecordData = {
   validation_status: string;
@@ -16,13 +17,14 @@ type RecordData = {
   occurrence_reason: string | null;
   decision_reason: string | null;
 };
-type Props = {
+export type HomologationProps = {
   assignmentId: string;
   studentId: string;
   startsAt: string;
   endsAt: string;
   plannedMinutes: number;
   supervisor: string | null;
+  service?: ServiceInformation;
   current?: RecordData;
   evaluationReference?: string;
   evaluationStatus?: string;
@@ -46,7 +48,14 @@ export function toBelemInput(value: string | null) {
   const p = (type: string) => parts.find((part) => part.type === type)?.value;
   return `${p("year")}-${p("month")}-${p("day")}T${p("hour")}:${p("minute")}`;
 }
-export function HomologationForm(props: Props) {
+export function HomologationForm(props: HomologationProps) {
+  return (
+    <form action={homologateInternshipAction} className="space-y-3 border-t pt-3">
+      <HomologationFields {...props} showSubmit />
+    </form>
+  );
+}
+export function HomologationFields(props: HomologationProps & { showSubmit?: boolean; lockEvaluationReference?: boolean; hideServiceSummary?: boolean }) {
   const current = props.current;
   const correction = current?.validation_status === "homologado";
   const reportedEarlyExit = Boolean(props.earlyExitAt && !current);
@@ -64,13 +73,20 @@ export function HomologationForm(props: Props) {
   const future = Date.parse(props.endsAt) > Date.parse(props.now);
   const mode = exception ? attendance : "integral";
   const approved = current?.approved_minutes ?? props.plannedMinutes;
+  const beach = /guarda[-\s]?vidas?/i.test(props.service?.activityName ?? "");
   return (
-    <form action={homologateInternshipAction} className="grid gap-3 border-t pt-3 md:grid-cols-2">
+    <div className="grid gap-3 md:grid-cols-2">
       <input type="hidden" name="assignmentId" value={props.assignmentId} />
       <input type="hidden" name="studentId" value={props.studentId} />
       <input type="hidden" name="attendanceStatus" value={mode} />
+      {!props.hideServiceSummary && (
+        <div className="md:col-span-2">
+          <ServiceSummary {...props} supervisor={current?.supervisor_name ?? props.supervisor} />
+        </div>
+      )}
       <div className="space-y-2 rounded-md bg-muted p-3 md:col-span-2">
-        <p className="font-semibold">Homologar {formatMinutes(props.plannedMinutes)} deste plantão</p>
+        <p className="font-semibold">{beach ? "Carga do serviço de praia" : `Homologar ${formatMinutes(props.plannedMinutes)} deste plantão`}</p>
+        {beach && <p>Por determinação da Coordenação, o serviço integral de 8h recebe 30 minutos antes e 30 depois, totalizando 9h. A homologação é automática após o encerramento, com pontos compatíveis e avaliação do oficial. Dispensas, jornadas parciais e conflitos permanecem para conferência.</p>}
         <p>Confira a avaliação ou ficha física, o oficial responsável e os horários. As horas passam a contar para o cadete depois da confirmação.</p>
         {props.earlyExitAt && !current && (
           <p className="text-amber-800">Saída antecipada informada às {new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Belem", dateStyle: "short", timeStyle: "short" }).format(new Date(props.earlyExitAt))}. A hora da saída foi preenchida; a carga prevista permanece sugerida. Confira a orientação da Coordenação e justifique se decidir homologar a carga integral.</p>
@@ -115,6 +131,7 @@ export function HomologationForm(props: Props) {
         <span>Referência da avaliação ou ficha física</span>
         <input
           name="paperReference"
+          readOnly={props.lockEvaluationReference}
           minLength={3}
           maxLength={200}
           required
@@ -236,10 +253,8 @@ export function HomologationForm(props: Props) {
             className={field}
           />
       </label>
-      <div className="md:col-span-2">
-        <Submit disabled={future && !exception} correction={correction} />
-      </div>
-    </form>
+      {props.showSubmit && <div className="md:col-span-2"><Submit disabled={future && !exception} correction={correction} /></div>}
+    </div>
   );
 }
 function Submit({ disabled, correction }: { disabled: boolean; correction: boolean }) {

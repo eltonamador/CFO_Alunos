@@ -18,6 +18,13 @@ import {
   type RotationCadet,
 } from "../domain/rotation";
 import { formatMinutes } from "../domain/workload";
+import {
+  permanenceMonthCounts,
+  rankPermanenceMonthCandidates,
+  permanenceRotationNotice,
+  type MonthlyPermanenceCandidate,
+  type PermanenceRotationDuty,
+} from "../domain/permanenceRotation";
 import { internshipUniforms, internshipUniformLabel } from "../domain/uniforms";
 import { evaluationDate } from "../domain/evaluation";
 import { weeklyWindowOverlaps, type WeeklyUnavailability } from "../domain/blackouts";
@@ -31,6 +38,8 @@ type Props = {
   conflicts: PermanenceStageConflict[];
   cadets: RotationCadet[];
   assignments: RotationAssignment[];
+  instructions?: { starts_at: string; ends_at: string }[];
+  coordinationConfirmedApprovals?: { studentId: string; minutes: number }[];
   constraints: { student_id: string; starts_on: string; ends_on: string; kind: string }[];
   blackouts: ({
     student_id: string;
@@ -49,6 +58,12 @@ function blockedFor(props: Props, startsAt: string, endsAt: string) {
   };
   const first = calendarDay(startsAt, "America/Belem");
   const last = calendarDay(Date.parse(endsAt) - 1, "America/Belem");
+  for (const instruction of props.instructions ?? [])
+    if (
+      Date.parse(instruction.starts_at) < Date.parse(endsAt) &&
+      Date.parse(instruction.ends_at) > Date.parse(startsAt)
+    )
+      props.cadets.forEach((c) => block(c.id, "Conflito com instrução obrigatória do QTS"));
   props.constraints
     .filter((c) => c.kind === "impedimento" && c.starts_on <= last && c.ends_on >= first)
     .forEach((c) => block(c.student_id, "Impedimento operacional"));
@@ -112,6 +127,7 @@ export function PermanencePlanner(props: Props) {
   const blocked = validTimes ? blockedFor(props, startsAt, endsAt) : {};
   const candidates = validTimes
     ? rankRotationCandidates({
+        serviceKind: "internship",
         cadets: props.cadets,
         assignments: props.assignments,
         commitments: props.assignments.filter((a) => a.active),
@@ -149,9 +165,14 @@ export function PermanencePlanner(props: Props) {
             86400000,
         ) + 1
       : 0;
+  const dayRankCache = new Map<string, typeof candidates>();
   function candidatesForDay(date: string, otherDrafts: Draft[]) {
+    const key = `${date}:${otherDrafts.map((d) => `${d.date}:${d.students.join(",")}`).join("|")}`;
+    const cached = dayRankCache.get(key);
+    if (cached) return cached;
     const { startsAt: from, endsAt: to } = serviceTimes(date);
-    return rankRotationCandidates({
+    const ranked = rankRotationCandidates({
+      serviceKind: "internship",
       cadets: props.cadets,
       assignments: props.assignments,
       commitments: props.assignments.filter((a) => a.active),
@@ -170,7 +191,117 @@ export function PermanencePlanner(props: Props) {
       timezone: "America/Belem",
       blocked: blockedFor(props, from, to),
     });
+    dayRankCache.set(key, ranked);
+    return ranked;
   }
+  function rotationDuties(otherDrafts: Draft[]): PermanenceRotationDuty[] {
+    return [
+      ...props.duties.filter((d) => d.rosterId !== editing),
+      ...otherDrafts.flatMap((draft) =>
+        draft.students.flatMap((studentId, position) =>
+          studentId
+            ? [
+                {
+                  studentId,
+                  date: draft.date,
+                  startsAt: serviceTimes(draft.date).startsAt,
+                  role: position === 0 ? "Dia ao 1º Ano" : "Apoio 1",
+                },
+              ]
+            : [],
+        ),
+      ),
+    ];
+  }
+  function monthCandidates(
+    base: typeof candidates,
+    from: string,
+    position: number,
+    otherDrafts: Draft[],
+    otherStudents: string[],
+  ): MonthlyPermanenceCandidate[] {
+    return rankPermanenceMonthCandidates({
+      candidates: base,
+      duties: rotationDuties(otherDrafts),
+      startsAt: from,
+      role: position === 0 ? "day" : "support",
+      excludedStudentIds: otherStudents.filter(Boolean),
+    });
+  }
+  function suggestStudents(base: typeof candidates, from: string, previous: Draft[]) {
+    const selected: string[] = [];
+    for (let position = 0; position <= supportCount; position++)
+      selected.push(
+        monthCandidates(base, from, position, previous, selected).find((c) => !c.reasons.length)
+          ?.id ?? "",
+      );
+    return selected;
+  }
+  function noticeFor(
+    id: string,
+    position: number,
+    ranked: MonthlyPermanenceCandidate[],
+    from: string,
+  ) {
+    return permanenceRotationNotice(
+      ranked.find((c) => c.id === id),
+      ranked,
+      position === 0 ? "day" : "support",
+      from,
+    );
+  }
+  const individualCandidates = validTimes
+    ? students.map((_, position) =>
+        monthCandidates(
+          candidates,
+          startsAt,
+          position,
+          [],
+          students.filter((_, i) => i !== position),
+        ),
+      )
+    : [];
+  const rotationNotices = drafts.length
+    ? drafts.flatMap((draft, index) =>
+        draft.students.flatMap((id, position) => {
+          const otherDrafts = drafts.filter((_, i) => i !== index);
+          const from = serviceTimes(draft.date).startsAt;
+          const ranked = monthCandidates(
+            candidatesForDay(draft.date, otherDrafts),
+            from,
+            position,
+            otherDrafts.filter((d) => d.date < draft.date),
+            draft.students.filter((_, i) => i !== position),
+          );
+          const notice = noticeFor(id, position, ranked, from);
+          return notice ? [`${draft.date}: ${notice}`] : [];
+        }),
+      )
+    : preview
+      ? students.flatMap((id, position) => {
+          const notice = noticeFor(id, position, individualCandidates[position] ?? [], startsAt);
+          return notice ? [notice] : [];
+        })
+      : [];
+  const rotationWarnings =
+    rotationNotices.length > 0 ? (
+      <section
+        aria-label="Exceções do rodízio mensal"
+        className="space-y-2 rounded border border-amber-500 p-4 text-sm"
+      >
+        <h3 className="font-semibold">Exceções do rodízio mensal</h3>
+        {[...new Set(rotationNotices)].map((notice) => (
+          <p key={notice}>{notice}</p>
+        ))}
+      </section>
+    ) : null;
+  const displayedMonth = validTimes ? calendarDay(startsAt, "America/Belem").slice(0, 7) : "";
+  const projectedMonthCounts = permanenceMonthCounts(
+    rotationDuties(
+      drafts.length ? drafts : preview ? [{ date: start.slice(0, 10), students }] : [],
+    ),
+    displayedMonth,
+  );
   const batchInput = {
     programId: props.program.id,
     location,
@@ -210,7 +341,9 @@ export function PermanencePlanner(props: Props) {
       )}
       <p className="text-sm text-muted-foreground">
         Jornada de 24 horas: das 06h às 06h do dia seguinte para o Dia ao 1º Ano e todos os apoios.
-        Escolha de um a quatro apoios; a sugestão considera estágio e descanso mínimo de 24 horas.
+        Novas equipes têm um Dia e um Apoio. O rodízio busca uma participação por função no mês,
+        respeitando menor carga curricular e descanso mínimo de 24 horas. Repetições necessárias
+        ficam explicadas na prévia.
       </p>
       {props.conflicts.length > 0 && (
         <section className="space-y-3 rounded-lg border border-amber-500 bg-amber-50 p-5 text-amber-950">
@@ -286,29 +419,33 @@ export function PermanencePlanner(props: Props) {
                 />
               </label>
             )}
-            <label className="text-sm">
-              Quantos apoios por dia?
-              <select
-                className={field}
-                value={supportCount}
-                onChange={(e) => {
-                  const count = Number(e.target.value);
-                  setSupportCount(count);
-                  setStudents((previous) =>
-                    previous
-                      .slice(0, count + 1)
-                      .concat(Array(Math.max(0, count + 1 - previous.length)).fill("")),
-                  );
-                  change();
-                }}
-              >
-                {[1, 2, 3, 4].map((count) => (
-                  <option key={count} value={count}>
-                    {count} {count === 1 ? "apoio" : "apoios"}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {editing ? (
+              <label className="text-sm">
+                Quantos apoios por dia?
+                <select
+                  className={field}
+                  value={supportCount}
+                  onChange={(e) => {
+                    const count = Number(e.target.value);
+                    setSupportCount(count);
+                    setStudents((previous) =>
+                      previous
+                        .slice(0, count + 1)
+                        .concat(Array(Math.max(0, count + 1 - previous.length)).fill("")),
+                    );
+                    change();
+                  }}
+                >
+                  {[1, 2, 3, 4].map((count) => (
+                    <option key={count} value={count}>
+                      {count} {count === 1 ? "apoio" : "apoios"}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              <p className="self-end p-2 text-sm">Equipe: um Dia ao 1º Ano e um Apoio único.</p>
+            )}
           </div>
           {!editing && (
             <p className="text-sm text-muted-foreground">
@@ -412,14 +549,14 @@ export function PermanencePlanner(props: Props) {
               if (!editing && rangeDays > 1) {
                 const nextDrafts: Draft[] = [];
                 for (let day = start.slice(0, 10); day <= periodEnd; day = addDays(day, 1)) {
-                  const available = candidatesForDay(day, nextDrafts)
-                    .filter((c) => !c.reasons.length)
-                    .slice(0, supportCount + 1);
+                  const selected = suggestStudents(
+                    candidatesForDay(day, nextDrafts),
+                    serviceTimes(day).startsAt,
+                    nextDrafts,
+                  );
                   nextDrafts.push({
                     date: day,
-                    students: available
-                      .map((c) => c.id)
-                      .concat(Array(supportCount + 1 - available.length).fill("")),
+                    students: selected,
                   });
                 }
                 setDrafts(nextDrafts);
@@ -432,17 +569,11 @@ export function PermanencePlanner(props: Props) {
                 return;
               }
               setDrafts([]);
-              const available = candidates
-                .filter((c) => !c.reasons.length)
-                .slice(0, supportCount + 1);
-              setStudents(
-                available
-                  .map((c) => c.id)
-                  .concat(Array(supportCount + 1 - available.length).fill("")),
-              );
-              setPreview(available.length === supportCount + 1);
+              const selected = suggestStudents(candidates, startsAt, []);
+              setStudents(selected);
+              setPreview(selected.every(Boolean));
               setMessage(
-                available.length === supportCount + 1
+                selected.every(Boolean)
                   ? ""
                   : "Não há cadetes disponíveis para todas as funções com 24h de descanso. Revise os apoios ou a data.",
               );
@@ -459,7 +590,7 @@ export function PermanencePlanner(props: Props) {
                 Cada equipe cumpre 06h–06h. Uma falha cancela a publicação de todo o período.
               </p>
               {drafts.map((draft, index) => {
-                const ranked = candidatesForDay(
+                const baseRanked = candidatesForDay(
                   draft.date,
                   drafts.filter((_, i) => i !== index),
                 );
@@ -493,7 +624,13 @@ export function PermanencePlanner(props: Props) {
                             }}
                           >
                             <option value="">Selecione o cadete</option>
-                            {ranked.map((candidate) => (
+                            {monthCandidates(
+                              baseRanked,
+                              serviceTimes(draft.date).startsAt,
+                              position,
+                              drafts.filter((_, i) => i !== index),
+                              draft.students.filter((_, i) => i !== position),
+                            ).map((candidate) => (
                               <option
                                 key={candidate.id}
                                 value={candidate.id}
@@ -505,6 +642,7 @@ export function PermanencePlanner(props: Props) {
                                 }
                               >
                                 {candidate.student_number} · {candidate.war_name}
+                                {` · ${candidate.functionCount} nesta função no mês · estágio ${formatMinutes(candidate.committedMinutes)}`}
                                 {candidate.reasons.length
                                   ? ` — ${candidate.reasons.join("; ")}`
                                   : ""}
@@ -522,6 +660,7 @@ export function PermanencePlanner(props: Props) {
                   {[...new Set(batchErrors)].join("; ")}
                 </p>
               )}
+              {rotationWarnings}
               <button
                 className="rounded bg-primary p-3 text-primary-foreground disabled:opacity-50"
                 disabled={
@@ -566,10 +705,7 @@ export function PermanencePlanner(props: Props) {
                     }}
                   >
                     <option value="">Selecione o cadete</option>
-                    {(validTimes
-                      ? candidates
-                      : props.cadets.map((c) => ({ ...c, reasons: [] as string[] }))
-                    ).map((c) => (
+                    {(validTimes ? (individualCandidates[i] ?? []) : []).map((c) => (
                       <option
                         key={c.id}
                         value={c.id}
@@ -579,6 +715,7 @@ export function PermanencePlanner(props: Props) {
                         }
                       >
                         {c.student_number} · {c.war_name}
+                        {` · ${c.functionCount} nesta função no mês · estágio ${formatMinutes(c.committedMinutes)}`}
                         {"reasons" in c && c.reasons.length ? ` — ${c.reasons.join("; ")}` : ""}
                       </option>
                     ))}
@@ -629,6 +766,7 @@ export function PermanencePlanner(props: Props) {
                 {formatMinutes((Date.parse(endsAt) - Date.parse(startsAt)) / 60000)} de serviço por
                 cadete. O descanso e os conflitos serão conferidos ao publicar.
               </p>
+              {rotationWarnings}
               <button
                 className="rounded bg-primary p-3 text-primary-foreground disabled:opacity-50"
                 disabled={
@@ -636,7 +774,13 @@ export function PermanencePlanner(props: Props) {
                 }
                 onClick={() =>
                   startTransition(async () => {
-                    const result = await publishPermanence(input);
+                    const result = await publishPermanence({
+                      ...input,
+                      reason: [input.reason, ...rotationNotices]
+                        .filter(Boolean)
+                        .join("; ")
+                        .slice(0, 1000),
+                    });
                     if (result.error) setMessage(result.error);
                     else {
                       reset();
@@ -674,14 +818,29 @@ export function PermanencePlanner(props: Props) {
       )}
       {validTimes && (
         <details>
-          <summary className="cursor-pointer font-bold">Conferir equilíbrio dos cadetes</summary>
+          <summary className="cursor-pointer font-bold">
+            Conferir rodízio mensal e carga dos cadetes
+          </summary>
+          <p className="py-2 text-sm">
+            Mês {displayedMonth}: serviços cadastrados e propostas. A carga ABM permanece separada
+            do crédito curricular.
+          </p>
+          {!!props.coordinationConfirmedApprovals?.length && (
+            <p className="pb-2 text-sm">
+              As homologadas incluem as confirmações da Coordenação de 09/10 para T. Santos e
+              Fredson, conciliadas sem duplicar reservas.
+            </p>
+          )}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr>
                   {[
                     "Cadete",
-                    "Estágio comprometido",
+                    "Homologadas",
+                    "Reservas de estágio",
+                    "Dia no mês",
+                    "Apoio no mês",
                     "Serviço do Dia ao 1º Ano",
                     "Soma conhecida",
                     "Dias de serviço",
@@ -699,7 +858,10 @@ export function PermanencePlanner(props: Props) {
                     <td className="p-2">
                       {c.student_number} · {c.war_name}
                     </td>
-                    <td>{formatMinutes(c.committedMinutes)}</td>
+                    <td>{formatMinutes(c.approvedMinutes)}</td>
+                    <td>{formatMinutes(c.reservedMinutes)}</td>
+                    <td>{projectedMonthCounts.get(c.id)?.day ?? 0}</td>
+                    <td>{projectedMonthCounts.get(c.id)?.support ?? 0}</td>
                     <td>
                       {formatMinutes(c.permanenceMinutes)}
                       {c.unknownDutyDays > 0 && ` + ${c.unknownDutyDays} antigos sem horário`}

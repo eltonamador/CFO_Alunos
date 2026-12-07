@@ -79,6 +79,8 @@ export async function publishPermanence(
   const parsed = permanenceInputSchema.safeParse(input);
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Revise os dados." };
   const p = parsed.data;
+  if (!p.rosterId && p.students.length !== 2)
+    return { error: "Novos serviços exigem um Dia ao 1º Ano e um Apoio único." };
   const { error } = await createSupabaseServerClient().rpc("permanence_publish", {
     p_program_id: p.programId,
     p_starts_at: p.startsAt,
@@ -107,6 +109,8 @@ export async function publishPermanenceBatch(
   const parsed = permanenceBatchSchema.safeParse(input);
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Revise o período." };
   const value = parsed.data;
+  if (value.services.some((service) => service.students.length !== 2))
+    return { error: "Cada novo serviço exige um Dia ao 1º Ano e um Apoio único." };
   const { data, error } = await createSupabaseServerClient().rpc("permanence_publish_batch", {
     p_program_id: value.programId,
     p_location: value.location,

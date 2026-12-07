@@ -23,9 +23,9 @@ export function LoginForm() {
   const [state, formAction] = useFormState<ActionResult | null, FormData>(loginAction, null);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="space-y-5">
       <div className="space-y-2">
-        <Label htmlFor="email" className="text-white/70">
+        <Label htmlFor="email">
           Usuário
         </Label>
         <Input
@@ -35,11 +35,10 @@ export function LoginForm() {
           autoComplete="email"
           required
           placeholder="seu.usuario@abm.br"
-          className="input-on-dark"
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="password" className="text-white/70">
+        <Label htmlFor="password">
           Senha
         </Label>
         <Input
@@ -49,7 +48,6 @@ export function LoginForm() {
           autoComplete="current-password"
           required
           placeholder="••••••••"
-          className="input-on-dark"
         />
       </div>
 
@@ -57,7 +55,7 @@ export function LoginForm() {
 
       <SubmitButton />
 
-      <p className="text-center text-xs text-white/30">
+      <p className="text-sm leading-relaxed text-muted-foreground">
         Use o login informado pela Coordenação. Não é necessária uma caixa de e-mail.
       </p>
     </form>

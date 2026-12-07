@@ -15,12 +15,12 @@ export default async function LoginPage() {
   }
 
   return (
-    <div className="p-6">
+    <div>
       <ClearMobileSession />
       <OfflineRosterSession userId={null} />
       <OfflineQtsSession userId={null} />
-      <h2 className="mb-6 font-display text-lg font-semibold uppercase tracking-wide text-white/90">
-        Entrar
+      <h2 className="mb-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+        Acessar o sistema
       </h2>
       <LoginForm />
     </div>

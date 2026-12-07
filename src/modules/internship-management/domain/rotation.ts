@@ -1,9 +1,17 @@
+import { calendarDay } from "./calendarDay";
+export { calendarDay } from "./calendarDay";
+import { reservedCreditMinutes } from "./planningCredit";
+import { modalityDecision, type ModalityLimit } from "./modalityLimits";
 import {
   minimumRestLoad,
   rotationCalendarLoad,
   REST_PRIORITY_CEILING_MINUTES,
-  type ServiceInterval,
 } from "./rotationFairness";
+import {
+  beachGbmRestReasons,
+  MINIMUM_SERVICE_REST_HOURS,
+  type ModalityService,
+} from "./transitionRest";
 import type { RotationDuty } from "./permanence";
 import { minutesBetween } from "./workload";
 
@@ -20,11 +28,16 @@ export type RotationAssignment = {
   activityCode?: string | null;
   siteName?: string | null;
   plannedMinutes: number;
+  projectedCreditMinutes?: number;
   approvedMinutes: number | null;
   active: boolean;
 };
 export type RotationCommitment = { studentId: string; startsAt: string; endsAt: string };
+/** Crédito vinculado a compromisso que já existe no ABM; não acrescenta intervalo de serviço. */
+export type RotationCurricularCredit = { studentId: string; approvedMinutes: number; reservedMinutes: number };
+export type ModalityCoverage = { studentId: string; activityCode: string };
 export type RotationCandidate = RotationCadet & {
+  previewRestException?: string;
   approvedMinutes: number;
   reservedMinutes: number;
   committedMinutes: number;
@@ -47,26 +60,12 @@ export type RotationCandidate = RotationCadet & {
   minimumRestOccurrences: number;
   projectedMinimumRestMaximum: number;
   minimumRestLimitExceeded: boolean;
+  coveragePriority?: boolean;
+  modalityPriority?: boolean;
+  coverageReserved?: boolean;
   reasons: string[];
 };
 
-const dayFormatters = new Map<string, Intl.DateTimeFormat>();
-/** Calendar days in the program's timezone; never use the browser's local timezone. */
-export function calendarDay(instant: string | number, timezone: string): string {
-  let formatter = dayFormatters.get(timezone);
-  if (!formatter) {
-    formatter = new Intl.DateTimeFormat("en", {
-      timeZone: timezone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    });
-    dayFormatters.set(timezone, formatter);
-  }
-  const parts = formatter.formatToParts(new Date(instant));
-  const part = (type: string) => parts.find((item) => item.type === type)!.value;
-  return `${part("year")}-${part("month")}-${part("day")}`;
-}
 export function addDays(day: string, count: number): string {
   return new Date(Date.parse(`${day}T12:00:00Z`) + count * 86_400_000).toISOString().slice(0, 10);
 }
@@ -87,11 +86,15 @@ export function serviceOverlapsBirthday(
 }
 
 /** Shared hard rest rules for ranking and the weekly combination search. */
-export function rotationRestAvailability(services: ServiceInterval[], proposed: ServiceInterval) {
+export function rotationRestAvailability(
+  services: ModalityService[],
+  proposed: ModalityService,
+  transitionHistory: ModalityService[] = services,
+) {
   const start = Date.parse(proposed.startsAt);
   const end = Date.parse(proposed.endsAt);
-  const minimumRestMs = 24 * 60 * 60 * 1000;
-  const reasons = new Set<string>();
+  const minimumRestMs = MINIMUM_SERVICE_REST_HOURS * 60 * 60 * 1000;
+  const reasons = new Set(beachGbmRestReasons(transitionHistory, proposed));
   const restLoad = minimumRestLoad(services, proposed);
   if (restLoad.minimumRestLimitExceeded)
     reasons.add("Limite de três descansos de 24 horas em 28 dias excedido");
@@ -121,23 +124,35 @@ export function rankRotationCandidates(input: {
   cadets: RotationCadet[];
   assignments: RotationAssignment[];
   commitments: RotationCommitment[];
+  curricularCredits?: RotationCurricularCredit[];
   startsAt: string;
   endsAt: string;
   timezone: string;
   blocked: Record<string, string[]>;
   duties?: RotationDuty[];
+  serviceKind?: "internship" | "permanence";
   targetActivityCode?: string;
   targetSiteName?: string;
+  targetSiteType?: string;
+  projectedCreditMinutes?: number;
+  modalityLimits?: ModalityLimit[];
+  coverageNeeds?: ModalityCoverage[];
+  coverageAsOf?: string;
 }): RotationCandidate[] {
-  const duration = minutesBetween(input.startsAt, input.endsAt);
+  const duration = input.projectedCreditMinutes ?? minutesBetween(input.startsAt, input.endsAt);
   return input.cadets
     .map((cadet) => {
       let approvedMinutes = 0;
       let reservedMinutes = 0;
+      for (const credit of input.curricularCredits ?? []) {
+        if (credit.studentId !== cadet.id) continue;
+        approvedMinutes += credit.approvedMinutes;
+        reservedMinutes += credit.reservedMinutes;
+      }
       const history = input.assignments.filter((item) => item.studentId === cadet.id);
       for (const row of history) {
         if (row.approvedMinutes !== null) approvedMinutes += row.approvedMinutes;
-        else if (row.active) reservedMinutes += row.plannedMinutes;
+        else if (row.active) reservedMinutes += reservedCreditMinutes(row);
       }
       const effectiveHistory = history.filter(
         (row) => (row.active && row.approvedMinutes === null) || (row.approvedMinutes ?? 0) > 0,
@@ -170,7 +185,11 @@ export function rankRotationCandidates(input: {
           serviceDates.add(day);
       }
       const reasons = new Set(input.blocked[cadet.id] ?? []);
-      if (serviceOverlapsBirthday(cadet.birthMonthDay, input.startsAt, input.endsAt, input.timezone))
+      const modality = modalityDecision(input.modalityLimits, { studentId: cadet.id, activityCode: input.targetActivityCode, siteType: input.targetSiteType, startsAt: input.startsAt, endsAt: input.endsAt, timezone: input.timezone });
+      if (modality.blocked) reasons.add("Modalidade indisponível por determinação operacional da Coordenação.");
+      if (
+        serviceOverlapsBirthday(cadet.birthMonthDay, input.startsAt, input.endsAt, input.timezone)
+      )
         reasons.add("Serviço no dia do aniversário");
       const timedServices = [
         ...input.commitments.filter((item) => item.studentId === cadet.id),
@@ -178,8 +197,15 @@ export function rankRotationCandidates(input: {
           .filter((d) => d.startsAt && d.endsAt)
           .map((d) => ({ startsAt: d.startsAt!, endsAt: d.endsAt!, kind: "permanencia" })),
       ];
-      const proposed = { startsAt: input.startsAt, endsAt: input.endsAt };
-      const availability = rotationRestAvailability(timedServices, proposed);
+      const proposed = {
+        startsAt: input.startsAt,
+        endsAt: input.endsAt,
+        activityCode: input.targetActivityCode,
+      };
+      const availability = rotationRestAvailability(timedServices, proposed, [
+        ...effectiveHistory,
+        ...timedServices,
+      ]);
       availability.reasons.forEach((reason) => reasons.add(reason));
       const calendarLoad = rotationCalendarLoad(
         [...effectiveHistory, ...timedServices],
@@ -187,6 +213,24 @@ export function rankRotationCandidates(input: {
         input.timezone,
       );
       const committedMinutes = approvedMinutes + reservedMinutes;
+      const needsCoverage =
+        input.serviceKind !== "permanence" &&
+        ["ar", "guarda_vida"].includes(input.targetActivityCode ?? "") &&
+        !!input.coverageAsOf &&
+        Date.parse(input.startsAt) >= Date.parse(input.coverageAsOf) &&
+        !!input.coverageNeeds?.some(
+          (need) => need.studentId === cadet.id && need.activityCode === input.targetActivityCode,
+        );
+      // A future/ongoing published service or another proposed slot already reserves
+      // this opportunity. Past services without a valid evaluation do not close the gap.
+      const coverageReserved =
+        needsCoverage &&
+        history.some(
+          (row) =>
+            row.active &&
+            row.activityCode === input.targetActivityCode &&
+            Date.parse(row.endsAt) > Date.parse(input.coverageAsOf!),
+        );
       return {
         ...cadet,
         ...calendarLoad,
@@ -194,6 +238,9 @@ export function rankRotationCandidates(input: {
         approvedMinutes,
         reservedMinutes,
         committedMinutes,
+        coveragePriority: needsCoverage && !coverageReserved,
+        modalityPriority: modality.priority,
+        coverageReserved,
         permanenceMinutes,
         unknownDutyDays,
         serviceDays: serviceDates.size,
@@ -207,9 +254,21 @@ export function rankRotationCandidates(input: {
     .sort((a, b) => {
       const available = Number(a.reasons.length > 0) - Number(b.reasons.length > 0);
       if (available) return available;
+      const accommodation = Number(!!b.modalityPriority) - Number(!!a.modalityPriority);
+      if (accommodation) return accommodation;
+      // Coordination directive of 16/10: first cover missing AR/beach experience;
+      // within each group, keep the existing curricular workload fairness ordering.
+      const coverage = Number(!!b.coveragePriority) - Number(!!a.coveragePriority);
+      if (coverage) return coverage;
+      // Stage credits and reservations determine curricular priority. ABM hours
+      // affect rest and tie-breaks, but must not replace curricular opportunity.
+      // For an ABM roster, count its reservations too so each new duty rotates.
+      const loadA = input.serviceKind === "permanence" ? a.combinedMinutes : a.committedMinutes;
+      const loadB = input.serviceKind === "permanence" ? b.combinedMinutes : b.committedMinutes;
+      if (loadA !== loadB) return loadA - loadB;
       const restA = Math.min(a.restBeforeMinutes ?? Infinity, a.restAfterMinutes ?? Infinity);
       const restB = Math.min(b.restBeforeMinutes ?? Infinity, b.restAfterMinutes ?? Infinity);
-      // Once both have 72h, weekend fairness and workload take precedence over extra rest.
+      // Extra recovery and weekend rotation break ties in the relevant workload.
       const recoveryA = Math.min(restA, REST_PRIORITY_CEILING_MINUTES);
       const recoveryB = Math.min(restB, REST_PRIORITY_CEILING_MINUTES);
       if (recoveryA !== recoveryB) return recoveryB - recoveryA;

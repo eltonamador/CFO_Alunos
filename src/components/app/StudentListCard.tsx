@@ -41,19 +41,21 @@ export function StudentListCard({
   return (
     <Link
       href={href}
-      className="group flex items-center gap-3 rounded-lg border border-border bg-card p-3 text-card-foreground shadow-card-sm transition-all hover:-translate-y-px hover:border-brand-red-100 hover:shadow-card-md dark:hover:border-brand-red-700/60"
+      className="group flex items-center gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground transition-colors hover:border-primary/50"
     >
       <div className="flex shrink-0 items-center justify-center">
         <Avatar
           src={photoUrl ?? undefined}
           alt={warName}
           initials={getStudentSigla(studentNumber, warName)}
-          size="lg"
+          size="md"
+          square
+          className="h-12 w-12 bg-secondary text-base text-secondary-foreground"
         />
       </div>
 
       <div className="min-w-0 flex-1 space-y-1">
-        <p className="flex items-center gap-1.5 truncate font-display text-base font-semibold uppercase tracking-[0.02em] text-foreground">
+        <p className="flex items-center gap-1.5 truncate font-display text-xl font-semibold leading-tight text-foreground">
           <span className="truncate">
             {warName} — {numberLabel}
           </span>
@@ -76,7 +78,7 @@ export function StudentListCard({
           )}
         </p>
         {fullName && fullName !== warName && (
-          <p className="truncate text-xs text-muted-foreground">{fullName}</p>
+          <p className="break-words text-sm text-muted-foreground">{fullName}</p>
         )}
         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
           {pelotao && (

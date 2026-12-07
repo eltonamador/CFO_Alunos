@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#172a3a" />
+    <meta name="theme-color" content="#202e39" />
     <title>Consulta salva · CFO Alunos</title>
     <style>
       * {
@@ -11,8 +11,8 @@
       }
       body {
         margin: 0;
-        background: #f7f6f2;
-        color: #172a3a;
+        background: #f3f5f6;
+        color: #202e39;
         font:
           16px/1.5 system-ui,
           -apple-system,
@@ -42,7 +42,7 @@
       }
       .card {
         background: white;
-        border: 1px solid #d8d7ce;
+        border: 1px solid #d3dade;
         border-radius: 12px;
         padding: 16px;
         margin-top: 16px;
@@ -61,14 +61,14 @@
         display: inline-block;
         border: 1px solid #74838e;
         background: white;
-        color: #172a3a;
+        color: #202e39;
         border-radius: 8px;
         padding: 12px;
         text-decoration: none;
         cursor: pointer;
       }
       a {
-        color: #135484;
+        color: #8b1a1f;
       }
       select {
         padding: 10px;
@@ -84,7 +84,7 @@
       }
       li {
         padding: 10px 0;
-        border-top: 1px solid #ecece6;
+        border-top: 1px solid #d3dade;
       }
       li:first-child {
         border: 0;
@@ -98,6 +98,14 @@
         gap: 10px;
         flex-wrap: wrap;
         margin-top: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { color-scheme: dark; background: #141a1f; color: #ecf0f3; }
+        .card, button, .button, select { background: #1d2730; border-color: #74838e; color: #ecf0f3; }
+        li { border-color: #414d58; }
+        .notice { background: #473713; }
+        .muted { color: #b0beca; }
+        a, .mine { color: #f197a6; }
       }
       [hidden] {
         display: none !important;

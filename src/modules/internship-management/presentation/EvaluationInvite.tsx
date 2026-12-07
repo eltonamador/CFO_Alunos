@@ -4,18 +4,22 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { createCadetEvaluationInvite, createEvaluationInvite, revokeEvaluationInvite } from "./evaluationActions";
 import { evaluationDate } from "../domain/evaluation";
+import { OfficerContactFields } from "./OfficerContactFields";
+import type { OfficerContact } from "../domain/officerContact";
 export function EvaluationInvite({
   assignmentId,
   openId,
   recipientName,
   recipientContact,
   mode = "manager",
+  contacts,
 }: {
   assignmentId: string;
   openId?: string;
   recipientName?: string;
   recipientContact?: string;
   mode?: "manager" | "cadet";
+  contacts?: OfficerContact[];
 }) {
   const [pending, start] = useTransition();
   const [url, setUrl] = useState("");
@@ -37,6 +41,12 @@ export function EvaluationInvite({
         Informe o oficial e o contato conferido para encaminhar o link. Ele poderá responder após
         metade da duração prevista do plantão, sem criar uma conta.
       </p>
+      {mode === "cadet" ? (
+        <p className="text-sm text-muted-foreground">
+          Lembre o oficial de conferir todos os campos e critérios.<br />
+          A ficha compõe sua avaliação e deve refletir o que foi observado.
+        </p>
+      ) : null}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -62,29 +72,7 @@ export function EvaluationInvite({
         className="grid gap-3 sm:grid-cols-2"
       >
         <input type="hidden" name="assignmentId" value={assignmentId} />
-        <label className="space-y-1 text-sm">
-          <span>Oficial responsável pelo serviço — posto e nome</span>
-          <input
-            required
-            name="recipientName"
-            minLength={3}
-            maxLength={120}
-            defaultValue={recipientName ?? ""}
-            className="h-11 w-full rounded-md border bg-background px-3"
-          />
-        </label>
-        <label className="space-y-1 text-sm">
-          <span>Contato de destino (WhatsApp ou telefone)</span>
-          <input
-            required
-            name="recipientContact"
-            minLength={3}
-            maxLength={200}
-            defaultValue={recipientContact ?? ""}
-            placeholder="Telefone ou e-mail conferido"
-            className="h-11 w-full rounded-md border bg-background px-3"
-          />
-        </label>
+        <OfficerContactFields contacts={contacts} recipientName={recipientName} recipientContact={recipientContact} />
         <div className="space-y-2 sm:col-span-2">
           {openId && (
             <p className="text-sm text-muted-foreground">

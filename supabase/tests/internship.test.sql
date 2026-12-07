@@ -501,7 +501,7 @@ select is((select count(*)::integer from public.internship_resources r
 select is((select array_agg(s.name order by s.code) from public.internship_sites s
   join public.internship_programs p on p.id = s.program_id
   where p.name = 'Estágio Supervisionado CFO 2026.1' and s.site_type = 'praia'),
-  array['Fazendinha','Santa Inês','Araxá','Cidade Nova','Curiaú']::text[],
+  array['Fazendinha','Perpétuo Socorro','Araxá','Cidade Nova','Curiaú']::text[],
   'Os cinco locais oficiais são preservados na ordem dos postos');
 select is((select count(*)::integer from public.internship_resources r
   join public.internship_sites s on s.id = r.site_id
@@ -525,11 +525,11 @@ select is((select count(*)::integer from public.internship_shifts sh
   'Inicialização não inventa plantões nem carga prevista');
 select is(pg_temp.it_try('secretaria', $q$
   select public.internship_configure_cfo_2026_beaches(
-    array['Fazendinha','Santa Inês','Araxá','Cidade Nova','Curiaú'])
+    array['Fazendinha','Perpétuo Socorro','Araxá','Cidade Nova','Curiaú'])
 $q$), '42501', 'Secretaria não cadastra locais de praia');
 select is(pg_temp.it_try('coord', $q$
   select public.internship_configure_cfo_2026_beaches(
-    array['Fazendinha','Santa Inês','Araxá','Cidade Nova','Curiaú'])
+    array['Fazendinha','Perpétuo Socorro','Araxá','Cidade Nova','Curiaú'])
 $q$), 'ok', 'Coordenação registra os cinco locais');
 select is((select count(*)::integer from public.internship_sites s
   join public.internship_programs p on p.id = s.program_id

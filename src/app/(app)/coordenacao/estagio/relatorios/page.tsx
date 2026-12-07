@@ -12,6 +12,9 @@ export default async function ReportsPage() {
         Voltar ao estágio
       </a>
       <h1 className="text-3xl font-bold">Relatórios do estágio</h1>
+      <a href="/coordenacao/estagio/monitoramento" className="inline-flex rounded border px-4 py-3 text-sm font-semibold text-primary">
+        Prazo, carga e descanso
+      </a>
       <a href="/coordenacao/estagio/realizados" className="inline-flex rounded border px-4 py-3 text-sm font-semibold text-primary">
         Conferir plantões realizados
       </a>

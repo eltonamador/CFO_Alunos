@@ -1,4 +1,4 @@
-import { parseQtsTokens, type QtsSourceToken } from "../domain/qtsParser";
+import { parseQtsTokens, type QtsSourceToken, type QtsConfirmedPeriod } from "../domain/qtsParser";
 
 export type BrowserQtsImport = ReturnType<typeof parseQtsTokens> & {
   file: File;
@@ -10,7 +10,11 @@ function isPdf(file: File) {
   return file.name.toLowerCase().endsWith(".pdf") && file.type !== "image/jpeg";
 }
 
-export async function readQtsFile(file: File, progress: (message: string) => void): Promise<BrowserQtsImport> {
+export async function readQtsFile(
+  file: File,
+  progress: (message: string) => void,
+  confirmedPeriod?: QtsConfirmedPeriod,
+): Promise<BrowserQtsImport> {
   if (!isPdf(file)) throw new Error("Selecione o PDF original do QTS.");
   if (file.size > 20 * 1024 * 1024) throw new Error("O PDF excede o limite de 20 MiB.");
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -44,6 +48,7 @@ export async function readQtsFile(file: File, progress: (message: string) => voi
           page: number,
           x: item.transform[4] / viewport.width,
           y: (viewport.height - item.transform[5] - item.height) / viewport.height,
+          width: item.width / viewport.width,
         });
       }
       page.cleanup();
@@ -51,11 +56,14 @@ export async function readQtsFile(file: File, progress: (message: string) => voi
   } finally {
     await document.destroy();
   }
-  const parsed = parseQtsTokens(tokens);
+  const parsed = parseQtsTokens(tokens, confirmedPeriod);
   return {
     ...parsed,
     file,
     pages: document.numPages,
-    extractedText: tokens.map((token) => token.text).join(" ").slice(0, 100000),
+    extractedText: tokens
+      .map((token) => token.text)
+      .join(" ")
+      .slice(0, 100000),
   };
 }

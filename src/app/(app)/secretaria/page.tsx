@@ -49,16 +49,9 @@ export default async function SecretariaHome() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-          CBMAP · ACADEMIA DE BOMBEIRO MILITAR
-        </p>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-          Olá, {session.fullName}
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Bem-vindo ao Painel da Secretaria Acadêmica do **CFO 2026.1**.
-        </p>
+      <header className="space-y-1 border-b pb-4 sm:pb-5">
+        <p className="text-sm font-semibold text-muted-foreground">Secretaria <span className="mx-1 text-muted-foreground/60" aria-hidden>/</span> CFO 2026.1</p>
+        <h1 className="page-heading">Olá, {session.fullName}</h1>
       </header>
 
       <TodayTomorrowDuty overview={dutyOverview} />
@@ -66,17 +59,17 @@ export default async function SecretariaHome() {
       <QtsDashboardCard overview={qtsOverview} />
 
       {/* Seção de KPIs */}
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-3">
         {kpis.map((k) => (
           <div
             key={k.label}
-            className="flex items-center gap-4 rounded-xl border bg-card p-4 shadow-card-sm transition-all hover:shadow-card-md"
+            className="flex min-w-0 items-center gap-3 bg-card p-4"
           >
-            <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${k.color}`}>
-              <k.icon className="h-6 w-6" />
+            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${k.color}`}>
+              <k.icon className="h-5 w-5" aria-hidden />
             </div>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <p className="text-sm font-medium leading-tight text-muted-foreground">
                 {k.label}
               </p>
               <p className="mt-0.5 font-display text-2xl font-bold tracking-tight text-foreground">

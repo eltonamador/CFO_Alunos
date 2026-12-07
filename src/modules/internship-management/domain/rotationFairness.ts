@@ -74,6 +74,52 @@ function calendarLoad(services: ServiceInterval[], timezone: string) {
   return { weekends, weekendMinutes, weekdayMinutes };
 }
 
+/** Read-only summary of known service times. Date-only duties belong in a separate counter. */
+export function summarizeServiceHistory(services: ServiceInterval[], timezone: string) {
+  const calendar = calendarLoad(services, timezone);
+  const intervals = mergeIntervals(services);
+  const starts = [...calendar.weekends].sort();
+  let weekendStreak = 0;
+  let previousWeekend = "";
+  let currentStreak = 0;
+  for (const weekend of starts) {
+    currentStreak = previousWeekend && addDays(previousWeekend, 7) === weekend
+      ? currentStreak + 1
+      : 1;
+    weekendStreak = Math.max(weekendStreak, currentStreak);
+    previousWeekend = weekend;
+  }
+  const gaps = intervals.slice(1).map((item, index) => item.start - intervals[index]!.end);
+  const exactRestStarts = intervals.slice(1).flatMap((item, index) =>
+    item.start - intervals[index]!.end === 86_400_000 ? [item.start] : [],
+  );
+  let maximumExactRestIn28Days = 0;
+  let left = 0;
+  for (let right = 0; right < exactRestStarts.length; right++) {
+    while (exactRestStarts[left]! <= exactRestStarts[right]! - MINIMUM_REST_WINDOW_DAYS * 86_400_000)
+      left++;
+    maximumExactRestIn28Days = Math.max(maximumExactRestIn28Days, right - left + 1);
+  }
+  return {
+    weekendStarts: starts,
+    weekendCount: starts.length,
+    weekendMinutes: Math.round(calendar.weekendMinutes),
+    weekendStreak,
+    minimumRestMinutes: gaps.length ? Math.min(...gaps) / 60_000 : null,
+    exact24HourRests: exactRestStarts.length,
+    maximumExactRestIn28Days,
+    shortRests: gaps.filter((gap) => gap < 86_400_000).length,
+    overlappingServices: services
+      .map((row) => ({ start: Date.parse(row.startsAt), end: Date.parse(row.endsAt) }))
+      .filter((row) => Number.isFinite(row.start) && Number.isFinite(row.end))
+      .sort((a, b) => a.start - b.start || a.end - b.end)
+      .reduce<{ latestEnd: number; overlaps: number }>((state, row) => ({
+        latestEnd: Math.max(state.latestEnd, row.end),
+        overlaps: state.overlaps + Number(row.start < state.latestEnd),
+      }), { latestEnd: -Infinity, overlaps: 0 }).overlaps,
+  };
+}
+
 export function rotationCalendarLoad(
   services: ServiceInterval[],
   proposed: ServiceInterval,

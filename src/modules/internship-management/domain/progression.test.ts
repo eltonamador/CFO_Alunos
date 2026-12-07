@@ -23,6 +23,17 @@ describe("etapas e pendências", () => {
       ).map((t) => t.key),
     ).toEqual(["homologar"]);
   });
+  it("reúne a avaliação recebida e as horas em uma pendência", () => {
+    expect(internshipPending(
+      row,
+      [{ assignment_id: "a", version: 1, status: "respondida", expires_at: null }],
+      Date.parse("2026-10-01"),
+    )).toEqual([{
+      key: "revisar",
+      label: "Conferir avaliação e homologar horas",
+      action: "avaliacao",
+    }]);
+  });
   it("considera a última versão e ignora cancelamentos", () => {
     const evals = [
       { assignment_id: "a", version: 1, status: "respondida", expires_at: null },

@@ -15,6 +15,7 @@ import {
   type QtsSnapshot,
 } from "@/modules/qts/domain/qts";
 import { saveOfflineQts } from "@/modules/qts/infrastructure/offlineStorage";
+import { isQtsLesson, qtsDisciplineLabel } from "@/modules/qts/domain/qtsDisplay";
 
 export function QtsDashboardCard({ overview }: { overview: QtsSnapshot }) {
   const today = overview.start;
@@ -31,7 +32,7 @@ export function QtsDashboardCard({ overview }: { overview: QtsSnapshot }) {
   const activities = useMemo(
     () =>
       overview.entries
-        .filter((entry) => entry.date === selected)
+        .filter((entry) => entry.date === selected && isQtsLesson(entry))
         .sort(
           (a, b) =>
             (a.startsAt ?? "99:99").localeCompare(b.startsAt ?? "99:99") || a.sequence - b.sequence,
@@ -91,7 +92,9 @@ export function QtsDashboardCard({ overview }: { overview: QtsSnapshot }) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-semibold">{activity.activity}</span>
+                        <span title={activity.activity} className="font-semibold">
+                          {qtsDisciplineLabel(activity.activity)}
+                        </span>
                         {current && (
                           <Badge variant="success" dot>
                             Agora
@@ -99,7 +102,7 @@ export function QtsDashboardCard({ overview }: { overview: QtsSnapshot }) {
                         )}
                       </div>
                       <p className="mt-0.5 break-words text-xs text-muted-foreground">
-                        {[activity.uniform, activity.location].filter(Boolean).join(" · ")}
+                        {[activity.instructor, activity.location].filter(Boolean).join(" · ")}
                       </p>
                     </div>
                   </li>
@@ -109,7 +112,7 @@ export function QtsDashboardCard({ overview }: { overview: QtsSnapshot }) {
           ) : (
             <p className="mt-3 text-sm text-muted-foreground">
               {covered
-                ? "Dia de descanso ou sem atividades programadas."
+                ? "Sem aulas programadas para este dia."
                 : "Nenhum QTS publicado para este dia."}
             </p>
           )}

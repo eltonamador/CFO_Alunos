@@ -1,5 +1,7 @@
 "use server";
 
+import { validateChangeBeforeWrite, reasonWithAnalysis } from "../infrastructure/changeReviewGuard";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -7,7 +9,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/types";
 import { canManageInternship } from "../domain/access";
 import { getSession } from "@/modules/identity/presentation/session";
-import { validateApproval } from "../domain/workload";
+import { parseHomologation } from "../application/homologation";
 import { internshipUniforms } from "../domain/uniforms";
 
 const optionalSupervisor = z
@@ -233,18 +235,22 @@ export async function substituteInternshipAssignmentAction(formData: FormData): 
     reason: formData.get("reason"),
   });
   if (!parsed.success) resultUrl("movimentacao_invalida");
+  const reason = reasonWithAnalysis(parsed.data.reason, formData);
+  if (reason.length > 500) resultUrl("movimentacao_invalida");
+  const reviewFailure = await validateChangeBeforeWrite(supabase, { assignmentId: parsed.data.assignmentId, newStudentId: parsed.data.newStudentId }, formData);
+  if (reviewFailure) redirect(`/coordenacao/estagio/agenda?resultado=${reviewFailure}`);
   const delegated = (await getSession())?.role === "aluno";
   const { error } = delegated
     ? await supabase.rpc("internship_request_change", {
         p_assignment_id: parsed.data.assignmentId,
         p_change_type: "substituicao",
         p_new_student_id: parsed.data.newStudentId,
-        p_reason: parsed.data.reason,
+        p_reason: reason,
       })
     : await supabase.rpc("internship_substitute_assignment", {
         p_assignment_id: parsed.data.assignmentId,
         p_new_student_id: parsed.data.newStudentId,
-        p_reason: parsed.data.reason,
+        p_reason: reason,
       });
   resultUrl(
     error ? error.code === "23505" ? "troca_ja_pendente" : rotationFailure(error, "falha_movimentacao") : delegated ? "troca_solicitada" : "cadete_substituido",
@@ -279,6 +285,11 @@ export async function replaceInternshipCadetFromAgendaAction(formData: FormData)
   if (!parsed.success) {
     redirect("/coordenacao/estagio/agenda?resultado=troca_invalida");
   }
+  const reasonDetails = reasonWithAnalysis(parsed.data.reasonDetails, formData);
+  if (reasonDetails.length > 400) redirect("/coordenacao/estagio/agenda?resultado=troca_invalida");
+  const reviewFailure = await validateChangeBeforeWrite(supabase, { assignmentId: parsed.data.assignmentId,
+    newStudentId: parsed.data.newStudentId, impedimentUntil: parsed.data.impedimentUntil }, formData);
+  if (reviewFailure) redirect(`/coordenacao/estagio/agenda?resultado=${reviewFailure}`);
   const delegated = (await getSession())?.role === "aluno";
   const { error } = delegated
     ? await supabase.rpc("internship_request_change", {
@@ -286,14 +297,14 @@ export async function replaceInternshipCadetFromAgendaAction(formData: FormData)
         p_change_type: "troca",
         p_new_student_id: parsed.data.newStudentId,
         p_reason_kind: parsed.data.reasonKind,
-        p_reason_details: parsed.data.reasonDetails,
+        p_reason_details: reasonDetails,
         p_impediment_until: parsed.data.impedimentUntil,
       })
     : await supabase.rpc("internship_replace_with_impediment", {
         p_assignment_id: parsed.data.assignmentId,
         p_new_student_id: parsed.data.newStudentId,
         p_reason_kind: parsed.data.reasonKind,
-        p_reason_details: parsed.data.reasonDetails,
+        p_reason_details: reasonDetails,
         p_impediment_until: parsed.data.impedimentUntil,
       });
   revalidatePath("/coordenacao/estagio");
@@ -384,83 +395,21 @@ export async function rescheduleInternshipAssignmentAction(formData: FormData): 
   resultUrl(error ? error.code === "23505" ? "troca_ja_pendente" : rotationFailure(error, "falha_movimentacao") : success, parsed.data.studentId);
 }
 
-const homologationSchema = z.object({
-  assignmentId: z.string().uuid(),
-  attendanceStatus: z.enum(["integral", "parcial", "falta", "dispensa"]),
-  actualStartsAt: z.string().optional(),
-  actualEndsAt: z.string().optional(),
-  approvedHours: z.coerce.number().int().min(0),
-  approvedExtraMinutes: z.coerce.number().int().min(0).max(59),
-  supervisorName: z.string().trim().min(3).max(120),
-  paperReference: z.string().trim().min(3).max(200),
-  occurrenceReason: z.string().trim().max(500).optional(),
-  decisionReason: z.string().trim().max(500).optional(),
-});
-
 export async function homologateInternshipAction(formData: FormData): Promise<void> {
   const supabase = await requireCoordination();
   const studentResult = z.string().uuid().safeParse(formData.get("studentId"));
   const studentId = studentResult.success ? studentResult.data : undefined;
-  const parsed = homologationSchema.safeParse({
-    assignmentId: formData.get("assignmentId"),
-    attendanceStatus: formData.get("attendanceStatus"),
-    actualStartsAt: formData.get("actualStartsAt") || undefined,
-    actualEndsAt: formData.get("actualEndsAt") || undefined,
-    approvedHours: formData.get("approvedHours"),
-    approvedExtraMinutes: formData.get("approvedExtraMinutes"),
-    supervisorName: formData.get("supervisorName"),
-    paperReference: formData.get("paperReference"),
-    occurrenceReason: formData.get("occurrenceReason") || undefined,
-    decisionReason: formData.get("decisionReason") || undefined,
-  });
-  if (!parsed.success) resultUrl("homologacao_invalida", studentId);
-  const input = parsed.data;
+  const parsed = parseHomologation(formData);
+  if (parsed.error) resultUrl(parsed.error === "future" ? "homologacao_futura" : "homologacao_invalida", studentId);
+  const argumentsWithNullableFields = parsed.data;
   const earlyExit = await supabase.from("internship_cadet_reports")
     .select("id")
-    .eq("assignment_id", input.assignmentId)
+    .eq("assignment_id", argumentsWithNullableFields.p_assignment_id)
     .eq("report_type", "saida_antecipada")
     .limit(1);
   if (earlyExit.error) resultUrl("falha_homologacao", studentId);
-  if (earlyExit.data?.length && (input.decisionReason?.length ?? 0) < 5)
+  if (earlyExit.data?.length && (argumentsWithNullableFields.p_decision_reason?.length ?? 0) < 5)
     resultUrl("homologacao_invalida", studentId);
-  const startsAt = input.actualStartsAt ? new Date(`${input.actualStartsAt}:00-03:00`) : null;
-  const endsAt = input.actualEndsAt ? new Date(`${input.actualEndsAt}:00-03:00`) : null;
-  if (startsAt && Number.isNaN(startsAt.getTime())) resultUrl("homologacao_invalida", studentId);
-  if (endsAt && Number.isNaN(endsAt.getTime())) resultUrl("homologacao_invalida", studentId);
-  if ((startsAt === null) !== (endsAt === null)) resultUrl("homologacao_invalida", studentId);
-  if (endsAt && endsAt.getTime() > Date.now()) resultUrl("homologacao_futura", studentId);
-  const approvedMinutes = input.approvedHours * 60 + input.approvedExtraMinutes;
-  if (startsAt && endsAt) {
-    try {
-      validateApproval({
-        actualStartsAt: startsAt.toISOString(),
-        actualEndsAt: endsAt.toISOString(),
-        approvedMinutes,
-        supervisorName: input.supervisorName,
-        paperReference: input.paperReference,
-        decisionReason: input.decisionReason,
-      });
-    } catch {
-      resultUrl("homologacao_invalida", studentId);
-    }
-  } else if (
-    !["falta", "dispensa"].includes(input.attendanceStatus) ||
-    (approvedMinutes > 0 && !input.decisionReason)
-  ) {
-    resultUrl("homologacao_invalida", studentId);
-  }
-  const argumentsWithNullableFields = {
-    p_assignment_id: input.assignmentId,
-    p_attendance_status: input.attendanceStatus,
-    p_actual_starts_at: startsAt?.toISOString() ?? null,
-    p_actual_ends_at: endsAt?.toISOString() ?? null,
-    p_approved_minutes: approvedMinutes,
-    p_supervisor_name: input.supervisorName,
-    p_paper_reference: input.paperReference,
-    p_occurrence_reason: input.occurrenceReason ?? null,
-    p_occurrence_justified: formData.get("occurrenceJustified") === "on" ? true : null,
-    p_decision_reason: input.decisionReason ?? null,
-  };
   // O gerador Supabase omite nullability de argumentos de funções PostgreSQL.
   const { error } = await supabase.rpc(
     "internship_homologate_execution",

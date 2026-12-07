@@ -47,6 +47,7 @@ export function InternshipProgress({
   validatedMinutes,
   requiredMinutes,
   plannedMinutes,
+  creditEntries,
   shiftEnds,
   now,
   title = "Progresso do estágio",
@@ -56,6 +57,7 @@ export function InternshipProgress({
   validatedMinutes: number;
   requiredMinutes: number;
   plannedMinutes: number;
+  creditEntries?: readonly { ends_at: string; planned_minutes: number; homologated: boolean }[] | null;
   shiftEnds: readonly string[];
   now: Date;
   title?: string;
@@ -68,6 +70,8 @@ export function InternshipProgress({
     shiftEnds,
     now,
   });
+  const pending = creditEntries?.filter((entry) => !entry.homologated && Date.parse(entry.ends_at) <= now.getTime());
+  const pendingMinutes = pending?.reduce((sum, entry) => sum + Number(entry.planned_minutes), 0);
 
   return (
     <section className="space-y-4 rounded-xl border bg-card p-4 sm:p-5" aria-label={title}>
@@ -110,9 +114,21 @@ export function InternshipProgress({
           <strong className="tabular-nums">{progress.endedShifts}/{progress.totalShifts}</strong> plantões publicados encerrados ({progress.shiftsPercent}%)
         </span>
         <span>
-          <strong className="tabular-nums">{formatMinutes(plannedMinutes)}</strong> previstas na escala
+          <strong className="tabular-nums">{formatMinutes(plannedMinutes)}</strong> previstas no total da escala
         </span>
       </div>
+      {creditEntries !== undefined && (
+        <div className="rounded-md border bg-muted/40 p-3 text-sm">
+          {creditEntries === null ? (
+            <p role="status">Não foi possível consultar as horas pendentes. Atualize a página.</p>
+          ) : (
+            <p><strong>{formatMinutes(pendingMinutes ?? 0)}</strong> previstas em {pending?.length} {pending?.length === 1 ? "serviço encerrado que aguarda" : "serviços encerrados que aguardam"} homologação.</p>
+          )}
+          <p className="mt-1 text-muted-foreground">
+            As horas previstas incluem serviços encerrados e futuros. Somente as homologadas contam para o mínimo; a carga aprovada pode ser diferente da prevista. Serviços ainda não encerrados não entram nas pendências acima.
+          </p>
+        </div>
+      )}
     </section>
   );
 }

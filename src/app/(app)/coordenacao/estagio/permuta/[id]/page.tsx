@@ -3,6 +3,10 @@ import { requireInternshipManager } from "@/modules/internship-management/presen
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { decideInternshipChangeAction } from "@/modules/internship-management/presentation/changeApprovalActions";
 import { ScalePdfLinks } from "@/modules/internship-management/presentation/ScalePdfPanel";
+import { formatMinutes } from "@/modules/internship-management/domain/workload";
+import { reviewChangeFromDatabase } from "@/modules/internship-management/infrastructure/changeImpact";
+import { incompleteChangeImpact } from "@/modules/internship-management/domain/changeImpact";
+import { ChangeImpactPanel } from "@/modules/internship-management/presentation/ChangeImpactPanel";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Permuta de plantões — CFO Alunos" };
@@ -14,6 +18,9 @@ function time(value: string) {
   return new Date(value).toLocaleTimeString("pt-BR", {
     timeZone: "America/Belem", hour: "2-digit", minute: "2-digit",
   });
+}
+function period(shift: { starts_at: string; ends_at: string }) {
+  return `${time(shift.starts_at)}–${time(shift.ends_at)}${date(shift.starts_at) !== date(shift.ends_at) ? ` de ${date(shift.ends_at)}` : ""}`;
 }
 function week(dateValue: string) {
   const day = new Date(`${dateValue}T12:00:00Z`);
@@ -57,24 +64,35 @@ export default async function PairSwapPage({ params, searchParams }: {
   const siteIds = [...new Set([firstShift.site_id, secondShift.site_id])];
   const [sitesResult, activitiesResult] = await Promise.all([
     db.from("internship_sites").select("id,name").in("id", siteIds),
-    db.from("internship_activity_types").select("id,name")
+    db.from("internship_activity_types").select("id,code,name")
       .in("id", [firstShift.activity_type_id, secondShift.activity_type_id]),
   ]);
   if (sitesResult.error || !sitesResult.data || activitiesResult.error || !activitiesResult.data)
     throw new Error("Não foi possível consultar os serviços da permuta.");
   const sites = sitesResult.data;
   const activities = activitiesResult.data;
-  const shiftDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Belem" })
-    .format(new Date(firstShift.starts_at));
+  const affectedScales = [...new Map([firstShift, secondShift].map((shift) => {
+    const site = sites.find((item) => item.id === shift.site_id)!;
+    const isBeach = activities.find((item) => item.id === shift.activity_type_id)?.code === "guarda_vida";
+    const target = isBeach
+      ? { key: "praia", service: "praia" as const, name: "Guarda-vida · Praia", gbm: undefined }
+      : { key: `gbm-${site.id}`, service: "gbm" as const, name: site.name, gbm: site };
+    return [target.key, target] as const;
+  })).values()];
+  const shiftDates = [firstShift, secondShift].map((shift) => new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Belem",
+  }).format(new Date(shift.starts_at)));
+  const shiftDate = shiftDates[0];
+  const minDate = [...shiftDates].sort()[0];
+  const maxDate = [...shiftDates].sort()[1];
   const issued = request.status === "homologada"
     ? await db.from("internship_scale_numbers")
-      .select("id,gbm_site_id,period_start,period_end")
+      .select("id,service,gbm_site_id,period_start,period_end")
       .eq("program_id", firstShift.program_id)
-      .eq("service", "gbm")
+      .in("service", [...new Set(affectedScales.map((scale) => scale.service))])
       .is("voided_at", null)
-      .in("gbm_site_id", siteIds)
-      .lte("period_start", shiftDate)
-      .gte("period_end", shiftDate)
+      .lte("period_start", maxDate)
+      .gte("period_end", minDate)
     : { data: [], error: null };
   if (issued.error) throw new Error("Não foi possível consultar as escalas emitidas.");
   const revisions = (issued.data ?? []).length
@@ -91,7 +109,10 @@ export default async function PairSwapPage({ params, searchParams }: {
     signatoryByNumber.set(revision.scale_number_id,
       signatory === "supervisor" ? "supervisor" : "coordenador");
   }
-  const fallbackWeek = week(shiftDate);
+  const impact = request.status === "pendente"
+    ? await reviewChangeFromDatabase(db, { assignmentId: first.id, otherAssignmentId: second.id }, { requestId: request.id })
+      .catch(() => incompleteChangeImpact()) : null;
+  const decisionBlocked = Boolean(impact && (!impact.complete || impact.issues.some(i => i.severity === "block")));
   return (
     <div className="mx-auto max-w-5xl space-y-5">
       <a href={`/coordenacao/estagio/agenda?inicio=${shiftDate}&fim=${shiftDate}&situacao=ativos`}
@@ -104,9 +125,10 @@ export default async function PairSwapPage({ params, searchParams }: {
               : "Permuta recusada; a escala não foi alterada."}
         </p>
       </div>
-      {searchParams?.resultado === "decisao_falhou" && (
+      {searchParams?.resultado && (
         <p role="alert" className="rounded-md border border-destructive p-3 text-sm text-destructive">
-          Não foi possível homologar. Um dos plantões pode ter mudado ou há conflito de serviço, impedimento ou descanso. Confira a agenda.
+          {searchParams.resultado === "analise_justificativa" ? "Justifique em pelo menos 20 caracteres por que é necessário prosseguir apesar dos alertas."
+            : "Não foi possível homologar. Atualize e confira novamente a análise: os dados podem ter mudado, a consulta pode estar incompleta ou há bloqueio obrigatório."}
         </p>
       )}
       <section className="rounded-lg border p-4">
@@ -116,20 +138,23 @@ export default async function PairSwapPage({ params, searchParams }: {
             { cadet: firstCadet, current: firstShift, next: secondShift },
             { cadet: secondCadet, current: secondShift, next: firstShift },
           ].map(({ cadet, current, next }) => {
-            const delta = ((next.planned_minutes ?? 0) - (current.planned_minutes ?? 0)) / 60;
+            const delta = (next.planned_minutes ?? 0) - (current.planned_minutes ?? 0);
             return (
             <div key={cadet.id} className="rounded-md border bg-muted/30 p-3 text-sm">
               <p className="font-semibold">{String(cadet.student_number ?? "").padStart(2, "0")} · {cadet.war_name}</p>
-              <p>{request.status === "homologada" ? "Antes" : "Atual"}: {activities.find((activity) => activity.id === current.activity_type_id)?.name} · {sites.find((site) => site.id === current.site_id)?.name} · {(current.planned_minutes ?? 0) / 60}h · {time(current.starts_at)}–{time(current.ends_at)}</p>
-              <p className="font-medium text-primary">{request.status === "homologada" ? "Agora" : "Após homologar"}: {activities.find((activity) => activity.id === next.activity_type_id)?.name} · {sites.find((site) => site.id === next.site_id)?.name} · {(next.planned_minutes ?? 0) / 60}h · {time(next.starts_at)}–{time(next.ends_at)}</p>
+              <p>{request.status === "homologada" ? "Antes" : "Atual"}: {activities.find((activity) => activity.id === current.activity_type_id)?.name} · {sites.find((site) => site.id === current.site_id)?.name} · {formatMinutes(current.planned_minutes ?? 0)} · {date(current.starts_at)} · {period(current)}</p>
+              <p className="font-medium text-primary">{request.status === "homologada" ? "Agora" : "Após homologar"}: {activities.find((activity) => activity.id === next.activity_type_id)?.name} · {sites.find((site) => site.id === next.site_id)?.name} · {formatMinutes(next.planned_minutes ?? 0)} · {date(next.starts_at)} · {period(next)}</p>
               {delta !== 0 && (
-                <p className="text-muted-foreground">Carga prevista: {delta > 0 ? "+" : ""}{delta}h</p>
+                <p className="text-muted-foreground">Carga prevista: {delta > 0 ? "+" : "−"}{formatMinutes(Math.abs(delta))}</p>
               )}
             </div>
           ); })}
         </div>
+        <p className="mt-3 text-sm text-muted-foreground">Cada cadete assume os horários, a função e a carga prevista da vaga de destino. A permuta ajusta as reservas; as horas executadas dependem da homologação do serviço.</p>
+        {shiftDates[0] !== shiftDates[1] && <p className="mt-2 text-sm text-muted-foreground">Entre dias, as horas reservadas são iguais. Confira também descanso, QTS, noites e fins de semana antes da decisão. O banco revalida os impedimentos ao homologar.</p>}
         <p className="mt-3 text-sm">Motivo: {request.reason}</p>
       </section>
+      {impact && <ChangeImpactPanel impact={impact} />}
       {request.status === "pendente" && manager.role === "coordenacao" && (
         <section className="space-y-3 rounded-lg border p-4 text-sm">
           <h2 className="font-semibold">Decisão da Coordenação</h2>
@@ -138,7 +163,13 @@ export default async function PairSwapPage({ params, searchParams }: {
             <form action={decideInternshipChangeAction}>
               <input type="hidden" name="requestId" value={request.id} />
               <input type="hidden" name="decision" value="homologar" />
-              <button type="submit" className="min-h-11 rounded-md bg-primary px-4 font-semibold text-primary-foreground">
+              <input type="hidden" name="impactFingerprint" value={impact?.fingerprint ?? ""} />
+              {(shiftDates[0] !== shiftDates[1] || impact?.requiresJustification) && <label className="mb-2 block">Justificativa da homologação e dos alertas
+                <input name="note" required minLength={impact?.requiresJustification ? 20 : 5} maxLength={500}
+                  placeholder="Conferi descanso, equidade, noites e fins de semana"
+                  className="block h-11 w-full rounded-md border bg-background px-3" />
+              </label>}
+              <button type="submit" disabled={decisionBlocked} className="min-h-11 rounded-md bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-50">
                 Homologar os dois plantões
               </button>
             </form>
@@ -158,25 +189,39 @@ export default async function PairSwapPage({ params, searchParams }: {
         <section className="space-y-3 rounded-lg border p-4">
           <h2 className="font-semibold">Publicar as escalas atualizadas</h2>
           <p className="text-sm text-muted-foreground">
-            Baixe os PDFs dos dois GBMs e encaminhe as versões atualizadas. Se já havia emissão
+            Baixe os PDFs dos serviços afetados e encaminhe as versões atualizadas. Se já havia emissão
             arquivada para o mesmo período, o PDF atualizado mantém o número e registra a retificação.
             Se não havia, será a primeira emissão. Confira a assinatura antes de compartilhar.
           </p>
           <div className="grid gap-3 md:grid-cols-2">
-            {sites.map((site) => {
+            {affectedScales.map((scale) => {
+              const dates = [firstShift, secondShift]
+                .filter((shift) => scale.service === "praia"
+                  ? activities.find((activity) => activity.id === shift.activity_type_id)?.code === "guarda_vida"
+                  : shift.site_id === scale.gbm?.id)
+                .map((shift) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Belem" })
+                  .format(new Date(shift.starts_at)));
               const periods = (issued.data ?? [])
-                .filter((number) => number.gbm_site_id === site.id)
+                .filter((number) => number.service === scale.service
+                  && number.gbm_site_id === (scale.gbm?.id ?? null)
+                  && dates.some((day) => number.period_start <= day && number.period_end >= day))
                 .map((number) => ({ start: number.period_start, end: number.period_end, id: number.id }));
-              if (!periods.length) periods.push({ ...fallbackWeek, id: `new-${site.id}` });
-              return <div key={site.id} className="space-y-3 rounded-md border p-3">
-                <h3 className="font-semibold">{site.name}</h3>
+              for (const day of dates) {
+                if (periods.some((period) => period.start <= day && period.end >= day)) continue;
+                const fallback = week(day);
+                if (!periods.some((period) => period.start === fallback.start && period.end === fallback.end))
+                  periods.push({ ...fallback, id: `new-${scale.key}-${day}` });
+              }
+              periods.sort((left, right) => left.start.localeCompare(right.start));
+              return <div key={scale.key} className="space-y-3 rounded-md border p-3">
+                <h3 className="font-semibold">{scale.name}</h3>
                 {periods.map((period) => (
                   <div key={period.id} className="space-y-2 text-sm">
                     <p>{period.start.split("-").reverse().join("/")} a {period.end.split("-").reverse().join("/")}
                       {period.id.startsWith("new-") ? " · primeira emissão" : " · escala já emitida"}</p>
                     <p className="text-xs text-muted-foreground">Assinatura: {signatoryByNumber.get(period.id) === "supervisor" ? "Supervisor do CFO" : "Coordenador do CFO"}</p>
                     <ScalePdfLinks start={period.start} end={period.end}
-                      service="gbm" gbm={site} signatory={signatoryByNumber.get(period.id) ?? "coordenador"} />
+                      service={scale.service} gbm={scale.gbm} signatory={signatoryByNumber.get(period.id) ?? "coordenador"} />
                   </div>
                 ))}
               </div>;

@@ -1,3 +1,6 @@
+import { z } from "zod";
+import { loadPreparedGbmReport } from "@/modules/internship-management/infrastructure/preparedGbmReport";
+import { buildPreparedGbmPdf } from "@/lib/reports/internship-prepared-gbm-pdf";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSession } from "@/modules/identity/presentation/session";
 import { canManageInternship } from "@/modules/internship-management/domain/access";
@@ -14,6 +17,28 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 const validDay = (day: string) =>
   /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(`${day}T12:00:00Z`));
+async function preparedPdfResponse(
+  db: ReturnType<typeof createSupabaseServerClient>,
+  programId: string,
+  start: string,
+  end: string,
+  gbmSiteId: string | undefined,
+  download: boolean,
+) {
+  const rows = await loadPreparedGbmReport(db, programId, start, end, gbmSiteId);
+  if (!rows.length) return null;
+  const pdf = await buildPreparedGbmPdf(rows, start, end);
+  return new Response(new Uint8Array(pdf), {
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `${download ? "attachment" : "inline"}; filename="previa-gbm-${start}-a-${end}.pdf"`,
+      "Cache-Control": "private, no-store",
+      "X-Robots-Tag": "noindex, nofollow",
+      "X-Scale-Status": "previa",
+    },
+  });
+}
+
 export async function GET(request: NextRequest) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
@@ -34,6 +59,19 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Período inválido" }, { status: 400 });
   try {
     const db = createSupabaseServerClient();
+    const download = request.nextUrl.searchParams.get("download") === "1";
+    if (request.nextUrl.searchParams.get("previa") === "1") {
+      const programId = z.string().uuid().safeParse(request.nextUrl.searchParams.get("programa"));
+      if (!programId.success || service !== "gbm" || !start || !end)
+        return NextResponse.json(
+          { error: "Informe o programa e o período da prévia de GBM." },
+          { status: 400 },
+        );
+      return (
+        (await preparedPdfResponse(db, programId.data, start, end, gbmSiteId, download)) ??
+        NextResponse.json({ error: "Nenhum plantão preparado neste recorte." }, { status: 404 })
+      );
+    }
     const draft = await loadOperationalInternshipScale(
       db,
       start,
@@ -62,11 +100,23 @@ export async function GET(request: NextRequest) {
             .limit(1)
         : null;
       if (previous?.error) throw previous.error;
-      if (!previous?.data?.length)
+      if (!previous?.data?.length) {
+        if (service === "gbm") {
+          const preview = await preparedPdfResponse(
+            db,
+            draft.programId,
+            draft.periodStart,
+            draft.periodEnd,
+            gbmSiteId,
+            download,
+          );
+          if (preview) return preview;
+        }
         return NextResponse.json(
           { error: "Nenhum serviço publicado neste recorte." },
           { status: 404 },
         );
+      }
     }
     const { archive, referenceCode } = await issueVersionedScale(
       db,

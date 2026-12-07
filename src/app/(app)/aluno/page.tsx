@@ -1,4 +1,5 @@
 import { UpcomingInternshipSchedule } from "@/components/app/internship/UpcomingInternshipSchedule";
+import { OfficerDutyToday } from "@/components/app/internship/OfficerDutyToday";
 import { Suspense } from "react";
 import { requireRole } from "@/components/app/RoleGuard";
 import { PendingFollowUpAlert } from "@/components/app/followup/PendingFollowUpAlert";
@@ -11,6 +12,9 @@ import { getUpcomingScheduleAssignments } from "@/modules/schedule-repository/in
 import { getDutyOverview } from "@/modules/schedule-repository/infrastructure/dashboardQueries";
 import { getQtsOverview } from "@/modules/qts/infrastructure/queries";
 import { getStudentDashboardSummary } from "@/modules/student-profile/infrastructure/getStudentDashboardSummary";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isBorisDemoAccount } from "@/modules/internship-management/infrastructure/borisDemoAccess";
+import { BorisDemoHomeCard } from "@/modules/internship-management/presentation/BorisDemoHomeCard";
 
 export const metadata = { title: "Portal do Aluno" };
 
@@ -26,7 +30,13 @@ function LoadingCard() {
   return <div className="h-28 animate-pulse rounded-xl border bg-muted/30" aria-hidden />;
 }
 
-async function StudentOperationalSections({ studentId }: { studentId: string | null }) {
+async function StudentOperationalSections({
+  studentId,
+  borisDemo,
+}: {
+  studentId: string | null;
+  borisDemo: boolean;
+}) {
   const [assignments, dutyOverview, qtsOverview] = await Promise.all([
     getUpcomingScheduleAssignments(),
     getDutyOverview(),
@@ -35,6 +45,8 @@ async function StudentOperationalSections({ studentId }: { studentId: string | n
   return (
     <>
       <TodayTomorrowDuty overview={dutyOverview} schedulesHref="/aluno/escalas" />
+      <OfficerDutyToday />
+      {borisDemo && <BorisDemoHomeCard now={new Date()} />}
       <UpcomingInternshipSchedule studentId={studentId} detailsHref="/aluno/estagio" />
       <QtsDashboardCard overview={qtsOverview} />
       <AcademicInstructionDashboardAlert role="aluno" />
@@ -122,6 +134,7 @@ async function StudentProgressSection({ studentId }: { studentId: string | null 
 
 export default async function AlunoHome() {
   const session = await requireRole("aluno");
+  const borisDemo = await isBorisDemoAccount(createSupabaseServerClient(), session.studentId);
   const number = session.studentNumber ? String(session.studentNumber).padStart(2, "0") : null;
   const greeting = session.warName
     ? number
@@ -130,9 +143,9 @@ export default async function AlunoHome() {
     : session.fullName;
   return (
     <div className="space-y-6">
-      <header>
+      <header className="space-y-1 border-b pb-4 sm:pb-5">
         <p className="section-eyebrow">Portal do Aluno</p>
-        <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-foreground">
+        <h1 className="page-heading">
           {greeting}
         </h1>
         {!session.studentId && (
@@ -142,7 +155,7 @@ export default async function AlunoHome() {
         )}
       </header>
       <Suspense fallback={<LoadingCard />}>
-        <StudentOperationalSections studentId={session.studentId} />
+        <StudentOperationalSections studentId={session.studentId} borisDemo={borisDemo} />
       </Suspense>
       <Suspense fallback={<LoadingCard />}>
         <StudentProgressSection studentId={session.studentId} />

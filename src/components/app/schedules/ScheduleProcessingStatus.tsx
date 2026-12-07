@@ -5,6 +5,7 @@ import { CopyX, RefreshCw } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import type { ScheduleDocumentView } from "@/modules/schedule-repository/application/types";
+import { isAcademyOfficerSchedule } from "@/modules/schedule-repository/domain/officerRoster";
 import {
   reprocessScheduleAction,
   retireDuplicateScheduleAction,
@@ -60,6 +61,7 @@ export function ScheduleProcessingStatus({ document }: { document: ScheduleDocum
   const run = document.latest_run;
   const metrics = (run?.metrics ?? {}) as Record<string, unknown>;
   const extractedText = typeof metrics.extractedText === "string" ? metrics.extractedText : "";
+  const isAcademyOfficer = isAcademyOfficerSchedule(document.schedule_type_name ?? "");
   const canReprocess =
     document.publication_status === "published" &&
     document.processing_status !== "superseded" &&
@@ -80,12 +82,16 @@ export function ScheduleProcessingStatus({ document }: { document: ScheduleDocum
           <dd>{run.attempt}</dd>
           <dt className="text-muted-foreground">Método</dt>
           <dd>{String(metrics.extractionMethod ?? run.method)}</dd>
-          <dt className="text-muted-foreground">Candidatos</dt>
-          <dd>{String(metrics.candidateCount ?? "—")}</dd>
-          {Number(metrics.officerCount ?? 0) > 0 && (
+          {!isAcademyOfficer && (
             <>
-              <dt className="text-muted-foreground">Oficiais</dt>
-              <dd>{String(metrics.officerCount)}</dd>
+              <dt className="text-muted-foreground">Candidatos</dt>
+              <dd>{String(metrics.candidateCount ?? "—")}</dd>
+            </>
+          )}
+          {(isAcademyOfficer || Number(metrics.officerCount ?? 0) > 0) && (
+            <>
+              <dt className="text-muted-foreground">Serviços de oficiais</dt>
+              <dd>{String(metrics.officerCount ?? document.officer_assignments?.length ?? 0)}</dd>
             </>
           )}
           {run.error_code && (
@@ -186,8 +192,9 @@ export function ScheduleProcessingStatus({ document }: { document: ScheduleDocum
       )}
       {run?.status === "partial" && !document.candidates.length && (
         <p className="text-xs text-muted-foreground">
-          Nenhum aluno da turma foi identificado automaticamente. Confira o texto extraído e o PDF
-          oficial.
+          {isAcademyOfficer
+            ? "A leitura dos serviços de oficiais da Academia precisa de conferência. Compare o texto com o PDF original ou use Publicar nova escala para revisar os campos antes de publicar."
+            : "Nenhum aluno da turma foi identificado automaticamente. Confira o texto extraído e o PDF oficial."}
         </p>
       )}
       {canReprocess && (

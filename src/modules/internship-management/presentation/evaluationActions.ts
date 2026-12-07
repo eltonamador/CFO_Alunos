@@ -7,11 +7,15 @@ import { requireInternshipManager } from "./access";
 import { parseEvaluationForm } from "../domain/evaluationValidation";
 import type { EvaluationWhatsAppDeliveryData } from "./EvaluationWhatsAppDelivery";
 import { normalizeEvaluatorWhatsApp } from "../domain/whatsappSender";
+import { parseHomologation } from "../application/homologation";
 const uuid = z.string().uuid();
 const tokenSchema = z.string().regex(/^[a-f0-9]{64}$/);
 function invalidate(assignmentId?: string) {
   revalidatePath("/coordenacao/estagio");
   revalidatePath("/aluno/estagio");
+  revalidatePath("/coordenacao/estagio/pendencias");
+  revalidatePath("/coordenacao/estagio/relatorios");
+  for (const path of ["/aluno", "/coordenacao", "/instrutor", "/secretaria"]) revalidatePath(path);
   if (assignmentId) revalidatePath(`/coordenacao/estagio/avaliacao/${assignmentId}`);
 }
 export async function createEvaluationInvite(form: FormData) {
@@ -42,15 +46,17 @@ export async function createEvaluationInvite(form: FormData) {
   return { invite: data as { id: string; token: string; expires_at: string } };
 }
 export async function createCadetEvaluationInvite(form: FormData) {
-  const parsed = z.object({
-    assignmentId: uuid,
-    name: z.string().trim().min(3).max(120),
-    contact: z.string().trim().min(3).max(200),
-  }).safeParse({
-    assignmentId: form.get("assignmentId"),
-    name: form.get("recipientName"),
-    contact: form.get("recipientContact"),
-  });
+  const parsed = z
+    .object({
+      assignmentId: uuid,
+      name: z.string().trim().min(3).max(120),
+      contact: z.string().trim().min(3).max(200),
+    })
+    .safeParse({
+      assignmentId: form.get("assignmentId"),
+      name: form.get("recipientName"),
+      contact: form.get("recipientContact"),
+    });
   if (!parsed.success) return { error: "Informe o nome do oficial e o contato para envio." };
   const { data, error } = await createSupabaseServerClient().rpc(
     "internship_create_cadet_evaluation_invite",
@@ -60,7 +66,11 @@ export async function createCadetEvaluationInvite(form: FormData) {
       p_recipient_contact: parsed.data.contact,
     },
   );
-  if (error) return { error: "Não foi possível gerar o link. Confira se o plantão já começou e se a avaliação ainda está pendente." };
+  if (error)
+    return {
+      error:
+        "Não foi possível gerar o link. Confira se o plantão já começou e se a avaliação ainda está pendente.",
+    };
   revalidatePath("/aluno/estagio");
   revalidatePath(`/coordenacao/estagio/avaliacao/${parsed.data.assignmentId}`);
   return { invite: data as { id: string; token: string; expires_at: string } };
@@ -70,10 +80,12 @@ export async function saveEvaluation(form: FormData, mode: "digital" | "papel") 
   if (!parsed.success)
     return {
       error:
-        "Confira a identificação, os critérios gerais e técnicos, a devolutiva e a confirmação. Reforço e situação relevante exigem descrição.",
+        "Confira a identificação, os critérios e a confirmação. R e I exigem fato observado e orientação ou providência. Situação relevante exige descrição.",
     };
   const x = parsed.data;
   if (!x.details) return { error: "Preencha os dados operacionais da ficha." };
+  if (mode === "digital" && x.details.formVersion !== 3)
+    return { error: "Atualize a página para utilizar a ficha atual." };
   const args = {
     p_evaluator_name: x.evaluatorName,
     p_evaluator_unit: x.evaluatorUnit,
@@ -89,11 +101,14 @@ export async function saveEvaluation(form: FormData, mode: "digital" | "papel") 
     const reference = z.string().trim().min(3).max(200).safeParse(form.get("paperReference"));
     if (!id.success || !reference.success)
       return { error: "Identifique a ficha em papel recebida." };
-    const { error } = await createSupabaseServerClient().rpc("internship_record_paper_evaluation_v2", {
-      ...args,
-      p_assignment_id: id.data,
-      p_paper_reference: reference.data,
-    });
+    const { error } = await createSupabaseServerClient().rpc(
+      "internship_record_paper_evaluation_v2",
+      {
+        ...args,
+        p_assignment_id: id.data,
+        p_paper_reference: reference.data,
+      },
+    );
     if (error)
       return { error: "Não foi possível registrar. O plantão deve estar vigente e encerrado." };
     invalidate(id.data);
@@ -119,7 +134,7 @@ export async function saveEvaluation(form: FormData, mode: "digital" | "papel") 
   });
   return {
     success: true,
-    delivery: delivery.error ? null : delivery.data as EvaluationWhatsAppDeliveryData | null,
+    delivery: delivery.error ? null : (delivery.data as EvaluationWhatsAppDeliveryData | null),
   };
 }
 export async function reviewEvaluation(form: FormData) {
@@ -139,17 +154,51 @@ export async function reviewEvaluation(form: FormData) {
     });
   if (!parsed.success) return { error: "Revise a decisão." };
   const x = parsed.data;
+  const homologate = form.get("homologate") === "on";
+  if (homologate && x.decision !== "liberada")
+    return { error: "A homologação exige liberar a avaliação." };
+  if (x.decision === "liberada" && form.get("identityConfirmed") !== "on")
+    return { error: "Confirme a conferência do protocolo e a identidade do oficial." };
+  if (x.decision === "devolvida" && x.note.length < 5)
+    return { error: "Informe o motivo da devolução." };
   const rawSender = String(form.get("whatsappSenderPhone") ?? "");
   const sender = rawSender.trim() ? normalizeEvaluatorWhatsApp(rawSender) : null;
   if (x.decision === "liberada" && sender === null && rawSender.trim())
-    return { error: "Informe os 9 dígitos do celular com DDD 96, ou o DDD e o número completo para outro estado." };
-  const { error } = await createSupabaseServerClient().rpc("internship_review_evaluation_with_whatsapp", {
+    return {
+      error:
+        "Informe os 9 dígitos do celular com DDD 96, ou o DDD e o número completo para outro estado.",
+    };
+  const reviewArgs = {
     p_id: x.id,
     p_decision: x.decision,
     p_note: x.note,
     p_identity_confirmed: form.get("identityConfirmed") === "on",
     p_whatsapp_sender_phone: sender,
-  });
+  };
+  const db = createSupabaseServerClient();
+  if (homologate) {
+    const approval = parseHomologation(form);
+    if (approval.error)
+      return {
+        error:
+          approval.error === "future"
+            ? "Não é possível homologar horário ainda não realizado."
+            : "Confira horários, horas, oficial e justificativa da homologação.",
+      };
+    const { p_paper_reference: _reference, ...approvalArgs } = approval.data;
+    const { error } = await db.rpc("internship_review_and_homologate", {
+      ...reviewArgs,
+      ...approvalArgs,
+    });
+    if (error)
+      return {
+        error:
+          "Não foi possível liberar e homologar. Confira o protocolo, o remetente, a jornada e a justificativa. Atualize a tela antes de tentar novamente.",
+      };
+    invalidate(x.assignmentId);
+    return { success: true };
+  }
+  const { error } = await db.rpc("internship_review_evaluation_with_whatsapp", reviewArgs);
   if (error)
     return {
       error:

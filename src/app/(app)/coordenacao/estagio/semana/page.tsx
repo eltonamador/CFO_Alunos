@@ -29,7 +29,7 @@ export default async function WeeklyPlanningPage() {
     : { data: null };
   if (!program || program.status !== "publicado")
     return <p>Publique o programa de estágio antes de montar a semana.</p>;
-  const [sites, templates] = await Promise.all([
+  const [sites, templates, prepared] = await Promise.all([
     db
       .from("internship_sites")
       .select("id,name")
@@ -43,6 +43,7 @@ export default async function WeeklyPlanningPage() {
       .eq("program_id", program.id)
       .eq("active", true)
       .order("code"),
+    db.rpc("internship_prepared_gbm_weeks", { p_program_id: program.id }),
   ]);
   if (sites.error || templates.error)
     return <p>Não foi possível consultar os serviços. Atualize a página.</p>;
@@ -58,6 +59,8 @@ export default async function WeeklyPlanningPage() {
       </p>
       <WeeklyPlanningForm
         initialPeriod="semana"
+        preparedSlots={prepared.data ?? []}
+        preparedLoadFailed={Boolean(prepared.error)}
         program={program}
         sites={sites.data}
         templates={templates.data}

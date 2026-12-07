@@ -100,13 +100,13 @@ export default async function StudentDetailPage({ params, searchParams }: PagePr
   return (
     <div className="space-y-4">
       <div>
-        <Link href="/coordenacao/alunos" className="text-sm text-muted-foreground hover:underline">
+        <Link href="/coordenacao/alunos" className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground hover:text-primary hover:underline">
           ← Alunos
         </Link>
       </div>
 
       {/* Header sticky */}
-      <header className="sticky top-14 z-10 -mx-4 flex items-center gap-4 border-b border-border bg-card px-4 py-4 shadow-card-sm md:top-14 md:mx-0 md:rounded-lg md:border md:px-5 md:py-4">
+      <header className="sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-10 -mx-4 flex items-center gap-4 border-b border-border bg-card px-4 py-4 shadow-card-sm lg:top-0 md:mx-0 md:rounded-lg md:border md:px-5 md:py-4">
         <StudentPhotoUpload
           studentId={student.id}
           photoUrl={photoUrl ?? null}
@@ -118,10 +118,10 @@ export default async function StudentDetailPage({ params, searchParams }: PagePr
           <SectionEyebrow className="mb-0.5">
             Ficha do aluno
           </SectionEyebrow>
-          <h1 className="truncate font-display text-2xl font-bold uppercase tracking-[0.02em] text-foreground">
+          <h1 className="break-words font-display text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
             {student.war_name} — {student.student_number ? String(student.student_number).padStart(2, "0") : "—"}
           </h1>
-          <p className="truncate text-sm text-muted-foreground">{student.full_name}</p>
+          <p className="break-words text-sm text-muted-foreground">{student.full_name}</p>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             {student.pelotao && <Badge variant="gold" dot>{student.pelotao}</Badge>}
             <Badge variant={student.course_status === "matriculado" ? "success" : "warning"} dot>

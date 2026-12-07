@@ -14,7 +14,7 @@ export interface DutyAssignmentView {
   assignmentSource: string;
   manualReason: string | null;
   role: DutyRoleInput;
-  student: RosterStudentInput;
+  student: Pick<RosterStudentInput, "id" | "warName" | "studentNumber">;
   studentLabel: string;
 }
 
@@ -154,10 +154,9 @@ export async function getDutyAssignmentsForDate(
   const [{ data: roles }, { data: students }] = await Promise.all([
     supabase.from("duty_roles").select("id, code, name, sort_order").in("id", roleIds),
     supabase
-      .from("students")
-      .select("id, war_name, student_number, situation")
-      .in("id", studentIds)
-      .eq("course_status", "matriculado"),
+      .from("v_student_class_basic")
+      .select("id, war_name, student_number")
+      .in("id", studentIds),
   ]);
 
   const rolesById = new Map((roles ?? []).map((role: any) => [role.id, role]));
@@ -185,7 +184,6 @@ export async function getDutyAssignmentsForDate(
           id: student.id,
           warName: student.war_name,
           studentNumber: student.student_number,
-          situation: student.situation,
         },
         studentLabel: formatStudentLabel(student),
       };
@@ -213,10 +211,9 @@ export async function getActiveImpedimentViews(
 
   const studentIds = [...new Set(data.map((item: any) => item.student_id))];
   const { data: students } = await supabase
-    .from("students")
+    .from("v_student_class_basic")
     .select("id, war_name, student_number")
-    .in("id", studentIds)
-    .eq("course_status", "matriculado");
+    .in("id", studentIds);
   const studentsById = new Map((students ?? []).map((student: any) => [student.id, student]));
 
   return data.map((item: any) => ({

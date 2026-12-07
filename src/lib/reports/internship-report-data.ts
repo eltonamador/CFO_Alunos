@@ -64,6 +64,13 @@ export type InternshipReportData = {
   program: InternshipProgramReport;
   workload: InternshipWorkloadReportRow[];
   schedule: InternshipScheduleReportRow[];
+  abmLeadership?: InternshipAbmLeadershipRow[];
+};
+export type InternshipAbmLeadershipRow = {
+  id: string; duty_assignment_id: string; student_id: string; student_number: number | null; war_name: string;
+  starts_at: string; ends_at: string; source_function: string; credit_minutes: number; approved_minutes: number | null;
+  performed_minutes: number | null; validation_status: string | null;
+  supervisor_name: string | null; paper_reference: string | null; source_matches: boolean;
 };
 
 function assertNoError(error: { message: string } | null, context: string) {
@@ -99,7 +106,7 @@ export async function loadInternshipReportData(
   assertNoError(programError, "Falha ao carregar o programa de estágio");
   if (!program) throw new Error("Programa de estágio da turma CFO 2026.1 não encontrado.");
 
-  const [workload, schedule] = await Promise.all([
+  const [workload, schedule, abmLeadership] = await Promise.all([
     readAll<InternshipWorkloadReportRow>((from, to) =>
       supabase
         .rpc("internship_coordination_workload", { p_program_id: program.id })
@@ -113,10 +120,14 @@ export async function loadInternshipReportData(
         .order("assignment_id")
         .range(from, to),
     ),
+    readAll<InternshipAbmLeadershipRow>((from, to) => supabase
+      .rpc("internship_cfsd_abm_report", { p_program_id: program.id })
+      .order("id").range(from, to)),
   ]);
   return {
     program,
     workload,
+    abmLeadership,
     schedule: schedule.filter(
       (row) => row.shift_status === "publicado" && row.assignment_status === "prevista",
     ),

@@ -1,9 +1,15 @@
+import { projectedServiceMinutes } from "../domain/planningCredit";
+import { loadPlanningState, ensurePlanningState } from "./planningState";
 import type { createSupabaseServerClient } from "@/lib/supabase/server";
 import { loadPermanenceContext } from "./permanenceContext";
 import { readAll } from "./readAll";
 import { addDays, calendarDay } from "../domain/rotation";
 import { weeklyWindowOverlaps } from "../domain/blackouts";
 import type { WeeklyContext, WeeklySlot } from "../domain/weeklyPlanning";
+import { coordinationApprovedMinutes } from "../domain/coordinationApprovals";
+import { loadModalityCoverage } from "./modalityCoverage";
+import { isCfsdActivity } from "../domain/cfsd";
+import { loadCfsdAbmWorkload } from "./cfsdAbm";
 
 export async function loadWeeklyContext(
   db: ReturnType<typeof createSupabaseServerClient>,
@@ -23,6 +29,7 @@ export async function loadWeeklyContext(
   if (error || !program || program.status !== "publicado")
     throw new Error("Programa indisponível.");
   if (program.timezone !== "America/Belem") throw new Error("Fuso do programa incompatível.");
+  const planningState = await loadPlanningState(db, program.id);
   const first = input.weekStart,
     last = addDays(first, 6);
   if (new Date(`${first}T12:00:00Z`).getUTCDay() !== 1)
@@ -81,6 +88,8 @@ export async function loadWeeklyContext(
     instructionBlocks,
     lifeguardWindows,
     lifeguardPlans,
+    coverageNeeds,
+    abmCurricular,
   ] = await Promise.all([
     readAll((from, to) =>
       db
@@ -158,6 +167,8 @@ export async function loadWeeklyContext(
         .order("code")
         .range(from, to),
     ),
+    loadModalityCoverage(db, program.id),
+    loadCfsdAbmWorkload(db, program.id),
   ]);
   const timedDutyIds = new Set(
     permanence.filter((row) => row.startsAt && row.endsAt).map((row) => row.id),
@@ -180,7 +191,7 @@ export async function loadWeeklyContext(
     const endsAt =
       window?.ends_at ?? new Date(Date.parse(startsAt) + minutes * 60000).toISOString();
     const finalDay = calendarDay(Date.parse(endsAt) - 1000, program.timezone);
-    if (date < program.starts_on || finalDay > program.ends_on) return;
+    if (date < program.starts_on || date > program.ends_on) return;
     const blocked: Record<string, string[]> = {};
     const block = (id: string, message: string) => {
       (blocked[id] ??= []).push(message);
@@ -245,6 +256,8 @@ export async function loadWeeklyContext(
       templateCode,
       siteId: site.id,
       siteName: site.name,
+      siteType: site.site_type,
+      projectedCreditMinutes: projectedServiceMinutes({ activityCode: activity, startsAt, endsAt, asOf: planningState.asOf, beachRule: planningState.beachRule, instructionBlocks }),
       startsAt,
       endsAt,
       blocked,
@@ -255,6 +268,7 @@ export async function loadWeeklyContext(
     for (const template of templates.filter(
       (t) => input.templateCodes.includes(t.code) && t.start_weekdays.includes(dow),
     )) {
+      if (!template.counting_start_time) throw new Error("Padrão de serviço sem horário de início configurado.");
       for (const site of sites.filter((s) => input.siteIds.includes(s.id)))
         add(day, template.code, site, template.counting_start_time, template.journey_minutes);
     }
@@ -280,7 +294,68 @@ export async function loadWeeklyContext(
       beaches.forEach((site) => add(day, "GUARDA-VIDA", site, "10:00:00", 480, window));
     }
   }
+  await ensurePlanningState(db, program.id, planningState.fingerprint);
   return {
+    programId: program.id,
+    planningFingerprint: planningState.fingerprint,
+    modalityLimits: planningState.modalityLimits,
+    coverageNeeds,
+    curricularCredits: abmCurricular.map((row) => ({ studentId: row.student_id,
+      approvedMinutes: row.approved_minutes, reservedMinutes: row.reserved_minutes })),
+    coverageAsOf: new Date().toISOString(),
+    coordinationConfirmedApprovals: history
+      .filter(
+        (row) =>
+          row.assignment_id &&
+          row.student_id &&
+          row.validation_status !== "homologado" &&
+          coordinationApprovedMinutes(row.assignment_id) !== null,
+      )
+      .map((row) => ({
+        studentId: row.student_id!,
+        minutes: coordinationApprovedMinutes(row.assignment_id!)!,
+      })),
+    registeredServices: [
+      ...history
+        .filter(
+          (row) =>
+            row.student_id &&
+            row.assignment_status === "prevista" &&
+            row.shift_status === "publicado" &&
+            Date.parse(row.starts_at) < Date.parse(`${addDays(last, 1)}T00:00:00-03:00`) &&
+            Date.parse(row.ends_at) > Date.parse(`${first}T00:00:00-03:00`),
+        )
+        .map((row) => ({
+          id: row.assignment_id!,
+          studentId: row.student_id!,
+          kind: isCfsdActivity(row.activity_code) ? ("lideranca" as const) : row.activity_code === "guarda_vida" ? ("praia" as const) : ("gbm" as const),
+          label: `${row.site_name} · ${row.activity_name}`,
+          date: row.shift_date,
+          startsAt: row.starts_at,
+          endsAt: row.ends_at,
+        })),
+      ...permanence
+        .filter((row) =>
+          row.startsAt && row.endsAt
+            ? Date.parse(row.startsAt) < Date.parse(`${addDays(last, 1)}T00:00:00-03:00`) &&
+              Date.parse(row.endsAt) > Date.parse(`${first}T00:00:00-03:00`)
+            : row.date >= first && row.date <= last,
+        )
+        .map((row) => ({
+          id: row.id,
+          studentId: row.studentId,
+          kind: "permanencia" as const,
+          label: `Dia ao 1º Ano · ${row.role}`,
+          date: row.date,
+          startsAt: row.startsAt,
+          endsAt: row.endsAt,
+        })),
+    ],
+    instructionCount: instructionBlocks.filter(
+      (row) =>
+        Date.parse(row.starts_at) < Date.parse(`${addDays(last, 1)}T00:00:00-03:00`) &&
+        Date.parse(row.ends_at) > Date.parse(`${first}T00:00:00-03:00`),
+    ).length,
     recordedLifeguardDays,
     cadets,
     duties: permanence,
@@ -295,7 +370,11 @@ export async function loadWeeklyContext(
         activityCode: r.activity_code,
         siteName: r.site_name,
         plannedMinutes: r.planned_minutes,
-        approvedMinutes: r.validation_status === "homologado" ? r.approved_minutes : null,
+        projectedCreditMinutes: projectedServiceMinutes({ activityCode: r.activity_code, startsAt: r.starts_at, endsAt: r.ends_at, asOf: planningState.asOf, beachRule: planningState.beachRule, instructionBlocks, hasException: r.cadet_report_count > 0 }),
+        approvedMinutes:
+          r.validation_status === "homologado"
+            ? r.approved_minutes
+            : coordinationApprovedMinutes(r.assignment_id!),
         active: r.assignment_status === "prevista" && r.shift_status === "publicado",
       })),
     commitments: commitments.map((r) => ({

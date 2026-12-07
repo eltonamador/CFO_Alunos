@@ -10,6 +10,7 @@ import { Select } from "@/components/ui/Select";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { Json } from "@/lib/supabase/types";
 import type { QtsDraftActivity } from "@/modules/qts/domain/qts";
+import { isQtsLesson } from "@/modules/qts/domain/qtsDisplay";
 import type { QtsDatabase } from "@/modules/qts/infrastructure/qtsDatabase";
 
 type Preview = {
@@ -52,7 +53,7 @@ function normalizeRows(rows: QtsDraftActivity[]) {
     activity: row.activity.trim(),
     instructor: row.instructor?.trim() || null,
     workload: row.workload?.trim() || null,
-    uniform: row.uniform?.trim() || null,
+    uniform: null,
     location: row.location?.trim() || null,
   }));
 }
@@ -106,7 +107,12 @@ export function QtsPublicationForm({
   const [progress, setProgress] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
-  const [busy, startTransition] = useTransition();
+  const [publishing, startTransition] = useTransition();
+  const [reading, setReading] = useState(false);
+  const [confirmedStart, setConfirmedStart] = useState("");
+  const [confirmedEnd, setConfirmedEnd] = useState("");
+  const [periodReason, setPeriodReason] = useState("");
+  const busy = publishing || reading;
   const period = useMemo(
     () => ({ start: preview?.periodStart ?? "", end: preview?.periodEnd ?? "" }),
     [preview?.periodEnd, preview?.periodStart],
@@ -125,9 +131,14 @@ export function QtsPublicationForm({
     setError(null);
     setDone(null);
     setProgress("Preparando a leitura…");
+    setReading(true);
     try {
       const { readQtsFile } = await import("@/modules/qts/infrastructure/browserImport");
-      const result = await readQtsFile(source, setProgress);
+      const confirmedPeriod =
+        confirmedStart || confirmedEnd || periodReason
+          ? { start: confirmedStart, end: confirmedEnd, reason: periodReason }
+          : undefined;
+      const result = await readQtsFile(source, setProgress, confirmedPeriod);
       const next = {
         file: result.file,
         periodStart: result.periodStart,
@@ -145,6 +156,7 @@ export function QtsPublicationForm({
       setError(cause instanceof Error ? cause.message : "Não foi possível ler este QTS.");
     } finally {
       setProgress("");
+      setReading(false);
     }
   }
 
@@ -162,6 +174,9 @@ export function QtsPublicationForm({
       if (!response.ok) throw new Error("Não foi possível recuperar o PDF publicado.");
       const blob = await response.blob();
       setSource(new File([blob], document.original_filename, { type: "application/pdf" }));
+      setConfirmedStart("");
+      setConfirmedEnd("");
+      setPeriodReason("");
       setProgress("PDF recuperado. Agora leia e confira a tabela.");
     } catch (cause) {
       setError(
@@ -183,12 +198,14 @@ export function QtsPublicationForm({
     }
     if (
       !values.length ||
+      values.some((row) => !isQtsLesson(row)) ||
       values.some(
-        (row) => !row.date || !row.activity || Boolean(row.startsAt) !== Boolean(row.endsAt),
+        (row) =>
+          !row.date || !row.activity || !row.startsAt || !row.endsAt || row.startsAt >= row.endsAt,
       )
     ) {
       setError(
-        "Revise data, atividade e horários. Uma atividade pode ficar sem horário, mas início e término devem ser informados juntos.",
+        "Revise data, disciplina e horários. Inclua somente aulas e provas, com início anterior ao término.",
       );
       return;
     }
@@ -196,7 +213,7 @@ export function QtsPublicationForm({
       period.end < period.start ||
       values.some((row) => row.date < period.start || row.date > period.end)
     ) {
-      setError("Todas as atividades devem ficar dentro da vigência indicada no PDF.");
+      setError("Todas as atividades devem ficar dentro da vigência conferida para o QTS.");
       return;
     }
     startTransition(() => {
@@ -255,6 +272,9 @@ export function QtsPublicationForm({
           setRows([]);
           setSource(null);
           setReviewed(false);
+          setConfirmedStart("");
+          setConfirmedEnd("");
+          setPeriodReason("");
         } catch (cause) {
           setError(cause instanceof Error ? cause.message : "Não foi possível publicar o QTS.");
         } finally {
@@ -297,7 +317,8 @@ export function QtsPublicationForm({
         <p className="section-eyebrow">Coordenação</p>
         <h2 className="font-display text-lg font-bold">Publicar novo QTS</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          O sistema lê o PDF nativo e exige a conferência da tabela antes da publicação.
+          Confira data, horário, disciplina, instrutor e local antes de publicar. O painel mostra
+          somente aulas e provas.
         </p>
       </div>
       {done && (
@@ -370,10 +391,53 @@ export function QtsPublicationForm({
             type="file"
             accept="application/pdf,.pdf"
             disabled={busy || Boolean(preview)}
-            onChange={(event) => setSource(event.target.files?.[0] ?? null)}
+            onChange={(event) => {
+              setSource(event.target.files?.[0] ?? null);
+              setConfirmedStart("");
+              setConfirmedEnd("");
+              setPeriodReason("");
+            }}
           />
         </label>
       </div>
+      {!preview && (
+        <details className="mt-3 rounded-lg border p-3">
+          <summary className="cursor-pointer text-sm font-medium">
+            Corrigir vigência no cadastro
+          </summary>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Use somente quando a Coordenação confirmar uma divergência no cabeçalho. O PDF original
+            será preservado; a vigência e o motivo ficarão registrados nas atividades. Confira
+            também as datas de cada aula na tabela extraída.
+          </p>
+          <fieldset disabled={busy} className="mt-3 grid gap-3 sm:grid-cols-2">
+            <label className="space-y-1 text-sm font-medium">
+              Início confirmado da vigência
+              <Input
+                type="date"
+                value={confirmedStart}
+                onChange={(e) => setConfirmedStart(e.target.value)}
+              />
+            </label>
+            <label className="space-y-1 text-sm font-medium">
+              Fim confirmado da vigência
+              <Input
+                type="date"
+                value={confirmedEnd}
+                onChange={(e) => setConfirmedEnd(e.target.value)}
+              />
+            </label>
+            <label className="space-y-1 text-sm font-medium sm:col-span-2">
+              Motivo da correção da vigência
+              <Input
+                maxLength={500}
+                value={periodReason}
+                onChange={(e) => setPeriodReason(e.target.value)}
+              />
+            </label>
+          </fieldset>
+        </details>
+      )}
       {selectedAcademicYear?.status === "draft" && (
         <Alert className="mt-3">
           Este QTS aparecerá no painel imediatamente, mas não criará diário, frequência ou carga
@@ -408,10 +472,15 @@ export function QtsPublicationForm({
       )}
       {preview && (
         <div className="mt-5 space-y-4 border-t border-border pt-4">
+          {confirmedStart && (
+            <Alert>
+              Vigência confirmada pela Coordenação. PDF original preservado. Motivo: {periodReason}
+            </Alert>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-muted-foreground">
               {preview.qtsNumber ? `QTS nº ${preview.qtsNumber}` : "QTS"} · {preview.pages}{" "}
-              página(s) · {rows.length} atividade(s)
+              página(s) · {rows.length} aula(s)
             </p>
             <span className="text-sm font-semibold">
               Vigência: {period.start.split("-").reverse().join("/")} a{" "}
@@ -419,25 +488,16 @@ export function QtsPublicationForm({
             </span>
           </div>
           <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full min-w-[1050px] text-left text-xs">
+            <table className="w-full min-w-[780px] text-left text-xs">
               <thead className="bg-muted text-muted-foreground">
                 <tr>
-                  {[
-                    "Data",
-                    "Início",
-                    "Término",
-                    "Atividade",
-                    "CH",
-                    "Instrutor",
-                    "Uniforme",
-                    "Local",
-                    "Pausa",
-                    "",
-                  ].map((label) => (
-                    <th key={label} className="p-2 font-semibold">
-                      {label}
-                    </th>
-                  ))}
+                  {["Data", "Início", "Término", "Disciplina", "Instrutor", "Local", ""].map(
+                    (label) => (
+                      <th key={label} className="p-2 font-semibold">
+                        {label}
+                      </th>
+                    ),
+                  )}
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -447,6 +507,7 @@ export function QtsPublicationForm({
                       <Input
                         className="h-8 min-w-32"
                         type="date"
+                        aria-label={`Data da aula ${row.sequence}`}
                         value={row.date}
                         onChange={(event) => updateRow(row.id, { date: event.target.value })}
                       />
@@ -455,6 +516,7 @@ export function QtsPublicationForm({
                       <Input
                         className="h-8 w-24"
                         type="time"
+                        aria-label={`Início da aula ${row.sequence}`}
                         value={row.startsAt ?? ""}
                         onChange={(event) => updateRow(row.id, { startsAt: event.target.value })}
                       />
@@ -463,6 +525,7 @@ export function QtsPublicationForm({
                       <Input
                         className="h-8 w-24"
                         type="time"
+                        aria-label={`Término da aula ${row.sequence}`}
                         value={row.endsAt ?? ""}
                         onChange={(event) => updateRow(row.id, { endsAt: event.target.value })}
                       />
@@ -470,22 +533,15 @@ export function QtsPublicationForm({
                     <td className="p-1">
                       <Input
                         className="h-8 min-w-44"
+                        aria-label={`Disciplina da aula ${row.sequence}`}
                         value={row.activity}
                         onChange={(event) => updateRow(row.id, { activity: event.target.value })}
                       />
                     </td>
                     <td className="p-1">
                       <Input
-                        className="h-8 w-20"
-                        value={row.workload ?? ""}
-                        onChange={(event) =>
-                          updateRow(row.id, { workload: event.target.value || null })
-                        }
-                      />
-                    </td>
-                    <td className="p-1">
-                      <Input
                         className="h-8 min-w-32"
+                        aria-label={`Instrutor da aula ${row.sequence}`}
                         value={row.instructor ?? ""}
                         onChange={(event) =>
                           updateRow(row.id, { instructor: event.target.value || null })
@@ -494,28 +550,12 @@ export function QtsPublicationForm({
                     </td>
                     <td className="p-1">
                       <Input
-                        className="h-8 min-w-28"
-                        value={row.uniform ?? ""}
-                        onChange={(event) =>
-                          updateRow(row.id, { uniform: event.target.value || null })
-                        }
-                      />
-                    </td>
-                    <td className="p-1">
-                      <Input
                         className="h-8 min-w-24"
+                        aria-label={`Local da aula ${row.sequence}`}
                         value={row.location ?? ""}
                         onChange={(event) =>
                           updateRow(row.id, { location: event.target.value || null })
                         }
-                      />
-                    </td>
-                    <td className="p-1 text-center">
-                      <input
-                        aria-label={`Marcar ${row.activity || "atividade"} como pausa`}
-                        type="checkbox"
-                        checked={row.isBreak}
-                        onChange={(event) => updateRow(row.id, { isBreak: event.target.checked })}
                       />
                     </td>
                     <td className="p-1">
@@ -523,7 +563,7 @@ export function QtsPublicationForm({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        aria-label="Remover atividade"
+                        aria-label="Remover aula"
                         onClick={() => {
                           setRows((current) => current.filter((item) => item.id !== row.id));
                           setReviewed(false);
@@ -546,7 +586,7 @@ export function QtsPublicationForm({
               setReviewed(false);
             }}
           >
-            <Plus className="h-4 w-4" aria-hidden /> Adicionar atividade
+            <Plus className="h-4 w-4" aria-hidden /> Adicionar aula
           </Button>
           <label className="flex items-start gap-2 rounded-lg border border-amber-400 bg-amber-50 p-3 text-sm text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
             <input
@@ -555,9 +595,9 @@ export function QtsPublicationForm({
               onChange={(event) => setReviewed(event.target.checked)}
             />
             <span>
-              Conferi horários, atividades, uniforme, local e responsável com o PDF original.
-              Atividades sem horário ficam pendentes de complementação; uma correção exige nova
-              versão do QTS.
+              Conferi datas, horários, disciplinas, instrutores e locais com o PDF original. Uma
+              correção exige nova versão do QTS. Quando informada, a vigência corrigida foi
+              confirmada pela Coordenação e o PDF original permanece preservado.
             </span>
           </label>
           <div className="flex flex-wrap gap-2">

@@ -1,4 +1,5 @@
 import { normalizeScheduleText, parseScheduleText, type ScheduleCadetIdentity } from "./parser";
+import { hasOfficerRosterHeading, parseOfficerRosterItems } from "./officerRoster";
 
 export interface ImportStudent extends ScheduleCadetIdentity {
   classId: string;
@@ -40,9 +41,13 @@ function tokenDate(text: string) {
     : "";
 }
 
-export function emptyImportRow(defaultDutyFunction: string, date = ""): ImportRow {
+export function emptyImportRow(
+  defaultDutyFunction: string,
+  date = "",
+  kind: ImportRow["kind"] = "cadet",
+): ImportRow {
   return {
-    kind: "cadet",
+    kind,
     person: "",
     studentId: "",
     profileId: "",
@@ -53,6 +58,53 @@ export function emptyImportRow(defaultDutyFunction: string, date = ""): ImportRo
     endsAt: "",
     sourceLine: "Linha adicionada na conferência",
   };
+}
+
+/** Usa a mesma geometria para texto nativo e palavras reconhecidas pelo OCR. */
+export function previewScheduleRows(
+  tokens: ImportToken[],
+  students: ImportStudent[],
+  officers: ImportOfficer[],
+  fallbackFunction: string,
+  kind: ImportRow["kind"] | "auto" = "auto",
+): ImportRow[] {
+  const pages = [...new Set(tokens.map((token) => token.page))].map((page) =>
+    tokens
+      .filter((token) => token.page === page)
+      .map((token) => ({
+        text: token.text,
+        x: token.x * 1000,
+        y: (1 - token.y - token.height) * 1000,
+        width: token.width * 1000,
+        height: token.height * 1000,
+      })),
+  );
+  if (kind === "officer" || (kind === "auto" && pages.some(hasOfficerRosterHeading))) {
+    return pages
+      .flatMap((items) =>
+        parseOfficerRosterItems(
+          items,
+          1000,
+          officers.map((officer) => ({
+            serviceAlias: officer.person,
+            profileId: officer.profileId,
+          })),
+        ),
+      )
+      .map((entry) => ({
+        kind: "officer",
+        person: entry.display_name,
+        studentId: "",
+        profileId: entry.profile_id ?? "",
+        date: entry.duty_date,
+        dutyFunction: entry.duty_function,
+        shift: entry.shift,
+        startsAt: entry.starts_at,
+        endsAt: entry.ends_at,
+        sourceLine: entry.source_line,
+      }));
+  }
+  return previewCadetTable(tokens, students, fallbackFunction);
 }
 
 function matchStudent(text: string, students: ImportStudent[]) {

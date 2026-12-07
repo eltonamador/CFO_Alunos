@@ -9,6 +9,7 @@ import {
   evaluationServiceCode,
   evaluationTechnicalCriteria,
   evaluationTechnicalTitle,
+  needsEvaluationExplanation,
 } from "../domain/evaluation";
 import { saveEvaluation } from "./evaluationActions";
 import {
@@ -34,9 +35,15 @@ export function EvaluationForm({
   demoSave?: (form: FormData) => Promise<{ error?: string; success?: boolean }>;
 }) {
   const formId = useId();
+  const [formVersion, setFormVersion] = useState<2 | 3>(3);
+  const answers = evaluationAnswers.filter(
+    (answer) => formVersion === 3 || answer.value !== "insuficiente",
+  );
   const [ratings, setRatings] = useState<Record<string, string>>({});
   const [technicalRatings, setTechnicalRatings] = useState<Record<string, string>>({});
-  const [evaluatorFunction, setEvaluatorFunction] = useState(mode === "papel" ? "nao_informado" : "");
+  const [evaluatorFunction, setEvaluatorFunction] = useState(
+    mode === "papel" ? "nao_informado" : "",
+  );
   const [feedbackGiven, setFeedbackGiven] = useState(mode === "papel" ? "nao_informado" : "");
   const [incident, setIncident] = useState(false);
   const [message, setMessage] = useState("");
@@ -44,12 +51,20 @@ export function EvaluationForm({
   const [delivery, setDelivery] = useState<EvaluationWhatsAppDeliveryData | null>(null);
   const [pending, start] = useTransition();
   const router = useRouter();
-  const reinforcement = [...Object.values(ratings), ...Object.values(technicalRatings)].includes("reforco");
+  const reinforcement = [...Object.values(ratings), ...Object.values(technicalRatings)].some(
+    needsEvaluationExplanation,
+  );
   const serviceCode = evaluationServiceCode(activityName);
   const technicalCriteria = evaluationTechnicalCriteria[serviceCode];
-  const critical = incident || ratings.seguranca === "reforco" || ratings.postura === "reforco"
-    || technicalRatings.usb_abordagem === "reforco" || technicalRatings.ar_preparo === "reforco"
-    || technicalRatings.praia_prevencao === "reforco";
+  const critical =
+    incident ||
+    [
+      ratings.seguranca,
+      ratings.postura,
+      technicalRatings.usb_abordagem,
+      technicalRatings.ar_preparo,
+      technicalRatings.praia_prevencao,
+    ].some(needsEvaluationExplanation);
   if (done)
     return (
       <div className="space-y-3">
@@ -88,7 +103,29 @@ export function EvaluationForm({
       <input type="hidden" name="token" value={token ?? ""} />
       <input type="hidden" name="assignmentId" value={assignmentId ?? ""} />
       <input type="hidden" name="serviceCode" value={serviceCode} />
+      <input type="hidden" name="formVersion" value={formVersion} />
       <fieldset disabled={disabled || pending} className="space-y-4">
+        {mode === "papel" && (
+          <label className="block space-y-1">
+            <span>Modelo da ficha recebida</span>
+            <select
+              aria-label="Modelo da ficha recebida"
+              value={formVersion}
+              onChange={(event) => {
+                setFormVersion(Number(event.target.value) as 2 | 3);
+                setRatings({});
+                setTechnicalRatings({});
+              }}
+              className={field}
+            >
+              <option value={3}>Atual — inclui Insuficiente e fato observado</option>
+              <option value={2}>Anterior — sem Insuficiente</option>
+            </select>
+            <span className="block text-sm text-muted-foreground">
+              Use o modelo do documento recebido. Não complete informações ausentes por suposição.
+            </span>
+          </label>
+        )}
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="space-y-1">
             <span>Oficial avaliador — posto e nome</span>
@@ -134,7 +171,13 @@ export function EvaluationForm({
           {evaluatorFunction === "outro" && (
             <label className="space-y-1">
               <span>Qual função?</span>
-              <input name="evaluatorFunctionOther" required minLength={3} maxLength={80} className={field} />
+              <input
+                name="evaluatorFunctionOther"
+                required
+                minLength={3}
+                maxLength={80}
+                className={field}
+              />
             </label>
           )}
           {(serviceCode === "usb" || serviceCode === "ar") && (
@@ -151,22 +194,34 @@ export function EvaluationForm({
           </label>
         )}
         <p className="text-sm text-muted-foreground">
-          Avalie apenas o que observou e o que o cadete já foi autorizado a fazer. Chegar no
-          horário atende ao esperado. Use “Não observado” quando faltar oportunidade de avaliar.
+          Avalie apenas o que observou e o que o cadete já foi autorizado a fazer. Chegar no horário
+          atende ao esperado. Use “Não observado” quando faltar oportunidade de avaliar.
         </p>
         <details className="rounded-lg border p-4">
           <summary className="cursor-pointer font-semibold">Atividades acompanhadas</summary>
           <div className="mt-3 space-y-3">
             <label className="block space-y-1">
               <span>Ocorrências acompanhadas</span>
-              <input name="occurrenceCount" type="number" min={0} max={99} defaultValue={0} className={field} />
+              <input
+                name="occurrenceCount"
+                type="number"
+                min={0}
+                max={99}
+                defaultValue={0}
+                className={field}
+              />
             </label>
             <fieldset>
               <legend className="font-medium">Atividades observadas neste plantão</legend>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {evaluationActivities.map((activity) => (
                   <label key={activity.value} className="flex items-center gap-2">
-                    <input type="checkbox" name="activity" value={activity.value} className="h-4 w-4" />
+                    <input
+                      type="checkbox"
+                      name="activity"
+                      value={activity.value}
+                      className="h-4 w-4"
+                    />
                     {activity.label}
                   </label>
                 ))}
@@ -183,7 +238,9 @@ export function EvaluationForm({
             variant="outline"
             onClick={() => {
               setRatings(Object.fromEntries(evaluationCriteria.map((c) => [c.key, "esperado"])));
-              setTechnicalRatings(Object.fromEntries(technicalCriteria.map((c) => [c.key, "esperado"])));
+              setTechnicalRatings(
+                Object.fromEntries(technicalCriteria.map((c) => [c.key, "esperado"])),
+              );
               setEvaluatorFunction("comandante");
               setFeedbackGiven("sim");
             }}
@@ -201,7 +258,10 @@ export function EvaluationForm({
                 <label htmlFor={`${formId}-rating-${criterion.key}`} className="font-semibold">
                   {index + 1}. {criterion.title}
                 </label>
-                <p id={`${formId}-description-${criterion.key}`} className="text-sm text-muted-foreground">
+                <p
+                  id={`${formId}-description-${criterion.key}`}
+                  className="text-sm text-muted-foreground"
+                >
                   {criterion.description}
                 </p>
               </div>
@@ -215,7 +275,7 @@ export function EvaluationForm({
                 className={field}
               >
                 <option value="">Selecione</option>
-                {evaluationAnswers.map((a) => (
+                {answers.map((a) => (
                   <option key={a.value} value={a.value}>
                     {a.label}
                   </option>
@@ -234,12 +294,18 @@ export function EvaluationForm({
             </p>
             <div className="divide-y rounded-lg border px-4">
               {technicalCriteria.map((criterion) => (
-                <div key={criterion.key} className="grid gap-2 py-4 sm:grid-cols-[1fr_220px] sm:items-center">
+                <div
+                  key={criterion.key}
+                  className="grid gap-2 py-4 sm:grid-cols-[1fr_220px] sm:items-center"
+                >
                   <div>
                     <label htmlFor={`${formId}-rating-${criterion.key}`} className="font-semibold">
                       {criterion.title}
                     </label>
-                    <p id={`${formId}-description-${criterion.key}`} className="text-sm text-muted-foreground">
+                    <p
+                      id={`${formId}-description-${criterion.key}`}
+                      className="text-sm text-muted-foreground"
+                    >
                       {criterion.description}
                     </p>
                   </div>
@@ -249,12 +315,19 @@ export function EvaluationForm({
                     name={criterion.key}
                     required
                     value={technicalRatings[criterion.key] ?? ""}
-                    onChange={(event) => setTechnicalRatings({ ...technicalRatings, [criterion.key]: event.target.value })}
+                    onChange={(event) =>
+                      setTechnicalRatings({
+                        ...technicalRatings,
+                        [criterion.key]: event.target.value,
+                      })
+                    }
                     className={field}
                   >
                     <option value="">Selecione</option>
-                    {evaluationAnswers.map((answer) => (
-                      <option key={answer.value} value={answer.value}>{answer.label}</option>
+                    {answers.map((answer) => (
+                      <option key={answer.value} value={answer.value}>
+                        {answer.label}
+                      </option>
                     ))}
                   </select>
                 </div>
@@ -266,9 +339,25 @@ export function EvaluationForm({
           <span>Ponto positivo observado (opcional)</span>
           <textarea name="positiveNote" maxLength={1000} rows={2} className={field} />
         </label>
+        {formVersion === 3 && (
+          <label className="block space-y-1">
+            <span>
+              Fato observado{reinforcement ? " — obrigatório para R ou I" : " — opcional"}
+            </span>
+            <textarea
+              name="observedFact"
+              required={reinforcement}
+              minLength={reinforcement ? 5 : undefined}
+              maxLength={1000}
+              rows={3}
+              className={field}
+              placeholder="Identifique o critério e descreva objetivamente o que ocorreu, sem dados de pacientes ou vítimas."
+            />
+          </label>
+        )}
         <label className="block space-y-1">
           <span>
-            Pontos a desenvolver e orientação para o próximo plantão{reinforcement ? " — obrigatório" : " — opcional"}
+            Orientação ou providência adotada{reinforcement ? " — obrigatório" : " — opcional"}
           </span>
           <textarea
             name="guidance"
@@ -277,7 +366,11 @@ export function EvaluationForm({
             maxLength={1000}
             rows={3}
             className={field}
-            placeholder="Se houver necessidade de reforço, descreva o fato observado e o que deve melhorar."
+            placeholder={
+              formVersion === 3
+                ? "Para R ou I, registre a orientação dada ou a providência adotada."
+                : "Transcreva o fato e a orientação que constam na ficha recebida."
+            }
           />
         </label>
         <label className="flex items-start gap-2">
@@ -314,8 +407,8 @@ export function EvaluationForm({
               imediatamente pelos canais de serviço, mesmo antes da revisão desta ficha.
             </p>
             <label className="flex items-start gap-2">
-              <input type="checkbox" name="coordinationNotified" className="mt-1 h-4 w-4" />
-              A Coordenação já foi comunicada.
+              <input type="checkbox" name="coordinationNotified" className="mt-1 h-4 w-4" />A
+              Coordenação já foi comunicada.
             </label>
           </div>
         )}

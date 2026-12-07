@@ -24,6 +24,7 @@ export async function GET(request: NextRequest) {
   try {
     const db = createSupabaseServerClient();
     const data = await loadInternshipReportData(db);
+    data.abmLeadership = data.abmLeadership?.filter((row) => row.student_id === parsed.data.cadete);
     data.workload = data.workload.filter((r) => r.student_id === parsed.data.cadete);
     if (!data.workload.length)
       return NextResponse.json(

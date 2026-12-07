@@ -3,7 +3,7 @@ import { PDFDocument } from "pdf-lib";
 import { describe, expect, it } from "vitest";
 import { buildInternshipWorkbook } from "./builders";
 import { buildInternshipPDF } from "./pdf-builders";
-import type { InternshipScheduleReportRow } from "./internship-report-data";
+import type { InternshipScheduleReportRow, InternshipAbmLeadershipRow } from "./internship-report-data";
 import {
   formatReportDateTime,
   internshipSourceLabel,
@@ -72,7 +72,7 @@ const schedule = [
   },
 ];
 
-function fakeSupabase(reportSchedule: InternshipScheduleReportRow[] = schedule) {
+function fakeSupabase(reportSchedule: InternshipScheduleReportRow[] = schedule, abm: InternshipAbmLeadershipRow[] = []) {
   return {
     from(table: string) {
       const data =
@@ -85,7 +85,8 @@ function fakeSupabase(reportSchedule: InternshipScheduleReportRow[] = schedule) 
       return chain;
     },
     rpc(name: string) {
-      const data = name === "internship_coordination_workload" ? workload : reportSchedule;
+      const data = name === "internship_cfsd_abm_report" ? abm :
+        name === "internship_coordination_workload" ? workload : reportSchedule;
       const chain = {
         order: () => chain,
         range: async (from: number, to: number) => ({
@@ -99,6 +100,49 @@ function fakeSupabase(reportSchedule: InternshipScheduleReportRow[] = schedule) 
 }
 
 describe("relatório do estágio", () => {
+  it("alinha os cabeçalhos do resumo e da agenda aos dados sem deslocar horas ou fórmulas", async () => {
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(await buildInternshipWorkbook(fakeSupabase() as never));
+    const summary = workbook.getWorksheet("Resumo de Carga")!;
+    expect([summary.getCell("A6").value, summary.getCell("B6").value, summary.getCell("E6").value,
+      summary.getCell("N6").value, summary.getCell("O6").value]).toEqual([
+      "Nº", "Cadete", "Homologada", "Situação", null,
+    ]);
+    expect(summary.getCell("A7").value).toBe(workload[0]!.student_number);
+    expect(summary.getCell("B7").value).toBe(workload[0]!.war_name);
+    // ExcelJS reloads cells formatted as elapsed time as Date values.
+    const minutes = (value: ExcelJS.CellValue) => Math.round(value instanceof Date
+      ? (value.getTime() - Date.UTC(1899, 11, 30)) / 60_000 : Number(value) * 1440);
+    expect(minutes(summary.getCell("E7").value)).toBe(workload[0]!.validated_minutes);
+    expect(summary.getCell("H7").formula).toBe("MAX(0,F7-E7)");
+    expect(minutes(summary.getCell("H7").result)).toBe(workload[0]!.missing_required_minutes);
+    const agenda = workbook.getWorksheet("Agenda Detalhada")!;
+    expect([agenda.getCell("A1").value, agenda.getCell("C1").value, agenda.getCell("M1").value,
+      agenda.getCell("Q1").value, agenda.getCell("R1").value]).toEqual([
+      "Data", "Modalidade", "Homologada", "Contagem da carga", null,
+    ]);
+    expect(agenda.getCell("C2").value).toBe(schedule[0]!.activity_name);
+    expect(minutes(agenda.getCell("M2").value)).toBe(schedule[0]!.approved_minutes);
+  });
+  it("mostra o vínculo ABM em seção curricular própria sem acrescentá-lo à agenda operacional", async () => {
+    const abm: InternshipAbmLeadershipRow = {
+      id: "credit", duty_assignment_id: "original-abm", student_id: workload[0]!.student_id,
+      student_number: 1, war_name: "CADETE FICTÍCIO", starts_at: "2026-10-26T09:00:00Z", ends_at: "2026-10-27T09:00:00Z",
+      source_function: "Cadete de Dia ao 1º Ano", credit_minutes: 720, approved_minutes: 720, performed_minutes: 1440,
+      validation_status: "homologado", supervisor_name: "Cap. Fictício", paper_reference: "Atesto fictício",
+      source_matches: true,
+    };
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(await buildInternshipWorkbook(fakeSupabase(schedule, [abm]) as never));
+    expect(workbook.worksheets.map((sheet) => sheet.name)).toEqual(["Resumo de Carga", "Agenda Detalhada", "Liderança CFSD - ABM"]);
+    expect(workbook.getWorksheet("Agenda Detalhada")?.rowCount).toBe(schedule.length + 1);
+    const sheet = workbook.getWorksheet("Liderança CFSD - ABM")!;
+    expect(sheet.getCell("F2").value).toBe(12);
+    expect(sheet.getCell("G2").value).toBe(12);
+    expect(sheet.getCell("J2").value).toBe("original-abm");
+    const pdf = await PDFDocument.load(Uint8Array.from(await buildInternshipPDF(fakeSupabase(schedule, [abm]) as never)));
+    expect(pdf.getPageCount()).toBeGreaterThanOrEqual(3);
+  });
   it("gera XLSX com resumo, agenda e fórmulas de saldo", async () => {
     const buffer = await buildInternshipWorkbook(fakeSupabase() as never);
     const workbook = new ExcelJS.Workbook();

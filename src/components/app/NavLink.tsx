@@ -4,31 +4,32 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-interface NavLinkProps {
+export interface NavLinkProps {
   href: string;
   label: string;
   /** Rótulo curto usado só na barra inferior, onde o espaço é apertado. */
   shortLabel?: string;
   icon?: React.ReactNode;
-  variant?: "sidebar" | "bottom";
+  variant?: "sidebar" | "bottom" | "menu";
   exact?: boolean;
-  badge?: React.ReactNode;
+  onClick?: () => void;
+  badge?: number;
 }
 
-function isActive(pathname: string, href: string, exact?: boolean) {
+export function isNavLinkActive(pathname: string, href: string, exact?: boolean) {
   if (exact) return pathname === href;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function NavBadge({ count }: { count: number }) {
+function UnreadDot({ count }: { count: number }) {
   if (count <= 0) return null;
   const label = count > 9 ? "9+" : String(count);
   return (
     <span
       aria-label={`${count} não lido${count > 1 ? "s" : ""}`}
       className={cn(
-        "absolute flex items-center justify-center rounded-full bg-red-500 font-sans font-bold leading-none text-white",
+        "absolute flex items-center justify-center rounded-full bg-brand-red-700 font-sans font-bold leading-none text-white",
         count > 9
           ? "right-[-6px] top-[-4px] h-4 min-w-[1rem] px-1 text-[9px]"
           : "right-[-5px] top-[-4px] h-4 w-4 text-[9px]",
@@ -39,30 +40,37 @@ export function NavBadge({ count }: { count: number }) {
   );
 }
 
-export function NavLink({ href, label, shortLabel, icon, variant = "sidebar", exact, badge }: NavLinkProps) {
+export function NavLink({
+  href,
+  label,
+  shortLabel,
+  icon,
+  variant = "sidebar",
+  exact,
+  badge = 0,
+  onClick,
+}: NavLinkProps) {
   const pathname = usePathname();
-  const active = isActive(pathname, href, exact);
+  const active = isNavLinkActive(pathname, href, exact);
 
   if (variant === "bottom") {
     return (
       <Link
         href={href}
         aria-current={active ? "page" : undefined}
-        aria-label={label}
+        aria-label={badge > 0 ? `${label}, ${badge} avisos` : label}
         className={cn(
-          "relative flex h-full min-w-0 flex-col items-center justify-center gap-0.5 px-1.5 text-[10px] font-semibold uppercase tracking-[0.02em] transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          "relative flex h-full min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 text-xs font-semibold transition-colors",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
           active
             ? "text-primary"
-            : "text-foreground/70 hover:bg-secondary hover:text-foreground",
+            : "text-muted-foreground hover:bg-secondary hover:text-foreground",
         )}
       >
-        {active && (
-          <span aria-hidden className="absolute top-0 h-[3px] w-10 rounded-b-full bg-primary" />
-        )}
+        {active && <span aria-hidden className="absolute inset-x-4 top-0 h-0.5 bg-primary" />}
         <span className="relative">
           {icon}
-          {badge}
+          <UnreadDot count={badge} />
         </span>
         <span className="w-full truncate text-center">{shortLabel ?? label}</span>
       </Link>
@@ -73,18 +81,29 @@ export function NavLink({ href, label, shortLabel, icon, variant = "sidebar", ex
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
+      onClick={onClick}
       className={cn(
-        "group flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-semibold transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#16140f]",
-        active
-          ? "bg-[#8b1a1f] text-white shadow-[0_1px_2px_rgba(0,0,0,0.4)]"
-          : "text-white/85 hover:bg-white/10 hover:text-white",
+        "group relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+        variant === "menu"
+          ? active
+            ? "bg-primary/10 font-semibold text-primary"
+            : "text-foreground hover:bg-secondary"
+          : active
+            ? "bg-white/10 font-semibold text-white"
+            : "text-white/80 hover:bg-white/10 hover:text-white",
+        variant === "sidebar" && "focus-visible:outline-white",
       )}
     >
+      {active && variant === "sidebar" && (
+        <span
+          aria-hidden
+          className="absolute inset-y-3 left-0 w-[3px] rounded-r bg-[var(--academy-gold)]"
+        />
+      )}
       {icon && (
-        <span className={cn("relative transition-transform", active ? "text-white" : "text-white/70 group-hover:text-white")}>
+        <span className="relative shrink-0">
           {icon}
-          {badge}
+          <UnreadDot count={badge} />
         </span>
       )}
       <span>{label}</span>

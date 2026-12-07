@@ -42,7 +42,7 @@ export function Tabs({ items, param = "tab", defaultValue }: TabsProps) {
             aria-selected={isActive}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "relative whitespace-nowrap px-3 py-3 font-display text-sm font-semibold uppercase tracking-[0.06em] transition-colors",
+              "relative inline-flex min-h-11 items-center whitespace-nowrap px-3 py-2 text-sm font-semibold transition-colors",
               "after:absolute after:inset-x-2 after:-bottom-px after:h-[3px] after:rounded-t-sm after:transition-colors",
               isActive
                 ? "text-primary after:bg-primary"

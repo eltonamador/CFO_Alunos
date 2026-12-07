@@ -19,8 +19,12 @@ const candidates: RotationCandidate[] = Array.from({ length: 6 }, (_, i) => ({
   id: `cadet-${i}`,
   war_name: `Cadete ${i}`,
   student_number: i + 1,
-  permanenceMinutes: 0, unknownDutyDays: 0, serviceDays: 0, combinedMinutes: 0,
-  sameActivityShifts: 0, sameSiteShifts: 0,
+  permanenceMinutes: 0,
+  unknownDutyDays: 0,
+  serviceDays: 0,
+  combinedMinutes: 0,
+  sameActivityShifts: 0,
+  sameSiteShifts: 0,
   approvedMinutes: 0,
   reservedMinutes: i * 480,
   committedMinutes: i * 480,
@@ -28,9 +32,15 @@ const candidates: RotationCandidate[] = Array.from({ length: 6 }, (_, i) => ({
   restBeforeMinutes: null,
   restAfterMinutes: null,
   lastServiceEndsAt: null,
-  weekendCount: 0, weekendMinutes: 0, weekdayMinutes: 0, projectedWeekendCount: 1,
-  projectedWeekendStreak: 1, isWeekendService: true, minimumRestOccurrences: 0,
-  projectedMinimumRestMaximum: 0, minimumRestLimitExceeded: false,
+  weekendCount: 0,
+  weekendMinutes: 0,
+  weekdayMinutes: 0,
+  projectedWeekendCount: 1,
+  projectedWeekendStreak: 1,
+  isWeekendService: true,
+  minimumRestOccurrences: 0,
+  projectedMinimumRestMaximum: 0,
+  minimumRestLimitExceeded: false,
   reasons: i === 5 ? ["Impedimento operacional ativo"] : [],
 }));
 const sites = Array.from({ length: 5 }, (_, i) => ({
@@ -48,6 +58,25 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 describe("planejamento com rodízio", () => {
+  it("troca dois postos ocupados sem limpar seleções nem liberar um cadete bloqueado", async () => {
+    vi.mocked(suggestInternshipRotation).mockResolvedValue({ candidates });
+    setup();
+    fireEvent.click(screen.getByRole("button", { name: "Consultar sugestões de rodízio" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Preencher cinco postos com sugestões" }),
+    );
+    fireEvent.change(screen.getByLabelText("Praia 1", { selector: "select" }), {
+      target: { value: "cadet-1" },
+    });
+    expect(screen.getByLabelText("Praia 1", { selector: "select" })).toHaveValue("cadet-1");
+    expect(screen.getByLabelText("Praia 2", { selector: "select" })).toHaveValue("cadet-0");
+    expect(screen.getByLabelText("Praia 3", { selector: "select" })).toHaveValue("cadet-2");
+    expect(screen.getByRole("status")).toHaveTextContent("Troca entre os postos");
+    fireEvent.change(screen.getByLabelText("Praia 1", { selector: "select" }), {
+      target: { value: "cadet-5" },
+    });
+    expect(screen.getByLabelText("Praia 1", { selector: "select" })).toHaveValue("cadet-1");
+  });
   it("preenche cinco postos distintos e permite trocar manualmente", async () => {
     vi.mocked(suggestInternshipRotation).mockResolvedValue({ candidates });
     setup();

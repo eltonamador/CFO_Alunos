@@ -11,7 +11,6 @@ import {
   ExternalLink,
   MapPin,
   RefreshCw,
-  Shirt,
   UserRound,
 } from "lucide-react";
 import { Alert } from "@/components/ui/Alert";
@@ -32,6 +31,7 @@ import {
 } from "@/modules/qts/domain/qts";
 import { readOfflineQts, saveOfflineQts } from "@/modules/qts/infrastructure/offlineStorage";
 import { cn } from "@/lib/utils";
+import { isQtsLesson, qtsDisciplineLabel } from "@/modules/qts/domain/qtsDisplay";
 
 type View = "day" | "week";
 
@@ -64,12 +64,11 @@ function OriginalPdfLinks({ snapshot, date }: { snapshot: QtsSnapshot; date: str
 }
 
 function ActivityCard({ activity, now }: { activity: QtsActivity; now: Date }) {
-  const current = !activity.isBreak && isQtsActivityNow(activity, now);
+  const current = isQtsActivityNow(activity, now);
   return (
     <article
       className={cn(
         "relative rounded-xl border bg-card p-4 shadow-card-sm",
-        activity.isBreak && "border-border bg-muted/35",
         current && "border-primary bg-primary/5 ring-1 ring-primary/30",
       )}
     >
@@ -78,36 +77,24 @@ function ActivityCard({ activity, now }: { activity: QtsActivity; now: Date }) {
           <Clock3 className="h-4 w-4 text-primary" aria-hidden />
           {qtsTime(activity.startsAt)}–{qtsTime(activity.endsAt)}
         </div>
-        {current && <Badge variant="success" dot>Agora</Badge>}
-        {activity.isBreak && <Badge variant="outline">Pausa</Badge>}
-        {activity.workload && <Badge variant="info">CH {activity.workload}</Badge>}
-      </div>
-      <h3 className={cn("mt-2 font-display text-lg font-bold", activity.isBreak && "text-muted-foreground")}>
-        {activity.activity}
-      </h3>
-      <div className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
-        {activity.uniform && (
-          <div className="rounded-md bg-brand-gold-100 px-2.5 py-2 font-semibold text-brand-gold-700 dark:bg-brand-gold-700/20 dark:text-brand-gold-300">
-            <span className="flex items-center gap-1 text-xs uppercase tracking-wide opacity-75">
-              <Shirt className="h-3.5 w-3.5" aria-hidden /> Uniforme
-            </span>
-            <span className="mt-0.5 block">{activity.uniform}</span>
-          </div>
+        {current && (
+          <Badge variant="success" dot>
+            Agora
+          </Badge>
         )}
+      </div>
+      <h3 title={activity.activity} className="mt-2 font-display text-lg font-bold">
+        {qtsDisciplineLabel(activity.activity)}
+      </h3>
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
         {activity.location && (
-          <div className="rounded-md bg-muted px-2.5 py-2">
-            <span className="flex items-center gap-1 text-xs uppercase tracking-wide text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5" aria-hidden /> Local
-            </span>
-            <span className="mt-0.5 block font-medium">{activity.location}</span>
+          <div className="flex items-center gap-1" aria-label={`Local: ${activity.location}`}>
+            <MapPin className="h-3.5 w-3.5" aria-hidden /> {activity.location}
           </div>
         )}
         {activity.instructor && (
-          <div className="rounded-md bg-muted px-2.5 py-2">
-            <span className="flex items-center gap-1 text-xs uppercase tracking-wide text-muted-foreground">
-              <UserRound className="h-3.5 w-3.5" aria-hidden /> Responsável
-            </span>
-            <span className="mt-0.5 block font-medium">{activity.instructor}</span>
+          <div className="flex items-center gap-1" aria-label={`Instrutor: ${activity.instructor}`}>
+            <UserRound className="h-3.5 w-3.5" aria-hidden /> {activity.instructor}
           </div>
         )}
       </div>
@@ -120,13 +107,19 @@ function EmptyDay({ snapshot, date }: { snapshot: QtsSnapshot; date: string }) {
   return (
     <Card className="p-6 text-center text-sm text-muted-foreground">
       {document
-        ? "Dia de descanso ou sem atividades programadas neste QTS."
+        ? "Sem aulas programadas neste QTS para este dia."
         : "Não há QTS publicado para este dia."}
     </Card>
   );
 }
 
-export function QtsViewer({ initial, initialDate }: { initial: QtsSnapshot; initialDate?: string }) {
+export function QtsViewer({
+  initial,
+  initialDate,
+}: {
+  initial: QtsSnapshot;
+  initialDate?: string;
+}) {
   const today = macapaDate();
   const [view, setView] = useState<View>("day");
   const [anchor, setAnchor] = useState(initialDate ?? today);
@@ -151,7 +144,9 @@ export function QtsViewer({ initial, initialDate }: { initial: QtsSnapshot; init
     setBusy(true);
     setMessage(null);
     try {
-      const response = await fetch(`/api/qts?start=${range.start}&end=${range.end}`, { cache: "no-store" });
+      const response = await fetch(`/api/qts?start=${range.start}&end=${range.end}`, {
+        cache: "no-store",
+      });
       const body = (await response.json()) as QtsSnapshot & { error?: string };
       if (!response.ok) throw new Error(body.error ?? "Não foi possível consultar o QTS.");
       setSnapshot(body);
@@ -197,8 +192,11 @@ export function QtsViewer({ initial, initialDate }: { initial: QtsSnapshot; init
 
   const entriesByDay = (date: string) =>
     snapshot.entries
-      .filter((entry) => entry.date === date)
-      .sort((a, b) => (a.startsAt ?? "99:99").localeCompare(b.startsAt ?? "99:99") || a.sequence - b.sequence);
+      .filter((entry) => entry.date === date && isQtsLesson(entry))
+      .sort(
+        (a, b) =>
+          (a.startsAt ?? "99:99").localeCompare(b.startsAt ?? "99:99") || a.sequence - b.sequence,
+      );
   const choose = (date: string) => setAnchor(date);
   const daily = entriesByDay(anchor);
 
@@ -208,17 +206,31 @@ export function QtsViewer({ initial, initialDate }: { initial: QtsSnapshot; init
         <div>
           <p className="section-eyebrow">Programação acadêmica</p>
           <h1 className="font-display text-2xl font-bold">Quadro de Trabalho Semanal</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Horário oficial de Macapá · atividades conferidas a partir do PDF publicado.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Disciplinas, horários, instrutores e locais · horário de Macapá.
+          </p>
         </div>
-        <Link href="/" className="text-sm font-semibold text-primary hover:underline">Voltar ao painel</Link>
+        <Link href="/" className="text-sm font-semibold text-primary hover:underline">
+          Voltar ao painel
+        </Link>
       </header>
 
       <Card className="p-3 sm:p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="secondary" size="icon" aria-label="Dia anterior" onClick={() => choose(shiftQtsDate(anchor, -1))}>
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label="Dia anterior"
+            onClick={() => choose(shiftQtsDate(anchor, -1))}
+          >
             <ChevronLeft className="h-5 w-5" aria-hidden />
           </Button>
-          <Button variant="secondary" size="icon" aria-label="Próximo dia" onClick={() => choose(shiftQtsDate(anchor, 1))}>
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label="Próximo dia"
+            onClick={() => choose(shiftQtsDate(anchor, 1))}
+          >
             <ChevronRight className="h-5 w-5" aria-hidden />
           </Button>
           <div className="flex flex-wrap gap-1">
@@ -227,7 +239,12 @@ export function QtsViewer({ initial, initialDate }: { initial: QtsSnapshot; init
               ["Hoje", today],
               ["Amanhã", shiftQtsDate(today, 1)],
             ].map(([label, date]) => (
-              <Button key={String(label)} variant={anchor === date ? "default" : "ghost"} size="sm" onClick={() => choose(String(date))}>
+              <Button
+                key={String(label)}
+                variant={anchor === date ? "default" : "ghost"}
+                size="sm"
+                onClick={() => choose(String(date))}
+              >
                 {label}
               </Button>
             ))}
@@ -246,18 +263,50 @@ export function QtsViewer({ initial, initialDate }: { initial: QtsSnapshot; init
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
           <span className="text-sm font-semibold">Visualização</span>
-          <Button size="sm" variant={view === "day" ? "default" : "secondary"} onClick={() => setView("day")}>Dia</Button>
-          <Button size="sm" variant={view === "week" ? "default" : "secondary"} onClick={() => setView("week")}>Semana</Button>
-          <Button className="ml-auto" size="sm" variant="secondary" disabled={busy} onClick={() => void load()}>
+          <Button
+            size="sm"
+            variant={view === "day" ? "default" : "secondary"}
+            onClick={() => setView("day")}
+          >
+            Dia
+          </Button>
+          <Button
+            size="sm"
+            variant={view === "week" ? "default" : "secondary"}
+            onClick={() => setView("week")}
+          >
+            Semana
+          </Button>
+          <Button
+            className="ml-auto"
+            size="sm"
+            variant="secondary"
+            disabled={busy}
+            onClick={() => void load()}
+          >
             <RefreshCw className={cn("h-4 w-4", busy && "animate-spin")} aria-hidden /> Atualizar
           </Button>
         </div>
       </Card>
 
-      {offline && <Alert>Você está sem conexão. O QTS consultado fica disponível neste aparelho por até 7 dias. <a href="/qts-offline.html" className="font-semibold underline">Abrir agenda salva</a>.</Alert>}
+      {offline && (
+        <Alert>
+          Você está sem conexão. O QTS consultado fica disponível neste aparelho por até 7 dias.{" "}
+          <a href="/qts-offline.html" className="font-semibold underline">
+            Abrir agenda salva
+          </a>
+          .
+        </Alert>
+      )}
       {message && <Alert>{message}</Alert>}
       <p className="text-xs text-muted-foreground">
-        Atualizado em {new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Belem" }).format(new Date(snapshot.savedAt))}.
+        Atualizado em{" "}
+        {new Intl.DateTimeFormat("pt-BR", {
+          dateStyle: "short",
+          timeStyle: "short",
+          timeZone: "America/Belem",
+        }).format(new Date(snapshot.savedAt))}
+        .
       </p>
 
       {view === "day" ? (
@@ -265,18 +314,30 @@ export function QtsViewer({ initial, initialDate }: { initial: QtsSnapshot; init
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="section-eyebrow">Agenda do dia</p>
-              <h2 className="font-display text-xl font-bold capitalize">{qtsDateLabel(anchor, true)}</h2>
+              <h2 className="font-display text-xl font-bold capitalize">
+                {qtsDateLabel(anchor, true)}
+              </h2>
             </div>
             <OriginalPdfLinks snapshot={snapshot} date={anchor} />
           </div>
-          {busy ? <Card className="p-6 text-center text-sm text-muted-foreground">Carregando QTS…</Card> : daily.length ? daily.map((activity) => <ActivityCard key={activity.id} activity={activity} now={now} />) : <EmptyDay snapshot={snapshot} date={anchor} />}
+          {busy ? (
+            <Card className="p-6 text-center text-sm text-muted-foreground">Carregando QTS…</Card>
+          ) : daily.length ? (
+            daily.map((activity) => (
+              <ActivityCard key={activity.id} activity={activity} now={now} />
+            ))
+          ) : (
+            <EmptyDay snapshot={snapshot} date={anchor} />
+          )}
         </section>
       ) : (
         <section className="space-y-3" aria-label="Grade semanal do QTS">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="section-eyebrow">Grade semanal</p>
-              <h2 className="font-display text-xl font-bold">{qtsShortDateLabel(range.start)} a {qtsShortDateLabel(range.end)}</h2>
+              <h2 className="font-display text-xl font-bold">
+                {qtsShortDateLabel(range.start)} a {qtsShortDateLabel(range.end)}
+              </h2>
             </div>
             <OriginalPdfLinks snapshot={snapshot} date={anchor} />
           </div>
@@ -284,7 +345,10 @@ export function QtsViewer({ initial, initialDate }: { initial: QtsSnapshot; init
             {dates.map((date) => {
               const activities = entriesByDay(date);
               return (
-                <Card key={date} className={cn("overflow-hidden", date === today && "border-primary")}>
+                <Card
+                  key={date}
+                  className={cn("overflow-hidden", date === today && "border-primary")}
+                >
                   <div className="flex items-center justify-between border-b border-border bg-muted/50 px-4 py-3">
                     <h3 className="font-display font-bold capitalize">{qtsDateLabel(date)}</h3>
                     {date === today && <Badge variant="primary">Hoje</Badge>}
@@ -292,18 +356,32 @@ export function QtsViewer({ initial, initialDate }: { initial: QtsSnapshot; init
                   {activities.length ? (
                     <ul className="divide-y divide-border">
                       {activities.map((activity) => (
-                        <li key={activity.id} className={cn("px-4 py-3", activity.isBreak && "bg-muted/30 text-muted-foreground")}>
+                        <li key={activity.id} className="px-4 py-3">
                           <div className="flex gap-3">
-                            <span className="w-24 shrink-0 font-semibold tabular-nums">{qtsTime(activity.startsAt)}–{qtsTime(activity.endsAt)}</span>
+                            <span className="w-24 shrink-0 font-semibold tabular-nums">
+                              {qtsTime(activity.startsAt)}–{qtsTime(activity.endsAt)}
+                            </span>
                             <div className="min-w-0">
-                              <p className="font-medium">{activity.activity}</p>
-                              <p className="mt-0.5 text-xs text-muted-foreground">{[activity.uniform, activity.location, activity.instructor, activity.workload ? `CH ${activity.workload}` : null].filter(Boolean).join(" · ")}</p>
+                              <p title={activity.activity} className="font-medium">
+                                {qtsDisciplineLabel(activity.activity)}
+                              </p>
+                              <p className="mt-0.5 text-xs text-muted-foreground">
+                                {[activity.instructor, activity.location]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              </p>
                             </div>
                           </div>
                         </li>
                       ))}
                     </ul>
-                  ) : <p className="p-4 text-sm text-muted-foreground">{qtsDocumentForDate(snapshot.documents, date) ? "Descanso ou sem atividades." : "Sem QTS publicado."}</p>}
+                  ) : (
+                    <p className="p-4 text-sm text-muted-foreground">
+                      {qtsDocumentForDate(snapshot.documents, date)
+                        ? "Sem aulas programadas."
+                        : "Sem QTS publicado."}
+                    </p>
+                  )}
                 </Card>
               );
             })}

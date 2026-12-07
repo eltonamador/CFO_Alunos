@@ -72,6 +72,7 @@ const FONT = {
 interface RenderOptions {
   title: string;
   subtitle?: string;
+  tableCaption?: string;
   lgpdWarning?: string;
   institutionalInternshipHeader?: boolean;
   headerUnit?: string;
@@ -284,6 +285,11 @@ function renderTable(
   doc.y = contentTop(opts);
 
   const drawTableHeader = () => {
+    if (opts.tableCaption) {
+      doc.fillColor(COLORS.text).font("Helvetica-Bold").fontSize(9)
+        .text(opts.tableCaption, startX, doc.y, { width: usableW, lineGap: FONT.lineGap });
+      doc.y += 8;
+    }
     const y = doc.y;
     doc.save();
     doc.fillColor(COLORS.primaryDark).rect(startX, y, usableW, headerH).fill();
@@ -1402,7 +1408,7 @@ export async function buildFichaPersonalizadaPDF(
 // 6. Controle do Estágio Supervisionado
 // =====================================================================
 export async function buildInternshipPDF(supabase: SupabaseClient<any, any, any>): Promise<Buffer> {
-  const { program, workload, schedule } = await loadInternshipReportData(supabase);
+  const { program, workload, schedule, abmLeadership = [] } = await loadInternshipReportData(supabase);
   const opts: RenderOptions = {
     title: "Relatório de Estágio Supervisionado",
     subtitle: `${program.name} · ${formatReportDate(program.starts_on)} a ${formatReportDate(program.ends_on)} · carga oficial pela homologação vigente`,
@@ -1490,6 +1496,16 @@ export async function buildInternshipPDF(supabase: SupabaseClient<any, any, any>
     scheduleRows,
     [0.07, 0.09, 0.17, 0.12, 0.13, 0.1, 0.12, 0.12, 0.08],
   );
+  if (abmLeadership.length) {
+    doc.addPage();
+    renderTable(doc, { ...opts, tableCaption: "Liderança no apoio CFSD T5 vinculada ao ABM\nCréditos já incluídos no total curricular; não somar novamente." },
+      ["Nº", "Cadete", "Função na fonte", "Serviço ABM original", "Propostas", "Homologadas", "Atesto"],
+      abmLeadership.map((row) => [row.student_number ?? "", row.war_name, row.source_function,
+        formatReportDateTime(row.starts_at) + "\n" + formatReportDateTime(row.ends_at),
+        formatMinutes(row.credit_minutes), row.approved_minutes === null ? "Aguardando" : formatMinutes(row.approved_minutes),
+        [row.supervisor_name, row.paper_reference, row.source_matches ? "" : "Fonte alterada; conferir"].filter(Boolean).join("\n")]),
+      [0.04, 0.14, 0.18, 0.22, 0.12, 0.12, 0.18]);
+  }
   return overlayReportChrome(await pdfToBuffer(doc), opts);
 }
 

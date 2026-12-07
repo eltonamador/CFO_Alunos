@@ -34,6 +34,20 @@ function document(overrides: Partial<ScheduleDocumentView> = {}): ScheduleDocume
 }
 
 describe("estado do processamento de escalas", () => {
+  it("orienta a conferência de oficiais sem pedir cadetes na escala da Academia", () => {
+    render(
+      <ScheduleProcessingStatus
+        document={document({ schedule_type_name: "Superior/Oficial de Dia · Academia" })}
+      />,
+    );
+    expect(
+      screen.getByText(/leitura dos serviços de oficiais da Academia precisa de conferência/),
+    ).toBeVisible();
+    expect(screen.getByText("Serviços de oficiais")).toBeVisible();
+    expect(screen.queryByText(/Nenhum aluno/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Candidatos")).not.toBeInTheDocument();
+  });
+
   it("mostra o texto extraído quando nenhum aluno foi associado", () => {
     render(<ScheduleProcessingStatus document={document()} />);
     expect(screen.getByText("10/09/2026 CAP SILVA")).toBeVisible();

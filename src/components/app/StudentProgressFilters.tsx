@@ -55,7 +55,7 @@ export function StudentProgressFilters({
   };
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
       <div
         role="tablist"
         aria-label="Filtrar fichas por progresso"
@@ -72,16 +72,16 @@ export function StudentProgressFilters({
               aria-selected={active}
               onClick={() => update("status", f.id === "todos" ? null : f.id)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.04em] transition-colors",
+                "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-sm font-medium transition-colors",
                 active
-                  ? "border-brand-red-200 bg-brand-red-50 text-brand-red-700 dark:border-brand-red-700/40 dark:bg-brand-red-900/30 dark:text-brand-red-100"
+                  ? "border-brand-red-700/40 bg-brand-red-50 text-brand-red-700 dark:border-brand-red-700/40 dark:bg-brand-red-900/30 dark:text-brand-red-100"
                   : "border-border bg-card text-muted-foreground hover:text-foreground",
               )}
             >
               <span>{f.label}</span>
               <span
                 className={cn(
-                  "num-mono inline-flex min-w-[18px] justify-center rounded-full px-1 text-[10px] tabular-nums",
+                  "inline-flex min-w-[18px] justify-center rounded-full px-1 text-[10px] tabular-nums",
                   active
                     ? "bg-brand-red-100 text-brand-red-700 dark:bg-brand-red-700/40 dark:text-brand-red-100"
                     : "bg-muted text-muted-foreground",
@@ -99,7 +99,7 @@ export function StudentProgressFilters({
         <select
           value={sort}
           onChange={(e) => update("sort", e.target.value === "numero" ? null : e.target.value)}
-          className="h-8 rounded-md border border-input bg-card px-2 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring/40"
+          className="h-11 rounded-md border border-input bg-card px-2 text-base font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring/40"
           aria-label="Ordenar lista de alunos"
         >
           {SORTS.map((s) => (

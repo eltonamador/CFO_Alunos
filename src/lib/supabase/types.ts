@@ -3,46 +3,178 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      internship_modality_limits: {
+        Row: {
+          id: string;
+          program_id: string;
+          student_id: string;
+          starts_on: string;
+          ends_on: string | null;
+          blocked_activity_codes: string[];
+          blocked_site_types: string[];
+          priority_activity_codes: string[];
+          active: boolean;
+          reason: string;
+          request_id: string;
+          registered_by: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "internship_modality_limits_student_id_fkey";
+            columns: ["student_id"];
+            isOneToOne: false;
+            referencedRelation: "students";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      internship_officer_rosters: {
+        Row: {
+          id: string;
+          source_reference: string;
+          period_start: string;
+          period_end: string;
+          source_document_id: string | null;
+          published_by: string;
+          published_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      internship_officer_roster_entries: {
+        Row: {
+          roster_id: string;
+          duty_date: string;
+          site_code: string;
+          responsible_name: string;
+          phone: string;
+          is_officer: boolean;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       internship_scale_numbers: {
-        Row: {voided_at:string|null;void_reason:string|null;id:string;program_id:string;service:string;gbm_site_id:string|null;source_roster_id:string|null;period_start:string;period_end:string;sequence_number:number;sequence_year:number;issued_at:string;issued_by:string};
-        Insert: never; Update: never; Relationships: [];
+        Row: {
+          voided_at: string | null;
+          void_reason: string | null;
+          id: string;
+          program_id: string;
+          service: string;
+          gbm_site_id: string | null;
+          source_roster_id: string | null;
+          period_start: string;
+          period_end: string;
+          sequence_number: number;
+          sequence_year: number;
+          issued_at: string;
+          issued_by: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
       };
       internship_scale_revisions: {
-        Row: {id:string;scale_number_id:string;revision:number;rectification:number|null;snapshot:Json;change_summary:string;pdf_base64:string;issued_at:string;issued_by:string};
-        Insert: never; Update: never; Relationships: [];
+        Row: {
+          id: string;
+          scale_number_id: string;
+          revision: number;
+          rectification: number | null;
+          snapshot: Json;
+          change_summary: string;
+          pdf_base64: string;
+          issued_at: string;
+          issued_by: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
       };
 
       internship_schedule_restarts: {
-        Row: { id: string; program_id: string; actor_id: string; reason: string; cancelled_shifts: number; cancelled_assignments: number; revoked_invites: number; created_at: string };
-        Insert: never; Update: never; Relationships: [];
+        Row: {
+          id: string;
+          program_id: string;
+          actor_id: string;
+          reason: string;
+          cancelled_shifts: number;
+          cancelled_assignments: number;
+          revoked_invites: number;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
       };
       internship_evaluations: {
         Row: {
-          id: string; assignment_id: string; version: number; student_id: string; context: Json;
-          source: string; status: string; recipient_name: string; recipient_contact: string;
-          token_hash: string | null; expires_at: string | null; created_by: string; created_at: string;
-          evaluator_name: string | null; evaluator_unit: string | null; ratings: Json | null;
+          id: string;
+          assignment_id: string;
+          version: number;
+          student_id: string;
+          context: Json;
+          source: string;
+          status: string;
+          recipient_name: string;
+          recipient_contact: string;
+          token_hash: string | null;
+          expires_at: string | null;
+          created_by: string;
+          created_at: string;
+          evaluator_name: string | null;
+          evaluator_unit: string | null;
+          ratings: Json | null;
           details: Json;
-          guidance: string | null; incident: boolean | null; incident_note: string | null;
-          paper_reference: string | null; submitted_at: string | null; reviewed_at: string | null;
-          reviewed_by: string | null; review_note: string | null;
-          whatsapp_targets: string[]; whatsapp_sender_phone: string | null;
-          whatsapp_verified_at: string | null; whatsapp_verified_by: string | null;
+          guidance: string | null;
+          incident: boolean | null;
+          incident_note: string | null;
+          paper_reference: string | null;
+          submitted_at: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          review_note: string | null;
+          whatsapp_targets: string[];
+          whatsapp_sender_phone: string | null;
+          whatsapp_verified_at: string | null;
+          whatsapp_verified_by: string | null;
         };
-        Insert: never; Update: never; Relationships: [];
+        Insert: never;
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: "internship_evaluations_assignment_id_fkey";
+            columns: ["assignment_id"];
+            isOneToOne: false;
+            referencedRelation: "internship_assignments";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       internship_evaluation_whatsapp_contacts: {
         Row: {
-          program_id: string; primary_phone: string; secondary_phone: string | null;
-          updated_at: string; updated_by: string | null;
+          program_id: string;
+          primary_phone: string;
+          secondary_phone: string | null;
+          updated_at: string;
+          updated_by: string | null;
         };
         Insert: {
-          program_id: string; primary_phone: string; secondary_phone?: string | null;
-          updated_at?: string; updated_by?: string | null;
+          program_id: string;
+          primary_phone: string;
+          secondary_phone?: string | null;
+          updated_at?: string;
+          updated_by?: string | null;
         };
         Update: {
-          primary_phone?: string; secondary_phone?: string | null;
-          updated_at?: string; updated_by?: string | null;
+          primary_phone?: string;
+          secondary_phone?: string | null;
+          updated_at?: string;
+          updated_by?: string | null;
         };
         Relationships: [];
       };
@@ -2671,10 +2803,39 @@ export type Database = {
         ];
       };
       internship_shift_uniforms: {
-        Row: { id: string; shift_id: string; uniform_code: string; reason: string; updated_by: string; updated_at: string };
-        Insert: { id?: string; shift_id: string; uniform_code: string; reason: string; updated_by: string; updated_at?: string };
-        Update: { id?: string; shift_id?: string; uniform_code?: string; reason?: string; updated_by?: string; updated_at?: string };
-        Relationships: [{ foreignKeyName: "internship_shift_uniforms_shift_id_fkey"; columns: ["shift_id"]; isOneToOne: true; referencedRelation: "internship_shifts"; referencedColumns: ["id"] }];
+        Row: {
+          id: string;
+          shift_id: string;
+          uniform_code: string;
+          reason: string;
+          updated_by: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          shift_id: string;
+          uniform_code: string;
+          reason: string;
+          updated_by: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          shift_id?: string;
+          uniform_code?: string;
+          reason?: string;
+          updated_by?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "internship_shift_uniforms_shift_id_fkey";
+            columns: ["shift_id"];
+            isOneToOne: true;
+            referencedRelation: "internship_shifts";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       internship_site_locations: {
         Row: {
@@ -2716,6 +2877,7 @@ export type Database = {
           active: boolean;
           code: string;
           default_minutes: number;
+          description: string;
           id: string;
           name: string;
           program_id: string;
@@ -2726,6 +2888,7 @@ export type Database = {
           active?: boolean;
           code: string;
           default_minutes: number;
+          description?: string;
           id?: string;
           name: string;
           program_id: string;
@@ -2736,6 +2899,7 @@ export type Database = {
           active?: boolean;
           code?: string;
           default_minutes?: number;
+          description?: string;
           id?: string;
           name?: string;
           program_id?: string;
@@ -2753,9 +2917,19 @@ export type Database = {
         ];
       };
       internship_handovers: {
-        Row: { id: string; outgoing_assignment_id: string; outgoing_shift_id: string;
-          incoming_assignment_id: string; incoming_shift_id: string; original_starts_at: string;
-          original_ends_at: string; handover_at: string; reason: string; created_by: string; created_at: string };
+        Row: {
+          id: string;
+          outgoing_assignment_id: string;
+          outgoing_shift_id: string;
+          incoming_assignment_id: string;
+          incoming_shift_id: string;
+          original_starts_at: string;
+          original_ends_at: string;
+          handover_at: string;
+          reason: string;
+          created_by: string;
+          created_at: string;
+        };
         Insert: never;
         Update: never;
         Relationships: [];
@@ -5556,6 +5730,137 @@ export type Database = {
       };
     };
     Functions: {
+      internship_prepared_gbm_weeks: {
+        Args: { p_program_id: string };
+        Returns: {
+          week_start: string; shift_date: string; site_id: string;
+          template_code: string; student_id: string; complementary: boolean;
+        }[];
+      };
+      internship_set_modality_limit: {
+        Args: { p_program_id: string; p_student_id: string; p_starts_on: string; p_ends_on: string | null;
+          p_blocked_activity_codes: string[]; p_blocked_site_types: string[]; p_priority_activity_codes: string[];
+          p_reason: string; p_request_id: string };
+        Returns: string;
+      };
+      internship_end_modality_limit: { Args: { p_limit_id: string; p_reason: string }; Returns: string };
+      internship_planning_state: { Args: { p_program_id: string }; Returns: Json };
+      internship_publish_week_checked: {
+        Args: { p_program_id: string; p_week_start: string; p_request_id: string; p_lines: Json; p_expected_fingerprint: string };
+        Returns: string[];
+      };
+      internship_cfsd_t5_create_activity: {
+        Args: { p_program_id: string; p_request_id: string; p_title: string; p_location: string;
+          p_starts_on: string; p_ends_on: string; p_document_reference: string; p_supervisor: string };
+        Returns: string;
+      };
+      internship_cfsd_abm_context: { Args: { p_program_id: string }; Returns: Json };
+      internship_cfsd_abm_report: {
+        Args: { p_program_id: string };
+        Returns: { id: string; duty_assignment_id: string; student_id: string; student_number: number | null; war_name: string;
+          starts_at: string; ends_at: string; source_function: string; credit_minutes: number;
+          approved_minutes: number | null; performed_minutes: number | null; validation_status: string | null;
+          supervisor_name: string | null; paper_reference: string | null; source_matches: boolean }[];
+      };
+      internship_cfsd_abm_workload: {
+        Args: { p_program_id: string };
+        Returns: { student_id: string; planned_minutes: number; performed_minutes: number; approved_minutes: number;
+          reserved_minutes: number; assigned_count: number; awaiting_count: number }[];
+      };
+      internship_cfsd_abm_link: {
+        Args: { p_activity_id: string; p_request_id: string; p_duty_assignment_id: string; p_source_function: string;
+          p_expected_source: Json; p_conciliation_reason: string; p_confirmed: boolean };
+        Returns: string;
+      };
+      internship_cfsd_abm_decide: {
+        Args: { p_link_id: string; p_expected_status: string; p_status: string; p_reason: string };
+        Returns: string;
+      };
+      internship_cfsd_abm_homologate: {
+        Args: { p_link_id: string; p_expected_record_id: string | null; p_attendance_status: string;
+          p_actual_starts_at: string | null; p_actual_ends_at: string | null; p_approved_minutes: number;
+          p_supervisor_name: string; p_paper_reference: string; p_decision_reason: string };
+        Returns: string;
+      };
+      internship_cfsd_context: { Args: { p_program_id: string }; Returns: Json };
+      internship_leadership_workload: {
+        Args: { p_program_id: string };
+        Returns: { student_id: string; approved_minutes: number; performed_minutes: number; reserved_minutes: number }[];
+      };
+      internship_cfsd_create_activity: {
+        Args: { p_program_id: string; p_request_id: string; p_title: string; p_location: string;
+          p_starts_on: string; p_ends_on: string; p_document_reference: string; p_supervisor: string };
+        Returns: string;
+      };
+      internship_cfsd_create_turn: {
+        Args: { p_activity_id: string; p_request_id: string; p_starts_at: string; p_ends_at: string;
+          p_mission: string; p_student_ids: string[]; p_source_links?: Json };
+        Returns: string;
+      };
+      internship_cfsd_set_turn_status: {
+        Args: { p_turn_id: string; p_expected_status: string; p_status: string; p_reason: string };
+        Returns: string;
+      };
+      internship_cfsd_homologate: {
+        Args: { p_assignment_id: string; p_expected_record_id: string | null; p_attendance_status: string;
+          p_actual_starts_at: string | null; p_actual_ends_at: string | null; p_approved_minutes: number;
+          p_supervisor_name: string; p_paper_reference: string; p_decision_reason?: string | null };
+        Returns: string;
+      };
+      internship_save_activity_type: {
+        Args: {
+          p_id: string | null;
+          p_program_id: string;
+          p_code: string;
+          p_name: string;
+          p_description: string;
+          p_training_axis: string;
+          p_default_minutes: number;
+          p_requires_operation_plan: boolean;
+          p_active: boolean;
+          p_expected?: Json | null;
+        };
+        Returns: string;
+      };
+      internship_planning_pending_changes: {
+        Args: { p_program_id: string };
+        Returns: { request_id: string; assignment_id: string }[];
+      };
+      internship_score_historical_preview: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
+      internship_score_historical_process: {
+        Args: { p_hash: string };
+        Returns: Json;
+      };
+      internship_score_automation_preview: { Args: Record<PropertyKey, never>; Returns: Json };
+      internship_score_automation_enable: { Args: { p_hash: string }; Returns: Json };
+      internship_score_review_internal: {
+        Args: { p_id: string; p_expected: number; p_decision: string; p_reason: string };
+        Returns: undefined;
+      };
+      internship_score_preview: { Args: Record<PropertyKey, never>; Returns: Json };
+      internship_score_workspace: { Args: Record<PropertyKey, never>; Returns: Json };
+      internship_score_list: { Args: Record<PropertyKey, never>; Returns: Json };
+      internship_score_process: {
+        Args: { p_hash: string; p_applicability: string; p_reason: string };
+        Returns: Json;
+      };
+      internship_score_review: {
+        Args: {
+          p_id: string;
+          p_expected: number;
+          p_decision: string;
+          p_applicability: string;
+          p_effective_from: string | null;
+          p_evidence: string;
+          p_reason: string;
+        };
+        Returns: undefined;
+      };
+      internship_score_recalculate: { Args: { p_id: string; p_reason: string }; Returns: string };
+
       internship_is_coordinator: { Args: never; Returns: boolean };
       internship_request_pair_swap: {
         Args: { p_first_assignment_id: string; p_second_assignment_id: string; p_reason: string };
@@ -5586,29 +5891,109 @@ export type Database = {
         Args: { p_request_id: string; p_approve: boolean; p_note?: string | null };
         Returns: string | null;
       };
+      internship_decide_late_health_change: {
+        Args: { p_request_id: string; p_note: string };
+        Returns: string;
+      };
       internship_diary_moderate: {
         Args: { p_entry_id: string; p_action: string; p_reason?: string | null };
         Returns: undefined;
       };
-      internship_confirm_instruction_standby: {Args:{p_instruction_id:string;p_assignment_id:string;p_expected_context:Json;p_confirmed:boolean};Returns:undefined};
-      internship_review_instruction_conflicts: {Args:{p_program_id:string};Returns:{instruction_id:string;instruction_title:string;assignment_id:string;service_id:string;service_kind:string;site_name:string;war_name:string;starts_at:string;ends_at:string;review_context:Json;standby_confirmed:boolean}[]};
-      internship_reschedule_lifeguard_day: {Args:{p_program_id:string;p_shift_date:string;p_starts_at:string;p_ends_at:string;p_expected_assignments:string[];p_expected_start:string;p_expected_end:string;p_reason:string};Returns:number};
+      internship_confirm_instruction_standby: {
+        Args: {
+          p_instruction_id: string;
+          p_assignment_id: string;
+          p_expected_context: Json;
+          p_confirmed: boolean;
+        };
+        Returns: undefined;
+      };
+      internship_review_instruction_conflicts: {
+        Args: { p_program_id: string };
+        Returns: {
+          instruction_id: string;
+          instruction_title: string;
+          assignment_id: string;
+          service_id: string;
+          service_kind: string;
+          site_name: string;
+          war_name: string;
+          starts_at: string;
+          ends_at: string;
+          review_context: Json;
+          standby_confirmed: boolean;
+        }[];
+      };
+      internship_reschedule_lifeguard_day: {
+        Args: {
+          p_program_id: string;
+          p_shift_date: string;
+          p_starts_at: string;
+          p_ends_at: string;
+          p_expected_assignments: string[];
+          p_expected_start: string;
+          p_expected_end: string;
+          p_reason: string;
+        };
+        Returns: number;
+      };
 
-      internship_save_instruction: { Args: {p_program_id:string;p_title:string;p_starts_at:string;p_ends_at:string;p_source_reference?:string;p_id?:string;p_expected_updated_at?:string;p_active?:boolean}; Returns:string };
-      internship_instruction_conflicts: { Args: {p_program_id:string}; Returns: {instruction_id:string;instruction_title:string;assignment_id:string;service_id:string;service_kind:string;site_name:string;war_name:string;starts_at:string;ends_at:string}[] };
+      internship_save_instruction: {
+        Args: {
+          p_program_id: string;
+          p_title: string;
+          p_starts_at: string;
+          p_ends_at: string;
+          p_source_reference?: string;
+          p_id?: string;
+          p_expected_updated_at?: string;
+          p_active?: boolean;
+        };
+        Returns: string;
+      };
+      internship_instruction_conflicts: {
+        Args: { p_program_id: string };
+        Returns: {
+          instruction_id: string;
+          instruction_title: string;
+          assignment_id: string;
+          service_id: string;
+          service_kind: string;
+          site_name: string;
+          war_name: string;
+          starts_at: string;
+          ends_at: string;
+        }[];
+      };
 
       internship_formalize_published_lifeguard_plan: {
-        Args: { p_program_id: string; p_shift_date: string; p_document_reference: string; p_officer_name: string };
+        Args: {
+          p_program_id: string;
+          p_shift_date: string;
+          p_document_reference: string;
+          p_officer_name: string;
+        };
         Returns: string;
       };
       internship_finalize_lifeguard_draft: {
-        Args: { p_program_id: string; p_shift_date: string; p_document_reference: string; p_officer_name: string };
+        Args: {
+          p_program_id: string;
+          p_shift_date: string;
+          p_document_reference: string;
+          p_officer_name: string;
+        };
         Returns: string;
       };
       internship_schedule_restart_preview: { Args: { p_program_id: string }; Returns: Json };
-      internship_schedule_restart: { Args: { p_program_id: string; p_snapshot: string; p_reason: string }; Returns: string };
-      permanence_dashboard_schedule: {Args: Record<PropertyKey, never>;Returns:Json};
-      duty_replace_assignment: {Args: {p_assignment_id:string;p_student_id:string;p_reason:string}; Returns:string};
+      internship_schedule_restart: {
+        Args: { p_program_id: string; p_snapshot: string; p_reason: string };
+        Returns: string;
+      };
+      permanence_dashboard_schedule: { Args: Record<PropertyKey, never>; Returns: Json };
+      duty_replace_assignment: {
+        Args: { p_assignment_id: string; p_student_id: string; p_reason: string };
+        Returns: string;
+      };
       permanence_planning_context: { Args: { p_program_id: string }; Returns: Json };
       permanence_stage_conflicts: {
         Args: { p_program_id: string };
@@ -5627,23 +6012,139 @@ export type Database = {
           conflict_kind: string;
         }[];
       };
-      permanence_publish: { Args: {p_program_id: string; p_starts_at: string; p_ends_at: string; p_location: string; p_uniform_code: string; p_students: string[]; p_roster_id?: string; p_reason?: string}; Returns: string };
-      permanence_publish_batch: { Args: {p_program_id: string; p_location: string; p_uniform_code: string; p_services: Json}; Returns: number };
-      permanence_cancel: { Args: {p_roster_id:string;p_reason:string}; Returns: undefined };
-      permanence_cancel_batch: { Args: {p_program_id:string;p_roster_ids:string[];p_assignment_ids:string[];p_reason:string}; Returns: number };
+      permanence_publish: {
+        Args: {
+          p_program_id: string;
+          p_starts_at: string;
+          p_ends_at: string;
+          p_location: string;
+          p_uniform_code: string;
+          p_students: string[];
+          p_roster_id?: string;
+          p_reason?: string;
+        };
+        Returns: string;
+      };
+      permanence_publish_batch: {
+        Args: {
+          p_program_id: string;
+          p_location: string;
+          p_uniform_code: string;
+          p_services: Json;
+        };
+        Returns: number;
+      };
+      permanence_cancel: { Args: { p_roster_id: string; p_reason: string }; Returns: undefined };
+      permanence_cancel_batch: {
+        Args: {
+          p_program_id: string;
+          p_roster_ids: string[];
+          p_assignment_ids: string[];
+          p_reason: string;
+        };
+        Returns: number;
+      };
 
       internship_evaluation_assignment: { Args: { p_assignment_id: string }; Returns: Json };
-      internship_create_evaluation_invite: { Args: { p_assignment_id: string; p_recipient_name: string; p_recipient_contact: string }; Returns: Json };
-      internship_create_cadet_evaluation_invite: { Args: { p_assignment_id: string; p_recipient_name: string; p_recipient_contact: string }; Returns: Json };
+      internship_create_evaluation_invite: {
+        Args: { p_assignment_id: string; p_recipient_name: string; p_recipient_contact: string };
+        Returns: Json;
+      };
+      internship_create_cadet_evaluation_invite: {
+        Args: { p_assignment_id: string; p_recipient_name: string; p_recipient_contact: string };
+        Returns: Json;
+      };
       internship_my_evaluation_invites: { Args: Record<PropertyKey, never>; Returns: Json };
+      internship_officer_choices: { Args: { p_program_id: string }; Returns: Json };
       internship_read_evaluation_invite: { Args: { p_token: string }; Returns: Json };
       internship_evaluation_whatsapp_delivery: { Args: { p_token: string }; Returns: Json };
-      internship_submit_evaluation: { Args: { p_token: string; p_evaluator_name: string; p_evaluator_unit: string; p_ratings: Json; p_guidance: string; p_incident: boolean; p_incident_note: string; p_confirmed: boolean }; Returns: string };
-      internship_submit_evaluation_v2: { Args: { p_token: string; p_evaluator_name: string; p_evaluator_unit: string; p_ratings: Json; p_guidance: string; p_incident: boolean; p_incident_note: string; p_confirmed: boolean; p_details: Json }; Returns: string };
-      internship_record_paper_evaluation: { Args: { p_assignment_id: string; p_evaluator_name: string; p_evaluator_unit: string; p_ratings: Json; p_guidance: string; p_incident: boolean; p_incident_note: string; p_paper_reference: string }; Returns: string };
-      internship_record_paper_evaluation_v2: { Args: { p_assignment_id: string; p_evaluator_name: string; p_evaluator_unit: string; p_ratings: Json; p_guidance: string; p_incident: boolean; p_incident_note: string; p_paper_reference: string; p_details: Json }; Returns: string };
-      internship_review_evaluation: { Args: { p_id: string; p_decision: string; p_note: string; p_identity_confirmed: boolean }; Returns: undefined };
-      internship_review_evaluation_with_whatsapp: { Args: { p_id: string; p_decision: string; p_note: string; p_identity_confirmed: boolean; p_whatsapp_sender_phone: string | null }; Returns: undefined };
+      internship_submit_evaluation: {
+        Args: {
+          p_token: string;
+          p_evaluator_name: string;
+          p_evaluator_unit: string;
+          p_ratings: Json;
+          p_guidance: string;
+          p_incident: boolean;
+          p_incident_note: string;
+          p_confirmed: boolean;
+        };
+        Returns: string;
+      };
+      internship_submit_evaluation_v2: {
+        Args: {
+          p_token: string;
+          p_evaluator_name: string;
+          p_evaluator_unit: string;
+          p_ratings: Json;
+          p_guidance: string;
+          p_incident: boolean;
+          p_incident_note: string;
+          p_confirmed: boolean;
+          p_details: Json;
+        };
+        Returns: string;
+      };
+      internship_record_paper_evaluation: {
+        Args: {
+          p_assignment_id: string;
+          p_evaluator_name: string;
+          p_evaluator_unit: string;
+          p_ratings: Json;
+          p_guidance: string;
+          p_incident: boolean;
+          p_incident_note: string;
+          p_paper_reference: string;
+        };
+        Returns: string;
+      };
+      internship_record_paper_evaluation_v2: {
+        Args: {
+          p_assignment_id: string;
+          p_evaluator_name: string;
+          p_evaluator_unit: string;
+          p_ratings: Json;
+          p_guidance: string;
+          p_incident: boolean;
+          p_incident_note: string;
+          p_paper_reference: string;
+          p_details: Json;
+        };
+        Returns: string;
+      };
+      internship_review_evaluation: {
+        Args: { p_id: string; p_decision: string; p_note: string; p_identity_confirmed: boolean };
+        Returns: undefined;
+      };
+      internship_review_evaluation_with_whatsapp: {
+        Args: {
+          p_id: string;
+          p_decision: string;
+          p_note: string;
+          p_identity_confirmed: boolean;
+          p_whatsapp_sender_phone: string | null;
+        };
+        Returns: undefined;
+      };
+      internship_review_and_homologate: {
+        Args: {
+          p_id: string;
+          p_assignment_id: string;
+          p_decision: string;
+          p_note: string;
+          p_identity_confirmed: boolean;
+          p_whatsapp_sender_phone: string | null;
+          p_attendance_status: string;
+          p_actual_starts_at: string | null;
+          p_actual_ends_at: string | null;
+          p_approved_minutes: number;
+          p_supervisor_name: string;
+          p_occurrence_reason: string | null;
+          p_occurrence_justified: boolean | null;
+          p_decision_reason: string | null;
+        };
+        Returns: string;
+      };
       internship_revoke_evaluation_invite: { Args: { p_id: string }; Returns: undefined };
       internship_my_evaluations: { Args: Record<PropertyKey, never>; Returns: Json };
       _storage_student_id: { Args: { object_name: string }; Returns: string };
@@ -5922,6 +6423,61 @@ export type Database = {
         Args: { p_assignment_id: string; p_reason: string };
         Returns: string;
       };
+      internship_dispense_assignment: {
+        Args: { p_assignment_id: string };
+        Returns: string;
+      };
+      internship_cancel_batch: {
+        Args: {
+          p_program_id: string;
+          p_shift_ids: string[];
+          p_assignment_ids: string[];
+          p_reason: string;
+          p_expected_shifts: Json;
+        };
+        Returns: number;
+      };
+      internship_request_cancellation_batch: {
+        Args: {
+          p_program_id: string;
+          p_shift_ids: string[];
+          p_assignment_ids: string[];
+          p_reason_kind: string;
+          p_reason: string;
+          p_expected_shifts: Json;
+        };
+        Returns: string;
+      };
+      internship_request_individual_cancellation: {
+        Args: {
+          p_assignment_id: string;
+          p_expected_student_id: string;
+          p_expected_starts_at: string;
+          p_expected_ends_at: string;
+          p_reason_kind: string;
+          p_reason: string;
+        };
+        Returns: string;
+      };
+      internship_decide_cancellation: {
+        Args: { p_request_id: string; p_approve: boolean; p_note?: string | null };
+        Returns: number;
+      };
+      internship_cancellation_requests_for_program: {
+        Args: { p_program_id: string };
+        Returns: {
+          id: string;
+          status: string;
+          service_kind: string;
+          reason_kind: string;
+          reason: string;
+          requested_at: string;
+          decided_at: string | null;
+          decision_note: string | null;
+          requester_name: string;
+          items: Json;
+        }[];
+      };
       internship_check_assignment: {
         Args: {
           p_assignment_id: string;
@@ -6005,6 +6561,17 @@ export type Database = {
         Returns: string;
       };
       internship_initialize_cfo_2026: { Args: never; Returns: string };
+      internship_my_credit_breakdown: {
+        Args: never;
+        Returns: {
+          assignment_id: string;
+          source: string;
+          ends_at: string;
+          planned_minutes: number;
+          approved_minutes: number | null;
+          homologated: boolean;
+        }[];
+      };
       internship_my_shifts: {
         Args: never;
         Returns: {
@@ -6075,9 +6642,31 @@ export type Database = {
         Returns: string;
       };
       internship_can_manage: { Args: Record<PropertyKey, never>; Returns: boolean };
+      internship_import_officer_roster_from_document: {
+        Args: {
+          p_document_id: string;
+          p_source_reference: string;
+          p_entries: Json;
+        };
+        Returns: string;
+      };
+      internship_publish_officer_roster: {
+        Args: {
+          p_source_reference: string;
+          p_period_start: string;
+          p_period_end: string;
+          p_source_document_id: string | null;
+          p_entries: Json;
+        };
+        Returns: string;
+      };
       internship_planning_cadets: {
         Args: { p_program_id: string };
         Returns: { id: string; war_name: string; student_number: number }[];
+      };
+      internship_planning_coverage: {
+        Args: { p_program_id: string };
+        Returns: { student_id: string; activity_code: string }[];
       };
       internship_planning_birthdays: {
         Args: { p_program_id: string };
@@ -6114,15 +6703,40 @@ export type Database = {
         }[];
       };
       internship_schedule_gbm_from_template_uniform: {
-        Args: { p_program_id: string; p_template_code: string; p_site_id: string; p_shift_date: string; p_student_id: string; p_supervisor_name: string; p_uniform_code: string };
+        Args: {
+          p_program_id: string;
+          p_template_code: string;
+          p_site_id: string;
+          p_shift_date: string;
+          p_student_id: string;
+          p_supervisor_name: string;
+          p_uniform_code: string;
+        };
         Returns: string;
       };
       internship_schedule_gbm_shift_uniform: {
-        Args: { p_program_id: string; p_activity_code: string; p_site_id: string; p_resource_id: string; p_starts_at: string; p_ends_at: string; p_student_id: string; p_supervisor_name: string; p_uniform_code: string };
+        Args: {
+          p_program_id: string;
+          p_activity_code: string;
+          p_site_id: string;
+          p_resource_id: string;
+          p_starts_at: string;
+          p_ends_at: string;
+          p_student_id: string;
+          p_supervisor_name: string;
+          p_uniform_code: string;
+        };
         Returns: string;
       };
       internship_schedule_lifeguard_day_uniform: {
-        Args: { p_program_id: string; p_shift_date: string; p_student_ids: string[]; p_document_reference: string; p_officer_name: string; p_uniform_code: string };
+        Args: {
+          p_program_id: string;
+          p_shift_date: string;
+          p_student_ids: string[];
+          p_document_reference: string;
+          p_officer_name: string;
+          p_uniform_code: string;
+        };
         Returns: string;
       };
       internship_set_shift_uniform: {
@@ -6165,7 +6779,12 @@ export type Database = {
         Returns: string;
       };
       internship_handover_assignment: {
-        Args: { p_assignment_id: string; p_new_student_id: string; p_handover_at: string; p_reason: string };
+        Args: {
+          p_assignment_id: string;
+          p_new_student_id: string;
+          p_handover_at: string;
+          p_reason: string;
+        };
         Returns: string;
       };
       internship_substitute_assignment: {

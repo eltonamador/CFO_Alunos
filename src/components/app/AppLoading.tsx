@@ -7,7 +7,7 @@ export function AppLoading({ boot = false }: { boot?: boolean }) {
       className={boot ? "min-h-screen bg-background" : "space-y-4"}
     >
       {boot && (
-        <header className="bg-primary px-4 py-5 font-display font-bold text-primary-foreground">
+        <header className="bg-[var(--academy-navy)] px-4 py-5 font-display text-xl font-semibold text-white">
           CFO Alunos · CBMAP
         </header>
       )}

@@ -43,6 +43,20 @@ describe("montagem semanal", () => {
     expect(result.map((r) => r.studentId)).toEqual(["1", "2"]);
     expect(result[1]!.candidates.find((c) => c.id === "1")?.committedMinutes).toBe(1440);
   });
+  it("corrige diferença de carga e recalcula a prioridade após cada nova reserva", () => {
+    const ctx = context([
+      slot("a", "2026-10-05"), slot("b", "2026-10-07"), slot("c", "2026-10-09"),
+    ]);
+    ctx.cadets = cadets.slice(0, 2);
+    ctx.assignments = [{
+      studentId: "2", startsAt: "2026-09-01T10:00:00-03:00", endsAt: "2026-09-01T18:00:00-03:00",
+      plannedMinutes: 480, approvedMinutes: 480, active: true,
+    }];
+    const result = planWeekWithAlternatives(ctx);
+    expect(result.choices.map((r) => r.studentId)).toEqual(["1", "2", "1"]);
+    expect(result.choices.every((r) => !r.error)).toBe(true);
+    expect(result.choices[2]!.candidates.find((c) => c.id === "2")?.committedMinutes).toBe(960);
+  });
   it("respeita escolha manual de plantão futuro durante a geração", () => {
     const result = planWeek(context([slot("a", "2026-10-10"), slot("b", "2026-10-11")]), {
       b: "1",

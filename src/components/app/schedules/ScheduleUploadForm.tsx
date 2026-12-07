@@ -61,6 +61,8 @@ export function ScheduleUploadForm({
     const file = formData.get("file");
     const classId = String(formData.get("class_id") ?? "");
     const scheduleTypeId = String(formData.get("schedule_type_id") ?? "");
+    const isSocorroRoster =
+      types.find((item) => item.id === scheduleTypeId)?.code === "superior_comando_socorro";
     const periodStart = String(formData.get("period_start") ?? "");
     const periodEnd = String(formData.get("period_end") ?? "");
     const supersedes = String(formData.get("supersedes_document_id") ?? "");
@@ -151,7 +153,13 @@ export function ScheduleUploadForm({
           message: "Escala publicada. O processamento automático precisa ser solicitado novamente.",
         }
       : await processScheduleNowAction(document.id);
-    setMessage({ ok: processed.ok, text: processed.message });
+    setMessage({
+      ok: processed.ok,
+      text:
+        processed.ok && isSocorroRoster
+          ? "PDF DOP processado. Os responsáveis e telefones identificados já estão na consulta do Estágio."
+          : processed.message,
+    });
     router.refresh();
   }
 
@@ -203,6 +211,16 @@ export function ScheduleUploadForm({
             ))}
           </Select>
         </Field>
+        {types.find((item) => item.id === selectedType)?.code === "superior_comando_socorro" && (
+          <Alert variant="default" className="md:col-span-2">
+            Este PDF será preservado como documento DOP. Para exibir os responsáveis na consulta e
+            sugerir os telefones nas avaliações, preencha o cadastro de{" "}
+            <Link href="/coordenacao/estagio/oficiais" className="font-semibold underline">
+              Superior e Comando do Socorro
+            </Link>
+            .
+          </Alert>
+        )}
         <Field label="Início da vigência">
           <Input name="period_start" type="date" />
         </Field>

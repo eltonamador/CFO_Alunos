@@ -40,12 +40,22 @@ const commitment = (studentId: string, startsAt: string, endsAt: string): Rotati
 
 describe("rodízio do estágio", () => {
   it("reserva o aniversário, inclusive quando o plantão noturno começa na véspera", () => {
-    expect(serviceOverlapsBirthday(
-      "09-27", "2026-09-26T19:45:00-03:00", "2026-09-27T07:45:00-03:00", "America/Belem",
-    )).toBe(true);
-    expect(serviceOverlapsBirthday(
-      "09-27", "2026-09-28T18:00:00-03:00", "2026-09-29T06:00:00-03:00", "America/Belem",
-    )).toBe(false);
+    expect(
+      serviceOverlapsBirthday(
+        "09-27",
+        "2026-09-26T19:45:00-03:00",
+        "2026-09-27T07:45:00-03:00",
+        "America/Belem",
+      ),
+    ).toBe(true);
+    expect(
+      serviceOverlapsBirthday(
+        "09-27",
+        "2026-09-28T18:00:00-03:00",
+        "2026-09-29T06:00:00-03:00",
+        "America/Belem",
+      ),
+    ).toBe(false);
     const result = rankRotationCandidates({
       ...base,
       cadets: [
@@ -82,6 +92,74 @@ describe("rodízio do estágio", () => {
     });
     expect(a).toMatchObject({ approvedMinutes: 120, reservedMinutes: 480, committedMinutes: 600 });
   });
+  it("considera reservas para não concentrar novas vagas em quem tem menos horas homologadas", () => {
+    const result = rankRotationCandidates({
+      ...base,
+      assignments: [
+        assignment("a", 720, { approvedMinutes: 720 }),
+        assignment("a", 1440, {
+          startsAt: "2026-11-01T06:00:00-03:00",
+          endsAt: "2026-11-02T06:00:00-03:00",
+        }),
+        assignment("b", 1440, { approvedMinutes: 1440 }),
+      ],
+    });
+    expect(result.map((row) => row.id)).toEqual(["b", "a"]);
+    expect(result[1]).toMatchObject({
+      approvedMinutes: 720,
+      reservedMinutes: 1440,
+      committedMinutes: 2160,
+    });
+  });
+  it("mantém a carga comprometida ao conciliar uma reserva com sua homologação", () => {
+    const before = rankRotationCandidates({ ...base, assignments: [assignment("a", 720)] });
+    const after = rankRotationCandidates({
+      ...base,
+      assignments: [assignment("a", 720, { approvedMinutes: 720 })],
+    });
+    expect(before.find((row) => row.id === "a")).toMatchObject({
+      reservedMinutes: 720,
+      committedMinutes: 720,
+    });
+    expect(after.find((row) => row.id === "a")).toMatchObject({
+      approvedMinutes: 720,
+      reservedMinutes: 0,
+      committedMinutes: 720,
+    });
+    expect(after.map((row) => row.id)).toEqual(before.map((row) => row.id));
+  });
+  it("homologação com zero horas encerra a reserva e não aumenta a carga curricular", () => {
+    const [row] = rankRotationCandidates({
+      ...base,
+      cadets: [cadets[0]!],
+      assignments: [assignment("a", 1440, { approvedMinutes: 0 })],
+    });
+    expect(row).toMatchObject({ approvedMinutes: 0, reservedMinutes: 0, committedMinutes: 0 });
+  });
+  it("separa prioridade curricular da carga combinada usada para a permanência", () => {
+    const input = {
+      ...base,
+      assignments: [assignment("b", 720, { approvedMinutes: 720 })],
+      duties: [
+        {
+          studentId: "a",
+          date: "2026-10-03",
+          startsAt: "2026-10-03T06:00:00-03:00",
+          endsAt: "2026-10-04T06:00:00-03:00",
+        },
+      ],
+    };
+    const internship = rankRotationCandidates(input);
+    expect(internship.map((row) => row.id)).toEqual(["a", "b"]);
+    expect(internship[0]).toMatchObject({
+      committedMinutes: 0,
+      permanenceMinutes: 1440,
+      weekendCount: 1,
+    });
+    expect(
+      rankRotationCandidates({ ...input, serviceKind: "permanence" }).map((row) => row.id),
+    ).toEqual(["b", "a"]);
+  });
   it("libera reserva de cancelados ou substituídos, mantendo eventual carga homologada", () => {
     const [a] = rankRotationCandidates({
       ...base,
@@ -105,8 +183,16 @@ describe("rodízio do estágio", () => {
   it("bloqueia sobreposição e descanso inferior a 24 horas antes e depois", () => {
     for (const [from, to, reason] of [
       ["2026-10-10T17:00:00-03:00", "2026-10-11T05:00:00-03:00", "Serviço no mesmo horário"],
-      ["2026-10-09T18:00:00-03:00", "2026-10-09T19:00:00-03:00", "Descanso anterior inferior a 24 horas"],
-      ["2026-10-11T17:00:00-03:00", "2026-10-11T18:00:00-03:00", "Descanso posterior inferior a 24 horas"],
+      [
+        "2026-10-09T18:00:00-03:00",
+        "2026-10-09T19:00:00-03:00",
+        "Descanso anterior inferior a 24 horas",
+      ],
+      [
+        "2026-10-11T17:00:00-03:00",
+        "2026-10-11T18:00:00-03:00",
+        "Descanso posterior inferior a 24 horas",
+      ],
     ] as const) {
       const result = rankRotationCandidates({ ...base, commitments: [commitment("a", from, to)] });
       expect(result.find((row) => row.id === "a")?.reasons).toContain(reason);
@@ -117,7 +203,9 @@ describe("rodízio do estágio", () => {
       ...base,
       commitments: [commitment("a", "2026-10-10T06:00:00-03:00", "2026-10-10T09:00:00-03:00")],
     });
-    expect(result.find((row) => row.id === "a")?.reasons).toContain("Descanso anterior inferior a 24 horas");
+    expect(result.find((row) => row.id === "a")?.reasons).toContain(
+      "Descanso anterior inferior a 24 horas",
+    );
   });
   it("aceita intervalo de 24 horas exatas mesmo em dias consecutivos", () => {
     const result = rankRotationCandidates({
@@ -125,6 +213,49 @@ describe("rodízio do estágio", () => {
       commitments: [commitment("a", "2026-10-08T18:00:00-03:00", "2026-10-09T10:00:00-03:00")],
     });
     expect(result.find((row) => row.id === "a")?.reasons).toEqual([]);
+  });
+  it("aceita GBM a 24h da praia com os mesmos desempates das demais modalidades", () => {
+    const input = {
+      ...base,
+      startsAt: "2026-10-12T18:00:00-03:00",
+      endsAt: "2026-10-13T06:00:00-03:00",
+      targetActivityCode: "usb",
+      assignments: [
+        assignment("a", 480, {
+          activityCode: "guarda_vida",
+          startsAt: "2026-10-11T10:00:00-03:00",
+          endsAt: "2026-10-11T18:00:00-03:00",
+        }),
+        assignment("b", 480, {
+          activityCode: "ar",
+          startsAt: "2026-10-11T10:00:00-03:00",
+          endsAt: "2026-10-11T18:00:00-03:00",
+        }),
+      ],
+      commitments: [
+        commitment("a", "2026-10-11T10:00:00-03:00", "2026-10-11T18:00:00-03:00"),
+        commitment("b", "2026-10-11T10:00:00-03:00", "2026-10-11T18:00:00-03:00"),
+      ],
+    };
+    const tied = rankRotationCandidates(input);
+    expect(tied.map((row) => row.id)).toEqual(["a", "b"]);
+    expect(tied.find((row) => row.id === "a")).toMatchObject({
+      reasons: [],
+    });
+    const lowerCurricularLoad = rankRotationCandidates({
+      ...input,
+      assignments: input.assignments.map((row) =>
+        row.studentId === "b" ? { ...row, plannedMinutes: 960 } : row,
+      ),
+    });
+    expect(lowerCurricularLoad.map((row) => row.id)).toEqual(["a", "b"]);
+    const cancelledGv = rankRotationCandidates({
+      ...input,
+      assignments: input.assignments.map((row) =>
+        row.studentId === "a" ? { ...row, active: false } : row,
+      ),
+    });
+    expect(cancelledGv.find((row) => row.id === "a")?.reasons).toEqual([]);
   });
   it("em igualdade de carga sugere quem fez menos plantões do tipo e no GBM", () => {
     const result = rankRotationCandidates({
@@ -160,9 +291,13 @@ describe("rodízio do estágio", () => {
       cadets: [cadets[0]!],
       targetActivityCode: "usb",
       targetSiteName: "2º GBM",
-      assignments: [assignment("a", 720, {
-        activityCode: "usb", siteName: "2º GBM", approvedMinutes: 0,
-      })],
+      assignments: [
+        assignment("a", 720, {
+          activityCode: "usb",
+          siteName: "2º GBM",
+          approvedMinutes: 0,
+        }),
+      ],
     });
     expect(candidate).toMatchObject({ sameActivityShifts: 0, sameSiteShifts: 0 });
   });

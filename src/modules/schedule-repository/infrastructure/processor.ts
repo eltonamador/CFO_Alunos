@@ -3,8 +3,11 @@ import { env } from "@/lib/env";
 import type { Database, Json } from "@/lib/supabase/types";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import { parseScheduleText, SCHEDULE_PARSER_REVISION } from "../domain/parser";
+import { isAcademyOfficerSchedule } from "../domain/officerRoster";
 import { extractSchedulePdfText, ScheduleExtractionError } from "./pdfText";
 import { extractOfficerSchedulePdf } from "./officerPdf";
+import { parseDopRosterText } from "@/modules/internship-management/domain/dopRosterParser";
+import { validateOfficerRosterDraft } from "@/modules/internship-management/domain/officerRosterInput";
 
 interface ClaimedRun {
   run_id: string;
@@ -42,12 +45,120 @@ async function processClaimedSchedule(client: AdminClient, run: ClaimedRun) {
       throw new Error(`Falha ao baixar PDF: ${download.error?.message ?? "arquivo ausente"}`);
     }
     const pdfBytes = new Uint8Array(await download.data.arrayBuffer());
+    if (run.schedule_type_name === "Superior e Comando do Socorro") {
+      const extracted = await extractSchedulePdfText(
+        pdfBytes,
+        run.method,
+        env.SCHEDULE_OCR_PROVIDER,
+        env.SCHEDULE_OCR_LANGUAGE,
+      );
+      const parsed = parseDopRosterText(extracted.text);
+      const validation = parsed.complete
+        ? validateOfficerRosterDraft({
+            source_reference: parsed.reference,
+            period_start: parsed.periodStart,
+            period_end: parsed.periodEnd,
+            source_document_id: run.document_id,
+            entries: parsed.entries,
+          })
+        : "As quatro posições de cada dia não foram identificadas.";
+      const document = await client
+        .from("schedule_documents")
+        .select("period_start,period_end")
+        .eq("id", run.document_id)
+        .single();
+      if (document.error || !document.data)
+        throw new Error("Não foi possível conferir a vigência do PDF DOP.");
+      const periodMatches =
+        document.data.period_start === parsed.periodStart &&
+        document.data.period_end === parsed.periodEnd;
+      let rosterId: string | null = null;
+      if (!validation && periodMatches) {
+        const imported = await client.rpc("internship_import_officer_roster_from_document", {
+          p_document_id: run.document_id,
+          p_source_reference: parsed.reference,
+          p_entries: parsed.entries as unknown as Json,
+        });
+        if (imported.error || !imported.data)
+          throw new Error(`Falha ao registrar responsáveis da DOP: ${imported.error?.message}`);
+        rosterId = imported.data;
+      }
+      const status = rosterId ? "succeeded" : "partial";
+      const metrics = {
+        pages: extracted.pages,
+        extractionMethod: extracted.extractionMethod,
+        officerCount: parsed.entries.length,
+        rosterId,
+        warnings: parsed.warnings,
+        note: rosterId
+          ? "Responsáveis DOP importados para consulta e avaliação."
+          : `PDF DOP precisa de conferência: ${validation ?? "vigência do documento diferente das datas extraídas"}`,
+      };
+      const { error } = await client.rpc("schedule_complete_processing_run", {
+        p_run_id: run.run_id,
+        p_status: status,
+        p_metrics: metrics,
+        p_candidates: [],
+      });
+      if (error) throw new Error(`Falha ao concluir o PDF DOP: ${error.message}`);
+      return { status, runId: run.run_id, metrics };
+    }
     const extracted = await extractSchedulePdfText(
       pdfBytes,
       run.method,
       env.SCHEDULE_OCR_PROVIDER,
       env.SCHEDULE_OCR_LANGUAGE,
     );
+    // ODA é uma escala de oficiais, inclusive quando a extração precisa de revisão.
+    // Não procurar nomes de cadetes em cabeçalhos, prescrições ou observações.
+    if (isAcademyOfficerSchedule(run.schedule_type_name)) {
+      const identities = await client
+        .from("cfo_coordination_members")
+        .select("service_alias,profile_id")
+        .eq("active", true)
+        .not("service_alias", "is", null);
+      if (identities.error)
+        throw new Error(`Falha ao carregar oficiais: ${identities.error.message}`);
+      const officerEntries = await extractOfficerSchedulePdf(
+        pdfBytes,
+        (identities.data ?? []).flatMap((identity) =>
+          identity.service_alias
+            ? [{ serviceAlias: identity.service_alias, profileId: identity.profile_id }]
+            : [],
+        ),
+      );
+      if (officerEntries.length) {
+        const inserted = await client.from("schedule_officer_assignments").insert(
+          officerEntries.map((entry) => ({
+            ...entry,
+            run_id: run.run_id,
+            document_id: run.document_id,
+          })),
+        );
+        if (inserted.error)
+          throw new Error(`Falha ao registrar escala ODA: ${inserted.error.message}`);
+      }
+      const status = officerEntries.length ? "succeeded" : "partial";
+      const metrics = {
+        officerCount: officerEntries.length,
+        candidateCount: 0,
+        reviewCount: 0,
+        pages: extracted.pages,
+        extractionMethod: extracted.extractionMethod,
+        extractedText: extracted.text.slice(0, 100_000),
+        note: officerEntries.length
+          ? "Serviços de oficiais da Academia identificados."
+          : "Não foi possível identificar os serviços de oficiais. Use a importação conferida para revisar o original.",
+      };
+      const { error } = await client.rpc("schedule_complete_processing_run", {
+        p_run_id: run.run_id,
+        p_status: status,
+        p_metrics: metrics,
+        p_candidates: [],
+      });
+      if (error) throw new Error(`Falha ao concluir a escala da Academia: ${error.message}`);
+      return { status, runId: run.run_id, metrics };
+    }
     const students = await client
       .from("students")
       .select("id,student_number,full_name,war_name")
@@ -71,39 +182,10 @@ async function processClaimedSchedule(client: AdminClient, run: ClaimedRun) {
         defaultDutyFunction: run.schedule_type_name,
       },
     );
-    let officerEntries: Awaited<ReturnType<typeof extractOfficerSchedulePdf>> = [];
-    if (run.schedule_type_name.toLowerCase().includes("oficial de dia")) {
-      const identities = await client
-        .from("cfo_coordination_members")
-        .select("service_alias,profile_id")
-        .eq("active", true)
-        .not("service_alias", "is", null);
-      if (identities.error) throw new Error(`Falha ao carregar oficiais: ${identities.error.message}`);
-      officerEntries = await extractOfficerSchedulePdf(
-        pdfBytes,
-        (identities.data ?? []).flatMap((identity) =>
-          identity.service_alias
-            ? [{ serviceAlias: identity.service_alias, profileId: identity.profile_id }]
-            : [],
-        ),
-      );
-      if (officerEntries.length) {
-        const inserted = await client.from("schedule_officer_assignments").insert(
-          officerEntries.map((entry) => ({
-            ...entry,
-            run_id: run.run_id,
-            document_id: run.document_id,
-          })),
-        );
-        if (inserted.error) throw new Error(`Falha ao registrar escala ODA: ${inserted.error.message}`);
-      }
-    }
-    const resultStatus = officerEntries.length && parsed.metrics.reviewCount === 0
-      ? "succeeded"
-      : parsed.status;
+    const resultStatus = parsed.status;
     const metrics = {
       ...parsed.metrics,
-      officerCount: officerEntries.length,
+      officerCount: 0,
       pages: extracted.pages,
       extractedCharacters: extracted.text.length,
       extractionMethod: extracted.extractionMethod,

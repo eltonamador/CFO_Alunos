@@ -10,11 +10,11 @@ export default async function PrimeiroAcessoPage() {
   if (!session.isFirstAccess) redirect(homePathForRole(session.role));
 
   return (
-    <div className="p-6">
-      <h2 className="mb-2 font-display text-lg font-semibold uppercase tracking-wide text-white/90">
+    <div>
+      <h2 className="mb-2 break-words font-display text-3xl font-semibold leading-tight">
         Bem-vindo, {session.fullName}
       </h2>
-      <p className="mb-6 text-sm text-white/50">
+      <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
         Este é seu primeiro acesso. Defina uma nova senha para continuar.
       </p>
       <FirstAccessForm />
