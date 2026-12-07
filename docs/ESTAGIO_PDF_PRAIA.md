@@ -14,7 +14,15 @@ O relatório `servico=praia` substitui as colunas redundantes de serviço/recurs
 | Cidade Nova | SEC GAB (Gabinete) | 1º GBM |
 | Curiaú | 2º GBM | 2º GBM |
 
-A equivalência Santa Inês/Perpétuo Socorro é aplicada na apresentação do PDF, preservando os IDs e as escalas cadastradas. Não há migração de banco, remanejamento de cadetes nem alteração de carga. Outros pontos não recebem unidade presumida: o PDF pede confirmação.
+A equivalência Santa Inês/Perpétuo Socorro foi inicialmente aplicada somente na apresentação do PDF. O alias continua aceito para dados históricos. Outros pontos não recebem unidade presumida: o PDF pede confirmação.
+
+## Correção do cadastro em 03/10/2026
+
+A migration `0132_internship_perpetuo_socorro.sql` corrige o nome do ponto `praia_2` do CFO 2026.1 para **Perpétuo Socorro**, exibido pelo aplicativo, e atualiza o inicializador para os próximos cadastros. A alteração nominal tem registro de auditoria e preserva IDs, cadetes, horários, carga e descanso. A guarda do catálogo permanece ativa após a correção atômica.
+
+Os PDFs já emitidos e suas versões arquivadas são preservados, sem reemissão. As próximas emissões continuam usando a grafia correta.
+
+Aplicada em produção em 03/10/2026, com um registro de auditoria. A comparação antes/depois confirmou conteúdo idêntico nas tabelas de turnos, alocações, recursos, planos de operação e versões dos PDFs. A guarda do catálogo e a grafia do inicializador foram verificadas; os 14 testes de orientação de praias e versões de escala passaram.
 
 ## Observações
 

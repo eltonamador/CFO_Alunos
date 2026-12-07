@@ -18,7 +18,7 @@ A administração confere o avaliador antes de liberar o resultado ao cadete. No
 - Controle central: a Coordenação consulta todos os cadetes em uma fonte consolidada, com carga prevista, realizada e homologada, saldo para 250 h, integralização, fichas pendentes e ocorrências abertas; pode filtrar o quadro e abrir todas as fichas de um cadete.
 - Movimentações: a Coordenação cancela participação sem execução, substitui o cadete no mesmo turno, remaneja plantão GBM ou cria reposição vinculada a uma carga parcial, sempre com motivo e histórico.
 - Agenda interna: a Coordenação filtra plantões e participações por período, situação, modalidade e cadete, visualizando lado a lado carga prevista, realizada e homologada, inclusive o histórico de movimentações.
-- A configuração inicial cria 1º, 2º e 5º GBM, vagas adicionais USB/AR, os postos Fazendinha, Santa Inês, Araxá, Cidade Nova e Curiaú, reserva do Círio Fluvial e bloqueio estruturado de sexta/sábado para Silva Nunes. Ela não cria turnos nem horas.
+- A configuração inicial cria 1º, 2º e 5º GBM, vagas adicionais USB/AR, os postos Fazendinha, Perpétuo Socorro, Araxá, Cidade Nova e Curiaú, reserva do Círio Fluvial e bloqueio estruturado de sexta/sábado para Silva Nunes. Ela não cria turnos nem horas.
 - Relatórios: Excel e PDF da Coordenação usam a mesma consolidação oficial do painel, com resumo por cadete e agenda detalhada. O Excel mantém fórmulas auditáveis para saldos e integralização.
 - Montagem semanal implementada localmente: seleção de GBMs e padrões para os sete dias, guarda-vida nos dois dias do fim de semana, prévia com rodízio, alterações manuais, retirada de serviços e publicação atômica com proteção contra repetição (migration `0069`).
 - Rodízio implementado localmente: consulta de sugestões para USB/AR e guarda-vida, com carga homologada, reserva pendente, descanso antes/depois e impedimentos; preenchimento de um cadete ou cinco postos distintos, com escolha final pela Coordenação. Próximas entregas: agenda recorrente, demais operações DOP, consultas administrativas, termo de integralização, notificações e testes E2E. Conflitos recíprocos com ABM e integração QTS/saúde/calendário ficam para a etapa posterior definida pela Coordenação.
@@ -116,7 +116,7 @@ supervisor; os horários são derivados e validados no banco.
   - cinco cadetes por dia;
   - oito horas por cadete;
   - das 10h às 18h, horário confirmado em relatório operacional;
-  - Fazendinha, Santa Inês, Araxá, Cidade Nova e Curiaú;
+  - Fazendinha, Perpétuo Socorro, Araxá, Cidade Nova e Curiaú;
   - um cadete em cada local;
   - cada cadete será o quarto integrante adicional de um trio preexistente;
   - supervisão obrigatória por oficial.
@@ -321,7 +321,7 @@ Campos:
 - `address_or_reference`;
 - `active`.
 
-Configuração inicial: 1º, 2º e 5º GBM e os cinco postos de guarda-vida confirmados: Fazendinha, Santa Inês, Araxá, Cidade Nova e Curiaú.
+Configuração inicial: 1º, 2º e 5º GBM e os cinco postos de guarda-vida confirmados: Fazendinha, Perpétuo Socorro, Araxá, Cidade Nova e Curiaú.
 
 ### 8.4 `internship_resources`
 

@@ -6,6 +6,7 @@
 - O autor pode anexar até três fotos a um relato já salvo. O texto do diário continua no Supabase; os bytes das imagens e sua organização ficam no Google Drive. Não é necessária uma tabela de fotos.
 - A pasta raiz é configurada no servidor. Dentro dela, cada cadete tem uma pasta com nome de guerra e número; cada relato mantém uma subpasta com seu UUID. Os arquivos recebem nomes aleatórios. O aplicativo identifica cadetes e relatos por metadados estáveis do Drive, independentemente do nome visível.
 - O acesso a cada foto segue o relato: autor sempre; Coordenação apenas depois de salvo; colegas da mesma turma apenas quando compartilhado e visível. Instrutor e Secretaria não têm acesso.
+- Ao reabrir o relato no aplicativo, o autor vê as miniaturas e pode abrir suas fotos enquanto elas existirem. Cada visualização passa pela sessão e pela autorização do aplicativo; o navegador não recebe um link público permanente do Drive. Retirar o relato do mural não retira o acesso do autor às próprias fotos.
 - No primeiro lançamento, fotos não são incluídas no PDF pessoal. O PDF continua apenas com o texto.
 
 ## Regra visível ao cadete
@@ -18,12 +19,12 @@ Essa orientação deve aparecer junto ao seletor de fotos e novamente antes de c
 
 1. Definir uma conta Google responsável e conferir sua permissão de edição na pasta raiz. Para uso permanente, preferir Drive compartilhado institucional. Uma pasta pessoal requer OAuth de uma conta humana; uma conta de serviço Google não possui cota própria para criar arquivos em `Meu Drive`.
 2. Guardar credenciais e ID da pasta em variáveis protegidas do servidor, nunca no cliente ou no repositório. Ter uma configuração para habilitar/desabilitar o recurso, limites e estado da conexão.
-3. Após autenticar o cadete e confirmar que ele é o autor, o servidor cria ou localiza a subpasta do relato e inicia uma sessão de upload temporária. O navegador comprime a foto e envia diretamente ao Drive. O servidor confirma arquivo, tipo e tamanho antes de mostrá-lo.
+3. Após autenticar o cadete e confirmar que ele é o autor, o navegador reduz a imagem e a envia ao servidor em uma requisição de até 1 MiB. O servidor valida o JPEG, remove metadados e envia ao Drive; a credencial não sai do servidor. O limite cabe no corpo de uma função Vercel.
 4. Para listar ou entregar uma foto, o servidor consulta o relato sob a sessão do usuário e aplica a mesma regra de visibilidade do diário. Pastas e arquivos não recebem permissão pública nem links permanentes.
-5. Limitar a JPEG/WebP/PNG, três fotos por relato e aproximadamente 1 MiB por imagem após redução no navegador; rejeitar conteúdo inválido no servidor. Remover metadados EXIF, inclusive localização, na conversão. Mostrar progresso, erro e opção de tentar novamente.
+5. Na primeira versão, aceitar entrada de imagem pelo navegador, converter para JPEG, limitar a três fotos por relato e 1 MiB por foto após redução. Rejeitar conteúdo inválido no servidor e remover EXIF, inclusive localização. Mostrar erros e opção de tentar novamente.
 6. Ao excluir uma foto ou relato, remover os arquivos no Drive. Registrar falhas de limpeza para reconciliação. Testar revogação após retirar do mural e após ocultação pela Coordenação.
 
-A API do Google Drive oferece upload retomável, inclusive para conexões móveis. A sessão de upload expira após uma semana; o primeiro protótipo deve confirmar no navegador do aplicativo que o envio direto funciona com a política de CORS e sem expor o token OAuth da conta responsável. Fontes: [upload de arquivos](https://developers.google.com/workspace/drive/api/guides/manage-uploads), [contas de serviço e cota](https://developers.google.com/workspace/drive/api/guides/handle-errors) e [permissões de compartilhamento](https://developers.google.com/workspace/drive/api/guides/manage-sharing).
+A primeira versão usa upload multipart pequeno pelo servidor. Para evitar o escopo amplo `drive`, o script `scripts/authorize-diary-drive.mjs` solicita `drive.file`, cria uma pasta própria do aplicativo na conta responsável e grava as credenciais em arquivo local ignorado pelo Git. O responsável move essa pasta para dentro da pasta de teste restrita. O cliente OAuth deve estar em produção para que o refresh token não expire após sete dias de modo de testes. Fontes: [upload de arquivos](https://developers.google.com/workspace/drive/api/guides/manage-uploads), [escopos do Drive](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), [OAuth e validade do token](https://developers.google.com/identity/protocols/oauth2) e [permissões de compartilhamento](https://developers.google.com/workspace/drive/api/guides/manage-sharing).
 
 ## Verificação da pasta recebida
 
@@ -48,7 +49,7 @@ A API do Google Drive oferece upload retomável, inclusive para conexões móvei
 ## Estado da implantação em 30/09/2026
 
 - Etiquetas múltiplas e isolamento de Boris: publicados no aplicativo; migrations `0129` e `0130` aplicadas. Os 47 testes SQL específicos do diário passaram no banco local, bem como 501 testes Vitest e a build de produção.
-- Fotos: planejamento concluído; nenhum upload implementado ou realizado. A pasta fornecida ainda permite leitura por link e a conta de integração precisa ser autenticada e configurada para escrita privada.
+- Fotos: código de upload, listagem, visualização e exclusão implementado localmente com `DIARY_PHOTOS_ENABLED` desligado na produção. Nenhuma foto foi enviada. O responsável informou que restringiu a pasta; a conta conectada a este ambiente é outra e já não consegue ler a pasta, compatível com a restrição. Ainda faltam cliente OAuth próprio, autorização da conta responsável, pasta criada pelo aplicativo, configuração segura das variáveis na Vercel e teste real antes da ativação.
 
 
 ## Organização por cadete — 01/10/2026
