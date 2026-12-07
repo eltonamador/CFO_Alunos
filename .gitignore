@@ -74,3 +74,6 @@ lista.txt
 scripts/maintenance/
 docs/RELATORIO_*.md
 docs/ESCALA_065_REVISAO_20260929.md
+
+# pnpm store local
+.pnpm-store/
