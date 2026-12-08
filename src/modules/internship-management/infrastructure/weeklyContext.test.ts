@@ -201,6 +201,56 @@ describe("contagem da semana de estágio", () => {
       ["DOM-USB-N12", "2026-10-11T22:45:00.000Z", "2026-10-12T10:45:00.000Z"],
     ]);
   });
+
+  it.each([false, true])("libera complementar diurna junto do regular já publicado só com par preparado: %s", async (paired) => {
+    const templates = [
+      { code: "DU-USB-12", start_weekdays: [1], counting_start_time: "18:00:00", journey_minutes: 720 },
+      { code: "COMP-USB-D12", start_weekdays: [1], counting_start_time: "06:00:00", journey_minutes: 720 },
+    ];
+    const chain = (data: unknown) => {
+      const query: Record<string, unknown> = {};
+      for (const method of ["select", "eq", "neq", "order", "in", "gte", "lte"])
+        query[method] = () => query;
+      query.range = query.single = async () => ({ data, error: null });
+      return query;
+    };
+    const prepared = [
+      { shift_date: "2026-10-05", site_id: "gbm", template_code: "DU-USB-12", complementary: false },
+      { shift_date: "2026-10-05", site_id: "gbm", template_code: "COMP-USB-D12", complementary: true },
+    ];
+    const db = {
+      from: (table: string) =>
+        chain(
+          table === "internship_programs"
+            ? { id: "program", status: "publicado", timezone: "America/Belem", starts_on: "2026-10-01", ends_on: "2026-11-30", abm_buffer_days: 1 }
+            : table === "internship_shift_templates"
+              ? templates
+              : table === "internship_sites"
+                ? [{ id: "gbm", code: "gbm_1", name: "1º GBM", site_type: "gbm" }]
+                : table === "internship_shifts"
+                  ? [{ site_id: "gbm", starts_at: "2026-10-05T21:00:00.000Z", ends_at: "2026-10-06T09:00:00.000Z", internship_activity_types: { code: "usb" } }]
+                  : [],
+        ),
+      rpc: (name: string) =>
+        name === "internship_planning_state" ? Promise.resolve({ data: planningState, error: null }) : name === "internship_cfsd_abm_workload" ? Promise.resolve({ data: [], error: null }) : name === "permanence_planning_context"
+          ? Promise.resolve({ data: [], error: null })
+          : chain(
+              name === "internship_planning_cadets"
+                ? [{ id: "student", student_number: 1, war_name: "TESTE" }]
+                : name === "internship_prepared_gbm_weeks" && paired
+                  ? prepared
+                  : [],
+            ),
+    };
+    const context = await loadWeeklyContext(db as never, {
+      programId: "program",
+      weekStart: "2026-10-05",
+      siteIds: ["gbm"],
+      templateCodes: templates.map((t) => t.code),
+      lifeguard: false,
+    });
+    expect(context.slots.map((s) => s.templateCode)).toEqual(paired ? ["COMP-USB-D12"] : []);
+  });
 });
 
 it.each([false, true])(

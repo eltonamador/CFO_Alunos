@@ -90,6 +90,7 @@ export async function loadWeeklyContext(
     lifeguardPlans,
     coverageNeeds,
     abmCurricular,
+    preparedSlots,
   ] = await Promise.all([
     readAll((from, to) =>
       db
@@ -169,7 +170,35 @@ export async function loadWeeklyContext(
     ),
     loadModalityCoverage(db, program.id),
     loadCfsdAbmWorkload(db, program.id),
+    readAll((from, to) =>
+      db
+        .rpc("internship_prepared_gbm_weeks", { p_program_id: program.id })
+        .gte("shift_date", first)
+        .lte("shift_date", last)
+        .order("shift_date")
+        .order("template_code")
+        .order("site_id")
+        .range(from, to),
+    ),
   ]);
+  const activityOf = (code: string) =>
+    code === "GUARDA-VIDA" ? "guarda_vida" : code.includes("USB") ? "usb" : "ar";
+  // Mirrors internship_schedule_gbm_shift: a prepared regular+complementary pair may share the weekday.
+  const preparedPair = (date: string, siteId: string, templateCode: string) => {
+    const own = preparedSlots.find(
+      (r) => r.shift_date === date && r.site_id === siteId && r.template_code === templateCode,
+    );
+    return (
+      !!own &&
+      preparedSlots.some(
+        (r) =>
+          r.shift_date === date &&
+          r.site_id === siteId &&
+          r.complementary !== own.complementary &&
+          activityOf(r.template_code) === activityOf(templateCode),
+      )
+    );
+  };
   const timedDutyIds = new Set(
     permanence.filter((row) => row.startsAt && row.endsAt).map((row) => row.id),
   );
@@ -196,8 +225,7 @@ export async function loadWeeklyContext(
     const block = (id: string, message: string) => {
       (blocked[id] ??= []).push(message);
     };
-    const activity =
-      templateCode === "GUARDA-VIDA" ? "guarda_vida" : templateCode.includes("USB") ? "usb" : "ar";
+    const activity = activityOf(templateCode);
     const overlap = occupied.some(
       (row) =>
         row.site_id === site.id &&
@@ -209,7 +237,9 @@ export async function loadWeeklyContext(
     const dailyLimit =
       ["usb", "ar"].includes(activity) && [0, 6].includes(new Date(`${date}T12:00:00Z`).getUTCDay())
         ? 2
-        : 1;
+        : preparedPair(date, site.id, templateCode)
+          ? 2
+          : 1;
     const dailyCount = occupied.filter(
       (row) =>
         row.site_id === site.id &&
