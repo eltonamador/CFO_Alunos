@@ -1181,6 +1181,39 @@ export type Database = {
           },
         ];
       };
+      readiness_call_plans: {
+        Row: {
+          activated_at: string | null;
+          activated_by: string | null;
+          activation_label: string;
+          code: string;
+          created_at: string;
+          deactivated_at: string | null;
+          deactivated_by: string | null;
+          id: string;
+          instructions: string[];
+          is_active: boolean;
+          materials: string[];
+          presentation_label: string;
+          title: string;
+          uniform: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      readiness_acknowledgements: {
+        Row: { acknowledged_at: string; id: string; plan_id: string; student_id: string; user_id: string };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      readiness_presences: {
+        Row: { id: string; plan_id: string; presented_at: string; registered_by: string; student_id: string };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       announcement_reads: {
         Row: {
           announcement_id: string;
@@ -5862,6 +5895,13 @@ export type Database = {
       internship_score_recalculate: { Args: { p_id: string; p_reason: string }; Returns: string };
 
       internship_is_coordinator: { Args: never; Returns: boolean };
+      readiness_acknowledge: { Args: never; Returns: string };
+      readiness_set_active: { Args: { p_plan_id: string; p_active: boolean }; Returns: undefined };
+      readiness_set_presence: {
+        Args: { p_plan_id: string; p_student_id: string; p_present: boolean };
+        Returns: string | null;
+      };
+      readiness_student_view: { Args: never; Returns: Json };
       internship_request_pair_swap: {
         Args: { p_first_assignment_id: string; p_second_assignment_id: string; p_reason: string };
         Returns: string;

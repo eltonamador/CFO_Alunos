@@ -51,6 +51,16 @@ async function getPendingFollowUpsCount(role: string, studentId: string | null):
   }
 }
 
+/** Prontidão: o item só aparece ao cadete quando a Coordenação ativa o plano. */
+async function isReadinessActiveForStudent(): Promise<boolean> {
+  try {
+    const { data } = await createSupabaseServerClient().rpc("readiness_student_view");
+    return Boolean(data);
+  } catch {
+    return false;
+  }
+}
+
 async function AuthenticatedApp({ children }: { children: React.ReactNode }) {
   const session = await getSession();
   if (!session) redirect("/login");
@@ -58,12 +68,13 @@ async function AuthenticatedApp({ children }: { children: React.ReactNode }) {
   if (!session.active) redirect("/login");
 
   const canSeeBirthdayAlerts = session.role === "coordenacao" || session.role === "secretaria";
-  const [unreadAnnouncements, pendingFollowUps, birthdayAlerts] = await Promise.all([
+  const [unreadAnnouncements, pendingFollowUps, birthdayAlerts, readinessActive] = await Promise.all([
     session.role === "aluno" && session.studentId
       ? getUnreadAnnouncementsCount(session.studentId)
       : Promise.resolve(0),
     getPendingFollowUpsCount(session.role, session.studentId),
     canSeeBirthdayAlerts ? getAdministrativeBirthdayAlerts() : Promise.resolve([]),
+    session.role === "aluno" ? isReadinessActiveForStudent() : Promise.resolve(false),
   ]);
 
   return (
@@ -71,6 +82,7 @@ async function AuthenticatedApp({ children }: { children: React.ReactNode }) {
       session={session}
       unreadAnnouncements={unreadAnnouncements}
       pendingFollowUps={pendingFollowUps}
+      readinessActive={readinessActive}
     >
       <BirthdayBanner alerts={birthdayAlerts} />
       <OfflineRosterSession userId={session.userId} />

@@ -18,6 +18,7 @@ import {
   History,
   Info,
   LogOut,
+  Siren,
   type LucideIcon,
 } from "lucide-react";
 import { logoutWithCleanup as logoutAction } from "@/modules/schedule-repository/presentation/logoutWithCleanup";
@@ -59,6 +60,7 @@ const NAV_BY_ROLE: Record<SessionProfile["role"], NavItem[]> = {
     },
     { href: "/coordenacao/operacional", label: "Operacional", icon: CalendarDays },
     { href: "/coordenacao/estagio", shortcut: true, label: "Estágio", icon: ClipboardList },
+    { href: "/coordenacao/prontidao", label: "Prontidão", icon: Siren },
     { href: "/coordenacao/comunicados", label: "Comunicados", icon: Megaphone },
     { href: "/coordenacao/pendencias", label: "Pendências", icon: AlertTriangle },
     { href: "/coordenacao/relatorios", label: "Relatórios", icon: FileText },
@@ -151,15 +153,21 @@ export function AppShell({
   session,
   unreadAnnouncements = 0,
   pendingFollowUps = 0,
+  readinessActive = false,
   children,
 }: {
   session: SessionProfile;
   unreadAnnouncements?: number;
   /** FO− aguardando manifestação (aluno) ou decisão (coordenação). */
   pendingFollowUps?: number;
+  /** Cadete: plano de chamada ativo. Sem plano ativo, o item não existe no menu. */
+  readinessActive?: boolean;
   children: React.ReactNode;
 }) {
   const baseNav = [...NAV_BY_ROLE[session.role]];
+  if (session.role === "aluno" && readinessActive) {
+    baseNav.splice(1, 0, { href: "/aluno/prontidao", shortcut: true, label: "Prontidão", icon: Siren });
+  }
   if (session.role === "aluno" && session.canPublishSchedules) {
     baseNav.splice(3, 0, {
       href: "/coordenacao/escalas",
