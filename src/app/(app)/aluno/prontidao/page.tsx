@@ -7,7 +7,7 @@ import {
 } from "@/modules/readiness/presentation/MobilizationOrder";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Prontidão" };
+// Sem metadata própria: com o plano desativado, nem o título da aba revela o módulo.
 
 export default async function AlunoProntidaoPage() {
   await requireRole("aluno");
