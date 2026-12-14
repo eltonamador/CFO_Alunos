@@ -88,4 +88,5 @@ Com autorização expressa: aplicar a migração via `supabase db query --linked
 - **Acessos:** anônimo sem leitura das três tabelas novas; RLS ativa; `authenticated` sem execução das funções de lembrete e do agendador; `service_role` executa a consulta de lembretes devidos. As três tabelas estão vazias.
 - **Agendador:** `internship-shift-reminders` executou às 20h45 com `succeeded`. Sem os segredos do Vault, não chama o aplicativo.
 - **Implantação:** `dpl_3A3LjDfsxkFmVQQsha8eYyGYQ7Gj`, READY, alias `cfo-alunos.vercel.app`, a partir do commit `1c78552` (descendente de `feat/nota-estagio-aluno`, 2ec1105). `/api/jobs/shift-reminders` responde 401 sem o segredo ou com segredo errado.
+- **Ajuste posterior:** o cartão "Lembrete dos plantões" abre em destaque enquanto o cadete não configura a antecedência (commit `bf686b7`, implantação `dpl_2FxmxJedW2SH54XCaphXXYjiyLBo`, READY em `cfo-alunos.vercel.app`).
 - **Pendente:** criar os dois segredos no Vault (seção 3) para ativar o envio. As telas não foram abertas com sessão de aluno ou de Coordenação nesta conferência.
