@@ -94,3 +94,17 @@ Branch `feat/nota-estagio-aluno`. **Migração não aplicada no banco remoto, se
   2. deploy;
   3. conferir a prévia de alguns cadetes;
   4. publicar somente após a ata da reunião.
+
+## 7. Aplicação em produção (14/12/2026), ainda sem publicar
+
+O `db push` não pôde ser usado, porque o histórico remoto tem versões que não existem localmente. Por isso, a migração foi aplicada numa única transação junto com o registro `20261214200000` em `schema_migrations`, seguindo o padrão da prorrogação de 14/12. Antes disso, um ensaio com rollback rodou em produção sem erro.
+
+- **Tabelas preservadas.** Os hashes antes e depois são iguais: fichas 711, conversões 557, revisões 557, lotes 391 e execuções de horas 763.
+- **Acessos.** A tabela de publicação existe e tem 0 linhas. O papel anônimo não lê a tabela nem executa `internship_my_score`.
+- **Implantação.** `dpl_DZDuc3q5KZ76bD1s2qqXchvefXSf`, READY no domínio principal. O commit que estava antes em produção, `7541a57`, é ancestral desta branch.
+- **Prévia dos 30 cadetes**, pela sessão da Coordenação e somente leitura:
+  - nenhum bloqueio;
+  - 30 de 30 notas finais iguais à simulação "regra" (somente Anexo IV);
+  - faixas: 7 em "superior" (V. Martins, Caxias, Cristine, Freire, T. Santos, João e Silva Nunes) e 23 em "esperado";
+  - Gabriel tem 8,96.
+- **Nada foi publicado.** O cadete continua sem ver nota até a publicação deliberada, após a ata.
