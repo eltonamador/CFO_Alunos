@@ -1,6 +1,6 @@
 # Sugestões dos usuários do estágio — 14/12/2026
 
-Branch `feat/estagio-sugestoes-usuarios`, criada a partir de `feat/nota-estagio-aluno` (2ec1105), que é a versão em produção. A branch da nota não foi alterada. Esta entrega não aplica migração, não faz deploy e não altera escalas, pontos, horas ou avaliações.
+Branch `feat/estagio-sugestoes-usuarios`, criada a partir de `feat/nota-estagio-aluno` (2ec1105), que é a versão em produção. A branch da nota não foi alterada. Não altera escalas, pontos, horas ou avaliações. Migrações e deploy foram feitos em 14/12, após autorização expressa (ver seção final).
 
 ## 1. Ordem dos plantões em "Meu Estágio" — implementado
 
@@ -17,7 +17,7 @@ Branch `feat/estagio-sugestoes-usuarios`, criada a partir de `feat/nota-estagio-
 - Os alertas de GPS impreciso e de local sem coordenadas continuam como estavam.
 - **Pendente (opcional):** avisar *antes* de salvar, para o cadete se aproximar e tentar de novo. Hoje o aluno não tem acesso às coordenadas do local (RLS restrita à administração). Isso exige uma RPC somente leitura, como `internship_my_point_preview(assignment, lat, lng, precisão)`, que devolva só a distância e a situação, e portanto uma migração.
 
-## 3. Lembretes com dias, horas e minutos — implementado localmente, migração não aplicada
+## 3. Lembretes com dias, horas e minutos — em produção; envio aguarda os segredos do Vault
 
 ### Defeito encontrado
 
@@ -53,7 +53,7 @@ Branch `feat/estagio-sugestoes-usuarios`, criada a partir de `feat/nota-estagio-
    `select vault.create_secret('<mesmo valor do CRON_SECRET>','cron_secret');`
 4. Conferir `net._http_response` e `internship_shift_reminder_deliveries` após o primeiro plantão com lembrete.
 
-## 2. Escala do oficial de praia — implementado localmente, migração não aplicada
+## 2. Escala do oficial de praia — em produção
 
 Decisão de 14/12: **um oficial por dia, para todos os postos de praia.**
 
@@ -80,3 +80,12 @@ Decisão de 14/12: **um oficial por dia, para todos os postos de praia.**
 ### Ativação
 
 Com autorização expressa: aplicar a migração via `supabase db query --linked`, em transação, e fazer o deploy do aplicativo, em qualquer ordem. Depois, a Coordenação cadastra os oficiais em "Oficial de praia".
+
+## Aplicação em produção — 14/12/2026
+
+- O `db push` não pôde ser usado (o histórico remoto diverge). Por isso, as duas migrações foram aplicadas em uma única transação via `supabase db query --linked`, junto com os registros `20261214213000` e `20261214223000` em `supabase_migrations.schema_migrations`. Antes disso, um ensaio em produção terminou com erro proposital e foi desfeito: 3 tabelas, 1 agendamento, `pg_net` 0.20.0, 2 versões e 4 políticas.
+- **Dados preservados:** hashes iguais antes e depois em 12 tabelas: programas (1), turnos (719), participações (895), pontos (1.066), execuções de horas (763), avaliações (711), planos de operação (34), escala DOP (84), execuções CFSD (19), assinaturas push (36), lembretes de véspera (96) e notas publicadas (0).
+- **Acessos:** anônimo sem leitura das três tabelas novas; RLS ativa; `authenticated` sem execução das funções de lembrete e do agendador; `service_role` executa a consulta de lembretes devidos. As três tabelas estão vazias.
+- **Agendador:** `internship-shift-reminders` executou às 20h45 com `succeeded`. Sem os segredos do Vault, não chama o aplicativo.
+- **Implantação:** `dpl_3A3LjDfsxkFmVQQsha8eYyGYQ7Gj`, READY, alias `cfo-alunos.vercel.app`, a partir do commit `1c78552` (descendente de `feat/nota-estagio-aluno`, 2ec1105). `/api/jobs/shift-reminders` responde 401 sem o segredo ou com segredo errado.
+- **Pendente:** criar os dois segredos no Vault (seção 3) para ativar o envio. As telas não foram abertas com sessão de aluno ou de Coordenação nesta conferência.

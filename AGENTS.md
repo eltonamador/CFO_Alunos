@@ -248,3 +248,10 @@ A distribuição confirmada pela Coordenação está cadastrada em `internship_p
 - Ian não conseguia publicar o Dia ao 1º Ano porque o programa "Estágio Supervisionado CFO 2026.1" terminava em 13/12. Suas delegações (`internship_administrators` e `schedule_publishers`) já estavam ativas e não foram alteradas.
 - Por determinação da Coordenação, `ends_on` passou para **31/12/2026**, aplicado em produção pela migração `20261214120000_internship_program_extend_2026_12_31.sql`, com o mesmo número no histórico remoto. A guarda de programa publicado foi desligada só nessa transação e já está ativa de novo; a alteração ficou registrada em `audit_logs`. Nova prorrogação exige outra decisão expressa.
 - Teste como Ian, com reversão ao final: a publicação do Dia ao 1º Ano de 14/12 passou. Nenhuma escala foi gravada.
+
+## 24. Sugestões dos usuários do estágio — 14/12/2026
+
+- "Meu Estágio" lista o plantão mais recente primeiro. O alerta de ponto fora do raio mostra a distância, o raio, o excesso, a precisão do GPS e o que fazer. O ponto continua sendo salvo, sem desconto automático.
+- Lembrete dos plantões do estágio com antecedência escolhida pelo cadete (dias, horas e minutos; de 5 minutos a 7 dias), no card "Lembrete dos plantões" em `/aluno/estagio`. `pg_cron` (`internship-shift-reminders`, a cada 5 minutos) chama `/api/jobs/shift-reminders` via `pg_net`; a URL e o `CRON_SECRET` ficam no Vault (`shift_reminders_url`, `cron_secret`). **Sem esses segredos, nada é enviado.** A escala da Academia mantém o lembrete de véspera.
+- Escala do oficial de praia: **um oficial por dia, para todos os postos**, cadastrado somente pela Coordenação em `/coordenacao/estagio/oficiais` e auditado. Aparece no cartão do plantão de praia e como primeira sugestão no convite de avaliação. Não altera turnos ou planos publicados.
+- Migrações `20261214213000` e `20261214223000` aplicadas por transação com registro no histórico remoto. Hashes de 12 tabelas protegidas intactos. Implantação `dpl_3A3LjDfsxkFmVQQsha8eYyGYQ7Gj`, READY, branch `feat/estagio-sugestoes-usuarios`, descendente de `feat/nota-estagio-aluno`. Detalhes em `docs/ESTAGIO_SUGESTOES_USUARIOS_2026_12_14.md`.
