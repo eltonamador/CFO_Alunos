@@ -3,6 +3,49 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      internship_beach_officer_duties: {
+        Row: {
+          id: string;
+          duty_date: string;
+          officer_name: string;
+          phone: string;
+          updated_by: string;
+          updated_at: string;
+        };
+        Insert: { duty_date: string; officer_name: string; phone: string; updated_by?: string };
+        Update: { officer_name?: string; phone?: string };
+        Relationships: [];
+      };
+      internship_shift_reminder_preferences: {
+        Row: { profile_id: string; lead_minutes: number; updated_at: string };
+        Insert: { profile_id: string; lead_minutes: number; updated_at?: string };
+        Update: { profile_id?: string; lead_minutes?: number; updated_at?: string };
+        Relationships: [];
+      };
+      internship_shift_reminder_deliveries: {
+        Row: {
+          id: string;
+          assignment_id: string;
+          profile_id: string;
+          lead_minutes: number;
+          channel: string;
+          recipient_key: string;
+          status: string;
+          lease_token: string;
+          attempts: number;
+          last_error: string | null;
+          sent_at: string | null;
+          updated_at: string;
+        };
+        Insert: never;
+        Update: {
+          status?: string;
+          last_error?: string | null;
+          sent_at?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       internship_modality_limits: {
         Row: {
           id: string;
@@ -5780,6 +5823,28 @@ export type Database = {
       };
     };
     Functions: {
+      internship_due_shift_reminders: {
+        Args: { p_now?: string; p_window_minutes?: number };
+        Returns: {
+          profile_id: string;
+          assignment_id: string;
+          lead_minutes: number;
+          starts_at: string;
+          ends_at: string;
+          activity_name: string;
+          site_name: string;
+        }[];
+      };
+      internship_reserve_shift_reminder: {
+        Args: {
+          p_assignment_id: string;
+          p_profile_id: string;
+          p_lead_minutes: number;
+          p_channel: string;
+          p_recipient_key: string;
+        };
+        Returns: { id: string; lease_token: string }[];
+      };
       internship_prepared_gbm_weeks: {
         Args: { p_program_id: string };
         Returns: {

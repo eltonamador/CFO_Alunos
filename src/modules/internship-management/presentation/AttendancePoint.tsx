@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { recordInternshipPoint } from "./pointActions";
-import { locationLabels, type AttendancePointData } from "../domain/attendance";
+import { formatDistance, locationLabels, type AttendancePointData } from "../domain/attendance";
 import {
   EXIT_AFTER_ENTRY_MINUTES,
   EXIT_BEFORE_END_MINUTES,
@@ -285,18 +285,32 @@ function LocationWarning({ point }: { point: AttendancePointData }) {
   const kind = point.point_type === "entrada" ? "Entrada" : "Saída";
   let title: string;
   let guidance: string;
+  let distance: string | null = null;
+  let steps: string[] = [];
   if (point.location_status === "fora") {
-    title = `${kind} registrada fora do raio.`;
+    title = `Atenção: ${kind.toLowerCase()} registrada fora do raio do local do serviço.`;
+    if (point.distance_m !== null && point.site_radius_m !== null) {
+      distance =
+        `O GPS indicou você a cerca de ${formatDistance(point.distance_m)} do local cadastrado; ` +
+        `o raio aceito é de ${formatDistance(point.site_radius_m)} ` +
+        `(${formatDistance(Math.max(0, point.distance_m - point.site_radius_m))} além do limite, ` +
+        `precisão do aparelho de ${formatDistance(point.accuracy_m)}).`;
+    }
     const nearBoundary =
       point.distance_m !== null &&
       point.site_radius_m !== null &&
       point.distance_m - point.accuracy_m <= point.site_radius_m;
     guidance =
-      "Cadete, registre a entrada e a saída dentro do raio, no local do serviço, para comprovar sua presença. " +
+      "Este ponto foi salvo assim e não precisa ser repetido. Ele fica com alerta para conferência da Coordenação, sem desconto automático das horas previstas. " +
       (nearBoundary
-        ? "A margem de precisão do GPS alcança o raio; pode haver oscilação na localização. "
-        : "Se você estava no local, a localização pode ter oscilado; informe a Coordenação para conferir o GPS e o local cadastrado. ") +
-      "Este ponto foi salvo e não precisa ser repetido. Não há desconto automático das horas previstas.";
+        ? "A margem de precisão do GPS alcança o raio; pode haver oscilação na localização."
+        : "Se você estava no local, a localização pode ter oscilado ou o local cadastrado pode estar desatualizado.");
+    steps = [
+      point.point_type === "entrada"
+        ? "Se ainda não chegou ao local do serviço, dirija-se a ele. Na saída, registre ainda dentro do raio, antes de deixar o local."
+        : "Nas próximas vezes, registre a saída ainda dentro do raio, antes de deixar o local.",
+      "Se você estava no local ou havia motivo para estar fora (por exemplo, apoio externo ou falha do GPS), informe a Coordenação para a conferência.",
+    ];
   } else if (point.location_status === "impreciso") {
     title = `${kind} registrada com GPS impreciso.`;
     guidance =
@@ -315,7 +329,18 @@ function LocationWarning({ point }: { point: AttendancePointData }) {
       className="space-y-1 rounded-md border border-amber-400 bg-amber-50 p-3 text-amber-950 dark:bg-amber-950/30 dark:text-amber-100"
     >
       <p className="font-semibold">{title}</p>
+      {distance && <p className="font-medium">{distance}</p>}
       <p>{guidance}</p>
+      {steps.length > 0 && (
+        <>
+          <p className="font-semibold">O que fazer:</p>
+          <ul className="list-disc space-y-1 pl-5">
+            {steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }

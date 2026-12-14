@@ -151,10 +151,20 @@ describe("ponto com GPS", () => {
       fireEvent.click(button);
       const alert = await screen.findByRole("alert");
       expect(alert).toHaveTextContent(
-        `${kind === "entrada" ? "Entrada" : "Saída"} registrada fora do raio`,
+        `Atenção: ${kind === "entrada" ? "entrada" : "saída"} registrada fora do raio do local do serviço`,
       );
-      expect(alert).toHaveTextContent("registre a entrada e a saída dentro do raio");
-      expect(alert).toHaveTextContent("Não há desconto automático das horas previstas");
+      expect(alert).toHaveTextContent(
+        "O GPS indicou você a cerca de 1,5 km do local cadastrado; o raio aceito é de 200 m (1,3 km além do limite, precisão do aparelho de 10 m).",
+      );
+      expect(alert).toHaveTextContent("O que fazer:");
+      expect(alert).toHaveTextContent(
+        kind === "entrada"
+          ? "Se ainda não chegou ao local do serviço, dirija-se a ele"
+          : "registre a saída ainda dentro do raio, antes de deixar o local",
+      );
+      expect(alert).toHaveTextContent("informe a Coordenação para a conferência");
+      expect(alert).toHaveTextContent("sem desconto automático das horas previstas");
+      expect(alert).toHaveTextContent("não precisa ser repetido");
       expect(screen.getByText(/distância aproximada do local 1500 m/)).toHaveTextContent(
         "raio 200 m",
       );
@@ -186,6 +196,9 @@ describe("ponto com GPS", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(
       "A margem de precisão do GPS alcança o raio",
     );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "cerca de 205 m do local cadastrado; o raio aceito é de 200 m (5 m além do limite",
+    );
     expect(locate).not.toHaveBeenCalled();
   });
   it.each([
@@ -203,6 +216,7 @@ describe("ponto com GPS", () => {
     );
     expect(screen.getByRole("alert")).toHaveTextContent(guidance);
     expect(screen.getByRole("alert")).not.toHaveTextContent("registrada fora do raio");
+    expect(screen.getByRole("alert")).not.toHaveTextContent("O que fazer");
   });
   it("preserva a exceção de praia sem alerta de raio fixo", () => {
     render(

@@ -17,3 +17,9 @@ export type AttendancePointData = {
   location_status: string;
   supervisor_name: string | null;
 };
+
+const kmFormat = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+/** Distância legível ao cadete: "850 m" ou "1,5 km". */
+export function formatDistance(meters: number) {
+  return meters >= 1000 ? `${kmFormat.format(meters / 1000)} km` : `${Math.round(meters)} m`;
+}

@@ -167,3 +167,29 @@ export function officerChoicesForShift(
     ...verified.filter((contact) => !choices.some((item) => matches(item, contact))),
   ];
 }
+
+export type BeachOfficerDuty = { duty_date: string; officer_name: string; phone: string };
+
+/** Oficial de praia escalado para o dia (Belém) do plantão; um por dia, para todos os postos. */
+export function beachOfficerForShift(
+  startsAt: string,
+  duties: readonly BeachOfficerDuty[],
+): BeachOfficerDuty | null {
+  const date = belemDate(startsAt);
+  return duties.find((duty) => duty.duty_date === date) ?? null;
+}
+
+/** Sugere primeiro o oficial de praia escalado, sem repetir um contato já confirmado. */
+export function withBeachOfficer(
+  contacts: OfficerContact[],
+  duty: BeachOfficerDuty | null,
+): OfficerContact[] {
+  if (!duty) return contacts;
+  const same = (contact: OfficerContact) =>
+    contact.officer_name.toLocaleLowerCase("pt-BR") ===
+      duty.officer_name.toLocaleLowerCase("pt-BR") && contact.phone === duty.phone;
+  return [
+    { officer_name: duty.officer_name, phone: duty.phone, source: "roster-praia" },
+    ...contacts.filter((contact) => !same(contact)),
+  ];
+}

@@ -1,7 +1,7 @@
 export type OfficerContact = {
   officer_name: string;
   phone: string;
-  source?: "roster" | "roster-superior";
+  source?: "roster" | "roster-superior" | "roster-praia";
 };
 
 export function formatOfficerPhone(phone: string) {

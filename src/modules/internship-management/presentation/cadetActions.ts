@@ -5,6 +5,11 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getSession } from "@/modules/identity/presentation/session";
+import {
+  SHIFT_REMINDER_MAX_MINUTES,
+  SHIFT_REMINDER_MIN_MINUTES,
+  leadMinutesFromParts,
+} from "../domain/shiftReminders";
 
 const path = "/aluno/estagio";
 
@@ -59,4 +64,38 @@ export async function reportInternshipEarlyExitAction(formData: FormData): Promi
     reported_by: session.userId,
   });
   resultUrl(error ? "falha_relato" : "saida_registrada");
+}
+
+const reminderSchema = z.object({
+  days: z.coerce.number().int().min(0).max(7),
+  hours: z.coerce.number().int().min(0).max(23),
+  minutes: z.coerce.number().int().min(0).max(59),
+});
+
+export async function saveShiftReminderAction(formData: FormData): Promise<void> {
+  const { session, supabase } = await requireCadet();
+  const parsed = reminderSchema.safeParse({
+    days: formData.get("days") || 0,
+    hours: formData.get("hours") || 0,
+    minutes: formData.get("minutes") || 0,
+  });
+  if (!parsed.success) resultUrl("lembrete_invalido");
+  const leadMinutes = leadMinutesFromParts(parsed.data);
+  if (leadMinutes < SHIFT_REMINDER_MIN_MINUTES || leadMinutes > SHIFT_REMINDER_MAX_MINUTES)
+    resultUrl("lembrete_invalido");
+  const { error } = await supabase.from("internship_shift_reminder_preferences").upsert({
+    profile_id: session.userId,
+    lead_minutes: leadMinutes,
+    updated_at: new Date().toISOString(),
+  });
+  resultUrl(error ? "falha_lembrete" : "lembrete_salvo");
+}
+
+export async function disableShiftReminderAction(): Promise<void> {
+  const { session, supabase } = await requireCadet();
+  const { error } = await supabase
+    .from("internship_shift_reminder_preferences")
+    .delete()
+    .eq("profile_id", session.userId);
+  resultUrl(error ? "falha_lembrete" : "lembrete_desativado");
 }

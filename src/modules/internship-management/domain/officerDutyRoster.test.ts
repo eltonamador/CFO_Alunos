@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  beachOfficerForShift,
   belemDate,
   officerChoicesForShift,
+  withBeachOfficer,
   officerDutiesOn,
   OFFICER_DUTIES,
 } from "./officerDutyRoster";
@@ -68,5 +70,27 @@ describe("escala DOP 0121/2026", () => {
       { officer_name: "CAP NOVO", phone: "5596993334444", source: "roster" },
       { officer_name: "MAJ NOVA", phone: "5596991112222", source: "roster-superior" },
     ]);
+  });
+});
+
+describe("escala do oficial de praia", () => {
+  const duty = { duty_date: "2026-12-19", officer_name: "CAP PRAIA", phone: "5596991234567" };
+  const duties = [duty];
+  it("escolhe o oficial pela data de Belém do plantão", () => {
+    expect(beachOfficerForShift("2026-12-19T13:00:00Z", duties)).toEqual(duty);
+    // 01h30 UTC do dia 20 ainda é dia 19 em Belém.
+    expect(beachOfficerForShift("2026-12-20T01:30:00Z", duties)).toEqual(duty);
+    expect(beachOfficerForShift("2026-12-20T13:00:00Z", duties)).toBeNull();
+  });
+  it("sugere primeiro o oficial de praia sem repetir o contato já confirmado", () => {
+    const verified = [
+      { officer_name: "cap praia", phone: "5596991234567" },
+      { officer_name: "TEN OUTRO", phone: "5596990000000" },
+    ];
+    expect(withBeachOfficer(verified, duty)).toEqual([
+      { officer_name: "CAP PRAIA", phone: "5596991234567", source: "roster-praia" },
+      { officer_name: "TEN OUTRO", phone: "5596990000000" },
+    ]);
+    expect(withBeachOfficer(verified, null)).toBe(verified);
   });
 });

@@ -25,11 +25,18 @@ import {
   type OfficerContact,
 } from "@/modules/internship-management/domain/officerContact";
 import {
+  beachOfficerForShift,
   belemDate,
   officerChoicesForShift,
   scheduledOfficerForShift,
+  withBeachOfficer,
 } from "@/modules/internship-management/domain/officerDutyRoster";
-import { loadOfficerDutiesForDates } from "@/modules/internship-management/infrastructure/officerRosters";
+import {
+  loadBeachOfficersForDates,
+  loadOfficerDutiesForDates,
+} from "@/modules/internship-management/infrastructure/officerRosters";
+import { newestShiftsFirst } from "@/modules/internship-management/domain/myShifts";
+import { ShiftReminderPreference } from "@/modules/internship-management/presentation/ShiftReminderPreference";
 import { isBorisDemoAccount } from "@/modules/internship-management/infrastructure/borisDemoAccess";
 import { BorisInternshipDemo } from "@/modules/internship-management/presentation/BorisInternshipDemo";
 
@@ -42,6 +49,10 @@ const feedback: Record<string, string> = {
     "Seu relato de saída foi enviado à Coordenação. Ele não altera automaticamente as horas homologadas.",
   relato_invalido: "Revise os dados informados.",
   falha_relato: "Não foi possível registrar. Confira se o plantão ainda está publicado.",
+  lembrete_salvo: "Lembrete dos plantões salvo.",
+  lembrete_desativado: "Lembrete dos plantões desativado.",
+  lembrete_invalido: "Informe uma antecedência entre 5 minutos e 7 dias.",
+  falha_lembrete: "Não foi possível salvar o lembrete. Tente novamente.",
 };
 
 function dateTime(value: string) {
@@ -99,7 +110,7 @@ export default async function MyInternshipPage({
       </Card>
     );
   }
-  const [evaluationResult, invitationResult, officerResult, dopDuties, scoreResult] = await Promise.all([
+  const [evaluationResult, invitationResult, officerResult, dopDuties, scoreResult, reminderResult, beachOfficers] = await Promise.all([
     supabase.rpc("internship_my_evaluations"),
     supabase.rpc("internship_my_evaluation_invites"),
     programResult.data && scheduleResult.data?.length
@@ -109,6 +120,16 @@ export default async function MyInternshipPage({
       (scheduleResult.data ?? []).map((shift) => belemDate(shift.starts_at)),
     ).catch(() => []),
     supabase.rpc("internship_my_score"),
+    supabase
+      .from("internship_shift_reminder_preferences")
+      .select("lead_minutes")
+      .eq("profile_id", session.userId)
+      .maybeSingle(),
+    loadBeachOfficersForDates(
+      (scheduleResult.data ?? [])
+        .filter((shift) => shift.activity_code === "guarda_vida")
+        .map((shift) => belemDate(shift.starts_at)),
+    ),
   ]);
   // Só existe após publicação expressa da Coordenação; em erro, não exibe nada.
   const score = scoreResult.error ? null : (scoreResult.data as unknown as ScoreReleasePayload | null);
@@ -187,10 +208,14 @@ export default async function MyInternshipPage({
       )}
       <section className="space-y-3">
         <h2 className="font-display text-xl font-semibold">Meus plantões</h2>
+        {/* Sem a tabela (migração ainda não aplicada) ou em falha de leitura, a opção fica oculta. */}
+        {!reminderResult.error && (
+          <ShiftReminderPreference leadMinutes={reminderResult.data?.lead_minutes ?? null} />
+        )}
         {(scheduleResult.data ?? []).length === 0 ? (
           <p className="text-sm text-muted-foreground">Nenhum plantão publicado para você.</p>
         ) : (
-          (scheduleResult.data ?? []).map((shift) => {
+          newestShiftsFirst(scheduleResult.data ?? []).map((shift) => {
             const assignmentPoints = (pointResult.data ?? []).filter(
               (point) => point.assignment_id === shift.assignment_id,
             );
@@ -211,6 +236,10 @@ export default async function MyInternshipPage({
               (point) => point.assignment_id === shift.assignment_id && point.supervisor_name,
             )?.supervisor_name;
             const dopDuty = scheduledOfficerForShift(shift.site_name, shift.starts_at, dopDuties);
+            const beachOfficer =
+              shift.activity_code === "guarda_vida"
+                ? beachOfficerForShift(shift.starts_at, beachOfficers)
+                : null;
             return (
               <Card key={shift.assignment_id}>
                 <CardHeader>
@@ -240,6 +269,13 @@ export default async function MyInternshipPage({
                         ? `${dopDuty.officer_name} · ${formatOfficerPhone(dopDuty.phone)}`
                         : "sem oficial designado neste GBM"}
                       . Confirme quem acompanhou o serviço antes de enviar a avaliação.
+                    </p>
+                  )}
+                  {beachOfficer && (
+                    <p className="rounded-md border bg-muted/40 p-2 text-sm">
+                      Oficial de praia (escala): {beachOfficer.officer_name} ·{" "}
+                      {formatOfficerPhone(beachOfficer.phone)}. Confirme quem acompanhou o serviço
+                      antes de enviar a avaliação.
                     </p>
                   )}
                   {started ? (
@@ -324,11 +360,14 @@ export default async function MyInternshipPage({
                               undefined
                             }
                             recipientContact={invitation?.recipient_contact}
-                            contacts={officerChoicesForShift(
-                              shift.site_name,
-                              shift.starts_at,
-                              (officerResult.data ?? []) as OfficerContact[],
-                              dopDuties,
+                            contacts={withBeachOfficer(
+                              officerChoicesForShift(
+                                shift.site_name,
+                                shift.starts_at,
+                                (officerResult.data ?? []) as OfficerContact[],
+                                dopDuties,
+                              ),
+                              beachOfficer,
                             )}
                           />
                         </>

@@ -42,3 +42,14 @@ describe("escolha do oficial", () => {
     expect(screen.getByText(/Os oficiais aparecem aqui após/)).toBeInTheDocument();
   });
 });
+
+it("identifica a sugestão vinda da escala do oficial de praia", () => {
+  render(
+    <OfficerContactFields
+      contacts={[{ officer_name: "CAP PRAIA", phone: "5596991234567", source: "roster-praia" }]}
+    />,
+  );
+  expect(
+    screen.getByRole("option", { name: /CAP PRAIA.*oficial de praia · escala/ }),
+  ).toBeInTheDocument();
+});

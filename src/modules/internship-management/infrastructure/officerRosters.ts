@@ -4,6 +4,7 @@ import {
   OFFICER_DUTIES,
   OFFICER_ROSTER_DATES,
   OFFICER_ROSTER_SOURCE,
+  type BeachOfficerDuty,
   type OfficerDuty,
 } from "../domain/officerDutyRoster";
 
@@ -168,4 +169,25 @@ export async function listOfficerRosterDocuments() {
     .limit(30);
   if (documents.error) throw new Error("Não foi possível carregar os PDFs DOP.");
   return documents.data ?? [];
+}
+
+/** Escala do oficial de praia nas datas pedidas; sem tabela ou em falha, não sugere ninguém. */
+export async function loadBeachOfficersForDates(dates: string[]): Promise<BeachOfficerDuty[]> {
+  const unique = [...new Set(dates)];
+  if (!unique.length) return [];
+  const { data, error } = await createSupabaseServerClient()
+    .from("internship_beach_officer_duties")
+    .select("duty_date, officer_name, phone")
+    .in("duty_date", unique);
+  return error ? [] : (data ?? []);
+}
+
+export async function listBeachOfficers(from: string) {
+  const { data, error } = await createSupabaseServerClient()
+    .from("internship_beach_officer_duties")
+    .select("duty_date, officer_name, phone, updated_at")
+    .gte("duty_date", from)
+    .order("duty_date")
+    .limit(120);
+  return error ? null : (data ?? []);
 }

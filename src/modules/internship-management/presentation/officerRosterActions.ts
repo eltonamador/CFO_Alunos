@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/types";
@@ -79,4 +80,52 @@ export async function publishOfficerRosterAction(
     ok: true,
     message: "Escala DOP publicada. A consulta e as sugestões de contato foram atualizadas.",
   };
+}
+
+const beachPath = "/coordenacao/estagio/oficiais";
+
+function beachResult(result: string): never {
+  for (const path of [beachPath, "/aluno/estagio"]) revalidatePath(path);
+  redirect(`${beachPath}?praia=${result}#oficial-praia`);
+}
+
+async function requireCoordination() {
+  const session = await getSession();
+  if (!session?.active || session.isFirstAccess || session.role !== "coordenacao")
+    throw new Error("Somente a Coordenação pode cadastrar o oficial de praia.");
+}
+
+const beachSchema = z.object({
+  dutyDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  officerName: z.string().trim().min(3).max(120),
+  phone: z.string().max(32),
+});
+
+export async function saveBeachOfficerAction(formData: FormData): Promise<void> {
+  await requireCoordination();
+  const parsed = beachSchema.safeParse({
+    dutyDate: formData.get("dutyDate"),
+    officerName: formData.get("officerName"),
+    phone: formData.get("phone"),
+  });
+  const phone = parsed.success ? normalizeOfficerPhone(parsed.data.phone) : null;
+  if (!parsed.success || !phone) beachResult("invalido");
+  const { error } = await createSupabaseServerClient()
+    .from("internship_beach_officer_duties")
+    .upsert(
+      { duty_date: parsed.data.dutyDate, officer_name: parsed.data.officerName, phone },
+      { onConflict: "duty_date" },
+    );
+  beachResult(error ? "falha" : "salvo");
+}
+
+export async function removeBeachOfficerAction(formData: FormData): Promise<void> {
+  await requireCoordination();
+  const parsed = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).safeParse(formData.get("dutyDate"));
+  if (!parsed.success) beachResult("invalido");
+  const { error } = await createSupabaseServerClient()
+    .from("internship_beach_officer_duties")
+    .delete()
+    .eq("duty_date", parsed.data);
+  beachResult(error ? "falha" : "removido");
 }

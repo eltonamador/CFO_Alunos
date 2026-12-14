@@ -47,13 +47,15 @@ export function OfficerContactFields({
                 ? "previsto no GBM · escala DOP"
                 : contact.source === "roster-superior"
                   ? "Superior de Dia · escala DOP"
-                  : "contato confirmado"}
+                  : contact.source === "roster-praia"
+                    ? "oficial de praia · escala"
+                    : "contato confirmado"}
             </option>
           ))}
         </select>
         <p className="text-xs text-muted-foreground">
           {contacts.length
-            ? "A escala DOP indica quem estava previsto, mas pode mudar. Confirme com quem acompanhou seu plantão e confira o telefone antes de enviar."
+            ? "A escala indica quem estava previsto, mas pode mudar. Confirme com quem acompanhou seu plantão e confira o telefone antes de enviar."
             : "Os oficiais aparecem aqui após a Coordenação confirmar o contato na avaliação. Informe o nome e o número abaixo."}
         </p>
       </div>
