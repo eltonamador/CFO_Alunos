@@ -69,3 +69,28 @@ Nova seção **"Nota do estágio"** em `/aluno/estagio`, abaixo das fichas que e
 - **Diferença de 0,01 por arredondamento** quando o aluno refaz a conta com valores exibidos. Mitigação: o texto da regra explica o arredondamento ao final, e a nota do plantão é armazenada com duas casas.
 - **Desempenho:** a consulta da Coordenação estourou o tempo limite hoje (57014). A RPC do aluno deve ler só os dados dele (ou o retrato congelado), nunca o workspace inteiro.
 - **Mudança de nota após publicação** (correção de ficha): sem o retrato congelado, a nota mudaria sozinha. Daí a recomendação do ponto 3.2.
+
+## 6. Preparação implementada (14/12/2026), sem aplicar e sem publicar
+
+Branch `feat/nota-estagio-aluno`. **Migração não aplicada no banco remoto, sem deploy e sem publicação.** As decisões em aberto seguiram as recomendações do item 3: exibir NC e NT, congelar a nota publicada, mostrar a faixa pedagógica e nenhum cadete pré-selecionado para publicação.
+
+- Migração `20261214200000_internship_score_student_release.sql`:
+  - tabela `internship_score_releases`, com retratos versionados, leitura exclusiva da Coordenação e sem escrita direta;
+  - `list()` passa a delegar para `list_for(p_student)`, com o mesmo resultado, conferido em teste;
+  - prévia (`internship_score_release_preview`), publicação atômica com bloqueios (`internship_score_release_publish`) e retirada com motivo (`internship_score_release_withdraw`);
+  - leitura do aluno (`internship_my_score`): só o próprio retrato vigente; antes da publicação, nada.
+- **Bloqueios de publicação:** modalidade sem nota válida; registro fora da média por motivo diferente da observação mínima; avaliação liberada ainda sem conversão.
+- **Publicação:** cada nova publicação gera uma nova versão e substitui a anterior sem apagá-la. Republicar sem mudança não cria versão.
+- **Telas:**
+  - `/coordenacao/estagio/pontuacao/publicacao`: status por cadete, "Prévia como aluno", publicar e retirar. Publicar exige fundamento e confirmação expressa, e é feito em lotes de 5 cadetes.
+  - `/aluno/estagio`: seção "Nota do estágio", que só aparece com retrato publicado. As datas dos plantões levam à ficha correspondente.
+- **Testes:**
+  - suíte PGlite: 498 verificações, sendo 50 novas (cálculo, retrato, versões, atomicidade, perfis e RLS);
+  - Vitest: 11 novos;
+  - módulo de estágio: 799 aprovados e 1 falha anterior, sem relação com este trabalho (`WeeklyPlanningForm`, posto preparado);
+  - TypeScript e ESLint sem erros.
+- **Para colocar em produção,** com autorização expressa:
+  1. `db push` da migração;
+  2. deploy;
+  3. conferir a prévia de alguns cadetes;
+  4. publicar somente após a ata da reunião.

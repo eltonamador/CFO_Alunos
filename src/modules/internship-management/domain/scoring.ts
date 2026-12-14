@@ -285,3 +285,35 @@ export type ScoreWorkspaceData = {
   averages: ScoreAverages;
   calculatedAt: string;
 };
+
+/** Retrato da nota do estágio (Anexo IV) exibido ao aluno após publicação da Coordenação. */
+export type ScoreReleasePayload = {
+  version: string;
+  studentNumber: string | null;
+  warName: string | null;
+  finalScore: number | null;
+  band: { label: string; range: string } | null;
+  modalities: {
+    code: ScoreModality;
+    label: string;
+    score: number | null;
+    count: number;
+    services: {
+      evaluationId: string;
+      startsAt: string;
+      commonScore: number | null;
+      technicalScore: number | null;
+      score: number;
+    }[];
+  }[];
+  notComputed: {
+    evaluationId: string;
+    startsAt: string;
+    modality: ScoreModality;
+    reason: "observacao_minima" | "pendencia";
+  }[];
+  blockers?: string[];
+  calculatedAt: string;
+  publishedAt?: string;
+  releaseVersion?: number;
+};

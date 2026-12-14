@@ -496,6 +496,7 @@ try {
  await db.exec('reset role;set role anon');await deny('select public.internship_score_workspace()');await deny('select internship_scoring.with_overall_partial($1)',[{}]);await db.exec('reset role');
  check(await scalar("select md5(string_agg(to_jsonb(c)::text,'' order by id)) from internship_score_conversions c"),generalConversionsHash,'média geral não altera notas');
  await (await import('./test-internship-evaluation-v3.mjs')).testEvaluationV3({db,scalar,check,deny,coord,student});
+ await (await import('./test-internship-score-release-db.mjs')).testScoreRelease({db,scalar,check,deny,coord});
  console.log(`${count} verificações aprovadas: cálculos, lacunas, cobertura, versões, idempotência, revisão, reversão, diagnóstico, média geral parcial e perfis.`);
  if(process.env.CFO_SCORE_SOURCES){
   const sources=JSON.parse(await readFile(process.env.CFO_SCORE_SOURCES,'utf8'));const output=[];

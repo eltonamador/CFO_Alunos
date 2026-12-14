@@ -1,4 +1,6 @@
 import { EvaluationResult } from "@/modules/internship-management/presentation/EvaluationResult";
+import { InternshipScoreSummary } from "@/modules/internship-management/presentation/InternshipScoreSummary";
+import type { ScoreReleasePayload } from "@/modules/internship-management/domain/scoring";
 import { LeadershipHours } from "@/modules/internship-management/presentation/LeadershipHours";
 import { isCfsdActivity } from "@/modules/internship-management/domain/cfsd";
 import { OfficerDutyToday } from "@/components/app/internship/OfficerDutyToday";
@@ -97,7 +99,7 @@ export default async function MyInternshipPage({
       </Card>
     );
   }
-  const [evaluationResult, invitationResult, officerResult, dopDuties] = await Promise.all([
+  const [evaluationResult, invitationResult, officerResult, dopDuties, scoreResult] = await Promise.all([
     supabase.rpc("internship_my_evaluations"),
     supabase.rpc("internship_my_evaluation_invites"),
     programResult.data && scheduleResult.data?.length
@@ -106,7 +108,10 @@ export default async function MyInternshipPage({
     loadOfficerDutiesForDates(
       (scheduleResult.data ?? []).map((shift) => belemDate(shift.starts_at)),
     ).catch(() => []),
+    supabase.rpc("internship_my_score"),
   ]);
+  // Só existe após publicação expressa da Coordenação; em erro, não exibe nada.
+  const score = scoreResult.error ? null : (scoreResult.data as unknown as ScoreReleasePayload | null);
   const invitations = (invitationResult.data ?? []) as {
     assignment_id: string;
     id: string;
@@ -392,6 +397,7 @@ export default async function MyInternshipPage({
           })
         )}
       </section>
+      {score && <InternshipScoreSummary score={score} />}
       <section className="space-y-3">
         <h2 className="font-display text-2xl font-semibold">Minhas avaliações</h2>
         {evaluationResult.error ? (
@@ -402,7 +408,11 @@ export default async function MyInternshipPage({
           </p>
         ) : (
           evaluations.map((e) => (
-            <details key={e.id} className="rounded-lg border bg-card p-4 text-sm">
+            <details
+              key={e.id}
+              id={`avaliacao-${e.id}`}
+              className="rounded-lg border bg-card p-4 text-sm"
+            >
               <summary className="cursor-pointer font-semibold">
                 {e.context.activity_name} · {e.context.site_name} ·{" "}
                 {evaluationDate(e.context.starts_at)}

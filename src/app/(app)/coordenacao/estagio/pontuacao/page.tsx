@@ -27,8 +27,12 @@ export default async function InternshipScores() {
       <div className="space-y-2 rounded-lg border bg-muted p-4 text-sm">
         <p>
           Os resultados internos não compõem automaticamente a nota oficial. Acesso exclusivo da
-          Coordenação, que poderá apresentar o registro ao cadete quando houver questionamento. As
-          notas não são exibidas no portal do aluno.
+          Coordenação, que poderá apresentar o registro ao cadete quando houver questionamento. O
+          cadete só vê a nota depois de publicada em{" "}
+          <a href="/coordenacao/estagio/pontuacao/publicacao" className="text-primary underline">
+            Nota do estágio ao aluno
+          </a>
+          .
         </p>
         <p>
           A = 10 · E = 8 · R = 5 · I = 0 na ficha v3. N é excluído da média. Campos vazios
@@ -42,9 +46,8 @@ export default async function InternshipScores() {
           as notas de origem.
         </p>
         <p>
-          Exceção restrita aos 24 históricos identificados: nota interna do registro = média do
-          bloco comum (100%), mantendo os dois N técnicos. Não prevista no Anexo IV; o
-          aproveitamento oficial depende de formalização.
+          A exceção dos 24 históricos pelo bloco comum foi revogada em 14/12/2026: o fechamento segue
+          o Anexo IV em todos os plantões.
         </p>
         <p>
           Parâmetros fornecidos pela Coordenação para esta implantação. A norma orienta a aplicação

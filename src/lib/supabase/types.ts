@@ -59,6 +59,23 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      internship_score_releases: {
+        Row: {
+          id: string;
+          student_id: string;
+          version: number;
+          payload: Json;
+          reason: string;
+          published_at: string;
+          published_by: string;
+          withdrawn_at: string | null;
+          withdrawn_by: string | null;
+          withdraw_reason: string | null;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       internship_scale_numbers: {
         Row: {
           voided_at: string | null;
@@ -5875,6 +5892,16 @@ export type Database = {
       };
       internship_score_preview: { Args: Record<PropertyKey, never>; Returns: Json };
       internship_score_workspace: { Args: Record<PropertyKey, never>; Returns: Json };
+      internship_score_release_preview: { Args: { p_student_id: string }; Returns: Json };
+      internship_score_release_publish: {
+        Args: { p_student_ids: string[]; p_reason: string };
+        Returns: Json;
+      };
+      internship_score_release_withdraw: {
+        Args: { p_student_ids: string[]; p_reason: string };
+        Returns: number;
+      };
+      internship_my_score: { Args: Record<PropertyKey, never>; Returns: Json };
       internship_score_list: { Args: Record<PropertyKey, never>; Returns: Json };
       internship_score_process: {
         Args: { p_hash: string; p_applicability: string; p_reason: string };

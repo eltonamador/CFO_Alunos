@@ -241,7 +241,7 @@ A distribuição confirmada pela Coordenação está cadastrada em `internship_p
 
 - A Coordenação decidiu apurar as notas **exclusivamente pelo Anexo IV, para todos os plantões**, inclusive os anteriores a 12/10. Exigir 50% dos critérios em cada bloco e aplicar NC 40% / NT 60%. A ficha abaixo do mínimo fica no histórico e fora da média. Fica sem efeito o aproveitamento de 100% do bloco comum autorizado em 15/10.
 - As 24 conversões `pacote1-historico-comum-v1` foram revogadas pela tela de Pontuação ("Revogar somente a conversão"), com motivo registrado. Resultado: **463 notas, 0 exceções, 0 pendentes**. Fichas, conceitos e horas preservados. **Não restaurar nem estender a exceção** sem nova decisão. Não aplicar a regra do bloco comum a outras fichas.
-- Notas continuam exclusivas da Coordenação. A publicação ao aluno depende de decisão da reunião da Coordenação; o plano está em `docs/ESTAGIO_PLANO_PUBLICACAO_NOTAS_ALUNO.md`. Detalhes em `docs/ESTAGIO_FECHAMENTO_ANEXO_IV_2026_12_14.md`.
+- Notas continuam exclusivas da Coordenação. A publicação ao aluno depende de decisão da reunião da Coordenação; o plano está em `docs/ESTAGIO_PLANO_PUBLICACAO_NOTAS_ALUNO.md`. A preparação está na branch `feat/nota-estagio-aluno`, com migração `20261214200000_internship_score_student_release.sql` **não aplicada** e sem deploy. Publicar só após a ata e por ação deliberada na tela da Coordenação. Detalhes em `docs/ESTAGIO_FECHAMENTO_ANEXO_IV_2026_12_14.md`.
 
 ## Prorrogação do estágio até 31/12/2026 — 14/12/2026
 

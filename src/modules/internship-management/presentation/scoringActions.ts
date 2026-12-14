@@ -168,3 +168,49 @@ export async function reviewInternalScore(form: FormData) {
   revalidatePath(path);
   return { success: true };
 }
+
+const releasePath = "/coordenacao/estagio/pontuacao/publicacao";
+const releaseForm = z.object({
+  studentIds: z.array(uuid).min(1),
+  reason: z.string().trim().min(10).max(2000),
+});
+/** Publica ou retira a nota do estágio ao aluno, em lotes pequenos para não exceder o tempo do banco. */
+async function changeRelease(form: FormData, publish: boolean) {
+  await requireScoreCoordination();
+  const parsed = releaseForm.safeParse({
+    studentIds: [...new Set(form.getAll("studentId").map(String))],
+    reason: form.get("reason"),
+  });
+  if (!parsed.success)
+    return { error: "Selecione os cadetes e registre o fundamento (mínimo de 10 caracteres)." };
+  if (publish && form.get("confirm") !== "sim")
+    return { error: "Confirme que a Coordenação autorizou a publicação." };
+  const db = createSupabaseServerClient();
+  let done = 0;
+  for (let i = 0; i < parsed.data.studentIds.length; i += 5) {
+    const ids = parsed.data.studentIds.slice(i, i + 5);
+    const { data, error } = publish
+      ? await db.rpc("internship_score_release_publish", {
+          p_student_ids: ids,
+          p_reason: parsed.data.reason,
+        })
+      : await db.rpc("internship_score_release_withdraw", {
+          p_student_ids: ids,
+          p_reason: parsed.data.reason,
+        });
+    if (error) {
+      revalidatePath(releasePath);
+      return { error: `${failure(error).error} Concluídos antes da falha: ${done}.` };
+    }
+    done += publish ? (data as { published: number }).published : (data as number);
+  }
+  revalidatePath(releasePath);
+  revalidatePath("/aluno/estagio");
+  return { success: true, count: done };
+}
+export async function publishScoreRelease(form: FormData) {
+  return changeRelease(form, true);
+}
+export async function withdrawScoreRelease(form: FormData) {
+  return changeRelease(form, false);
+}
