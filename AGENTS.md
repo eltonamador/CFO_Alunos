@@ -139,7 +139,7 @@ Ao carregar este repositório, consulte `docs/PROXIMAS_TAREFAS.md` para ver o ba
 
 - Nova ficha com I — Insuficiente (zero observado) e fato observado mais orientação/providência obrigatórios para R ou I em qualquer bloco. Preservar os seis critérios comuns e os dois técnicos agrupados; não criar respostas retroativas. Transcrição física identifica o modelo recebido; novos envios digitais usam v3.
 - Cálculo `anexo-iv-ficha3-v1` arredonda cada bloco e a nota ponderada 40%/60% para duas casas. Médias derivadas v2 arredondam ao final usando as notas armazenadas. N fica fora da média; vazio não é N nem zero. Mínimo observado: três comuns e um técnico, com todos os campos respondidos.
-- Cálculos e decisões antigos, 24 exceções históricas e homologação interna automática preservados. Revogação/revisão não são sobrescritas. Notas e médias são exclusivas da Coordenação, sem nota final ou divulgação aos alunos. Vigência e uso acadêmico dos históricos dependem de formalização.
+- Cálculos e decisões antigos e homologação interna automática preservados. As 24 exceções históricas foram revogadas em 14/12/2026 (ver seção 23). Revogação/revisão não são sobrescritas. Notas e médias são exclusivas da Coordenação, sem nota final ou divulgação aos alunos. Vigência e uso acadêmico dos históricos dependem de formalização.
 - Publicação `dpl_2aWWV556dJU4banv6ndeuKHE7aF6`, READY e PROMOTED; migration `20261016164723_internship_evaluation_annex_iv_v3.sql`. 671 verificações de banco e 53 testes de aplicação aprovados. Produção: 148 notas incluídas, duas pendentes, 75/90 médias internas e 69/90 sem exceções; nenhuma nota exibida mudou. Avaliações, conversões, decisões, plantões e participações conferidos por hash e intactos. Detalhes e pendências humanas: `docs/ESTAGIO_FICHA_ANEXO_IV_V3.md`.
 
 ## 13. Apoio ao CFSD T5 e Liderança — publicado em 14/11/2026
@@ -236,3 +236,9 @@ Ao carregar este repositório, consulte `docs/PROXIMAS_TAREFAS.md` para ver o ba
 ## Prévia final de GBM de 07 a 13/12/2026
 
 A distribuição confirmada pela Coordenação está cadastrada em `internship_prepared_week_slots`. O formulário **Gerar escala de GBM** recupera 58 postos, sendo 42 regulares e 16 complementares, no total de 732h. A semana não tem praia nem plantões de J. Borges. Gabriel já supera a meta na base comprometida e os outros 28 cadetes recebem os plantões da prévia. A geração reconfere a disponibilidade e a publicação continua a cargo do escalante. As 250h dos 29 são uma projeção condicionada à execução e à homologação. Consultar a agenda e as publicações antes de repetir qualquer operação sobre essa semana.
+
+## 23. Fechamento das notas pelo Anexo IV — 14/12/2026
+
+- A Coordenação decidiu apurar as notas **exclusivamente pelo Anexo IV, para todos os plantões**, inclusive os anteriores a 12/10. Exigir 50% dos critérios em cada bloco e aplicar NC 40% / NT 60%. A ficha abaixo do mínimo fica no histórico e fora da média. Fica sem efeito o aproveitamento de 100% do bloco comum autorizado em 15/10.
+- As 24 conversões `pacote1-historico-comum-v1` foram revogadas pela tela de Pontuação ("Revogar somente a conversão"), com motivo registrado. Resultado: **463 notas, 0 exceções, 0 pendentes**. Fichas, conceitos e horas preservados. **Não restaurar nem estender a exceção** sem nova decisão. Não aplicar a regra do bloco comum a outras fichas.
+- Notas continuam exclusivas da Coordenação. A publicação ao aluno depende de decisão da reunião da Coordenação; o plano está em `docs/ESTAGIO_PLANO_PUBLICACAO_NOTAS_ALUNO.md`. Detalhes em `docs/ESTAGIO_FECHAMENTO_ANEXO_IV_2026_12_14.md`.

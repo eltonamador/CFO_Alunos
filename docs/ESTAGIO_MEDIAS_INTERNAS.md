@@ -1,5 +1,7 @@
 # Médias internas por cadete e modalidade
 
+> **Atualização de 14/12/2026:** as 24 exceções históricas pelo bloco comum foram revogadas por decisão da Coordenação, que passou a seguir o Anexo IV em todos os plantões. Ver [Fechamento pelo Anexo IV](ESTAGIO_FECHAMENTO_ANEXO_IV_2026_12_14.md).
+
 Orientação inicial da Coordenação de 15/10/2026: calcular médias por cadete em USB, AR e praia, usando as notas internas já homologadas, exclusivamente para consulta da Coordenação. Em 16/10/2026, foi autorizada também a média geral parcial por cadete, com peso igual para cada serviço. Permanecem fora do escopo nota final, ranking, médias mensais ou publicação no portal do aluno.
 
 ## Conferência atual com o Anexo IV — 16/10/2026

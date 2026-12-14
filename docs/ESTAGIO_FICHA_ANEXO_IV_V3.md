@@ -1,5 +1,7 @@
 # Ficha de avaliação v3 e arredondamento — 16/10/2026
 
+> **Atualização de 14/12/2026:** as 24 exceções históricas pelo bloco comum foram revogadas por decisão da Coordenação, que passou a seguir o Anexo IV em todos os plantões. Ver [Fechamento pelo Anexo IV](ESTAGIO_FECHAMENTO_ANEXO_IV_2026_12_14.md).
+
 Implementação autorizada após a conferência do Anexo IV. Preserva os seis critérios comuns e os dois técnicos agrupados de cada modalidade, sem desdobrar respostas antigas. A data desta entrega identifica a versão técnica; não substitui ato de vigência acadêmica.
 
 ## Ficha e fundamentação
