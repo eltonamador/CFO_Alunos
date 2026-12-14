@@ -242,3 +242,9 @@ A distribuição confirmada pela Coordenação está cadastrada em `internship_p
 - A Coordenação decidiu apurar as notas **exclusivamente pelo Anexo IV, para todos os plantões**, inclusive os anteriores a 12/10. Exigir 50% dos critérios em cada bloco e aplicar NC 40% / NT 60%. A ficha abaixo do mínimo fica no histórico e fora da média. Fica sem efeito o aproveitamento de 100% do bloco comum autorizado em 15/10.
 - As 24 conversões `pacote1-historico-comum-v1` foram revogadas pela tela de Pontuação ("Revogar somente a conversão"), com motivo registrado. Resultado: **463 notas, 0 exceções, 0 pendentes**. Fichas, conceitos e horas preservados. **Não restaurar nem estender a exceção** sem nova decisão. Não aplicar a regra do bloco comum a outras fichas.
 - Notas continuam exclusivas da Coordenação. A publicação ao aluno depende de decisão da reunião da Coordenação; o plano está em `docs/ESTAGIO_PLANO_PUBLICACAO_NOTAS_ALUNO.md`. Detalhes em `docs/ESTAGIO_FECHAMENTO_ANEXO_IV_2026_12_14.md`.
+
+## Prorrogação do estágio até 31/12/2026 — 14/12/2026
+
+- Ian não conseguia publicar o Dia ao 1º Ano porque o programa "Estágio Supervisionado CFO 2026.1" terminava em 13/12. Suas delegações (`internship_administrators` e `schedule_publishers`) já estavam ativas e não foram alteradas.
+- Por determinação da Coordenação, `ends_on` passou para **31/12/2026**, aplicado em produção pela migração `20261214120000_internship_program_extend_2026_12_31.sql`, com o mesmo número no histórico remoto. A guarda de programa publicado foi desligada só nessa transação e já está ativa de novo; a alteração ficou registrada em `audit_logs`. Nova prorrogação exige outra decisão expressa.
+- Teste como Ian, com reversão ao final: a publicação do Dia ao 1º Ano de 14/12 passou. Nenhuma escala foi gravada.
