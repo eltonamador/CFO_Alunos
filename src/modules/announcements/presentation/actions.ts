@@ -6,6 +6,7 @@ import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getSession } from "@/modules/identity/presentation/session";
 import { getDefaultClassId } from "@/modules/operational-duty/infrastructure/queries";
+import { pushAnnouncement } from "../infrastructure/announcementPush";
 
 export type ActionResult = { ok: true; message?: string } | { ok: false; error: string };
 
@@ -156,6 +157,23 @@ export async function createAnnouncementAction(
         .from("announcement_attachments")
         .insert(attachmentRows);
       if (attachmentError) return;
+    }
+
+    if (formData.get("sendPush") === "on") {
+      try {
+        const counts = await pushAnnouncement(
+          { id: announcement.id, title: parsed.data.title, body },
+          {
+            audienceType: parsed.data.audienceType,
+            targetRole: parsed.data.targetRole,
+            classId: classId ?? null,
+            targetStudentIds,
+          },
+        );
+        console.info("announcement push", announcement.id, counts);
+      } catch (pushError) {
+        console.error("announcement push failed", announcement.id, pushError);
+      }
     }
 
     revalidatePath("/coordenacao/comunicados");

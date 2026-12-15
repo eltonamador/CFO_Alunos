@@ -119,6 +119,10 @@ export default async function CoordenacaoComunicadosPage() {
                   ))}
                 </div>
               </div>
+              <label className="flex items-center gap-2 text-sm lg:col-span-2">
+                <input type="checkbox" name="sendPush" />
+                Enviar também como notificação push aos aparelhos com notificações ativadas
+              </label>
               <div className="lg:col-span-2">
                 <Button type="submit">
                   <FileUp className="h-4 w-4" />
