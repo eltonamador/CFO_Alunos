@@ -23,3 +23,11 @@ Alternativa descartada: estender a regra dos 24 a todo o estágio (aceitar 100% 
 - O item 12.1 do Anexo IV fala em efeitos prospectivos, "preservadas as avaliações regularmente realizadas sob critérios anteriormente vigentes". Os conceitos dessas fichas foram preservados. Antes do Anexo não havia regra de pontuação numérica vigente, e os parâmetros só foram fornecidos em 15/10. A ata de fechamento deve registrar essa leitura.
 - O Anexo IV, item 6.4, determina duas casas decimais e arredondamento apenas ao final de cada cálculo.
 - Instabilidade observada durante a execução: a consulta `internship_score_workspace` estourou o tempo limite (57014) após recargas sucessivas. Nenhuma revogação falhou, mas a tela de pontuação é pesada.
+
+## Publicação ao aluno — 15/12/2026
+
+- Autorizada pela Coordenação em reunião de 15/12/2026. Publicada às 12h24, na tela `/coordenacao/estagio/pontuacao/publicacao`, pela sessão de FRANCIELTON ARAÚJO AMADOR, com o fundamento "Publicação autorizada.".
+- **29 cadetes**, versão 1, todas vigentes. As NFE gravadas conferem uma a uma com a prévia (de 8,54 a 9,15; 7 em desempenho superior e 22 em desempenho esperado).
+- **J. Borges não foi publicada**, por decisão da Coordenação: 186h de 250h, sem plantão marcado até 31/12. A publicação dela exige nova ação deliberada na mesma tela.
+- Conferência: o aluno nº 6 lê a própria nota (9,15, versão 1) por `internship_my_score`, em transação desfeita ao final. Nenhuma notificação foi enviada; o aluno vê a nota ao abrir Meu Estágio.
+- Continuam 15 fichas antigas aguardando o oficial. Se alguma for preenchida, a nota do cadete muda na pontuação interna, mas a publicada só muda com nova publicação.
