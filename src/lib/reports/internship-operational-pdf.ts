@@ -8,7 +8,7 @@ import { beachUnits, beachFooterLines } from "./internship-beach-guidance";
 // Portaria nº 549, de 28/07/2026, art. 1º (coordenação do CFO BM 2026, 1º ano).
 const signatories = {
   supervisor: {
-    name: "CAP QOEM BM FRANCIELTON ARAÚJO AMADOR",
+    name: "MAJ QOEM BM FRANCIELTON ARAÚJO AMADOR",
     role: "Supervisor do CFO",
   },
   coordenador: {
