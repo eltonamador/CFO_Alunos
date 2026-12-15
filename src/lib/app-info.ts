@@ -12,7 +12,7 @@ export const APP_INFO = {
   version: "0.1.0",
   year: 2026,
   author: {
-    name: "Cap QOEM BM Amador",
+    name: "Maj QOEM BM Amador",
     organization: "Corpo de Bombeiros Militar do Amapá — CBMAP",
     initials: "FA",
     photo: "/sobre/cap-amador.jpg",
