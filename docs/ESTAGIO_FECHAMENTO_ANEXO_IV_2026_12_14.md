@@ -29,5 +29,6 @@ Alternativa descartada: estender a regra dos 24 a todo o estágio (aceitar 100% 
 - Autorizada pela Coordenação em reunião de 15/12/2026. Publicada às 12h24, na tela `/coordenacao/estagio/pontuacao/publicacao`, pela sessão de FRANCIELTON ARAÚJO AMADOR, com o fundamento "Publicação autorizada.".
 - **29 cadetes**, versão 1, todas vigentes. As NFE gravadas conferem uma a uma com a prévia (de 8,54 a 9,15; 7 em desempenho superior e 22 em desempenho esperado).
 - **J. Borges não foi publicada**, por decisão da Coordenação: 186h de 250h, sem plantão marcado até 31/12. A publicação dela exige nova ação deliberada na mesma tela.
-- Conferência: o aluno nº 6 lê a própria nota (9,15, versão 1) por `internship_my_score`, em transação desfeita ao final. Nenhuma notificação foi enviada; o aluno vê a nota ao abrir Meu Estágio.
+- Conferência: o aluno nº 6 lê a própria nota (9,15, versão 1) por `internship_my_score`, em transação desfeita ao final.
+- **Aviso enviado às 12h37:** comunicado "Nota do estágio publicada" (`648d317e-1bf4-41f9-b369-dc0bbe783a45`) aos 29, sem J. Borges, com link para Meu Estágio e a nova opção de push dos Comunicados (implantação `dpl_6ZvcZXcKFUYgQvKEV9BVPxCsbeBp`). Push em 34 aparelhos: 20 entregues, 14 expirados e desativados. **17 cadetes receberam o push**; os outros 12 (nº 2, 3, 4, 6, 7, 8, 9, 10, 12, 16, 22 e 30) veem só o comunicado no app.
 - Continuam 15 fichas antigas aguardando o oficial. Se alguma for preenchida, a nota do cadete muda na pontuação interna, mas a publicada só muda com nova publicação.
