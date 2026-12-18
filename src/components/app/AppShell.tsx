@@ -19,6 +19,7 @@ import {
   Info,
   LogOut,
   Siren,
+  Plane,
   type LucideIcon,
 } from "lucide-react";
 import { logoutWithCleanup as logoutAction } from "@/modules/schedule-repository/presentation/logoutWithCleanup";
@@ -117,6 +118,7 @@ const NAV_BY_ROLE: Record<SessionProfile["role"], NavItem[]> = {
     { href: "/aluno/ficha", label: "Ficha", icon: ClipboardList },
     { href: "/aluno/documentos", label: "Documentos", icon: Folder },
     { href: "/aluno/materiais", label: "Materiais", icon: Boxes },
+    { href: "/aluno/guia-transito", label: "Guia de Trânsito", shortLabel: "Trânsito", icon: Plane },
   ],
 };
 
