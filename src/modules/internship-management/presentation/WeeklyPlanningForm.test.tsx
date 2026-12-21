@@ -570,7 +570,7 @@ it("carrega apenas a distribuição preparada, com o cadete do complementar e se
 
 it("informa indisponibilidade se faltar um posto preparado", async () => {
   const row = { week_start: "2026-12-07", shift_date:"2026-12-08", site_id:"gbm", template_code:"COMP-USB-D12", student_id:"b", complementary:true };
-  render(<WeeklyPlanningForm {...props} initialPeriod="semana" preparedSlots={[row]} />);
+  render(<WeeklyPlanningForm {...props} initialPeriod="semana" preparedSlots={[row]} templates={[{ code: row.template_code, name: "USB complementar diurna" }]} />);
   fireEvent.change(screen.getByLabelText("Escolha um dia da semana"), { target: { value: row.shift_date } });
   fireEvent.click(screen.getByRole("button", { name: "Gerar escala" }));
   await screen.findByText(/postos ou cadetes indisponíveis/);
