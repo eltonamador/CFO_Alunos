@@ -40,7 +40,8 @@ test("shell e consultas offline abrem sem rede nem respostas privadas em cache",
   expect(cached).toContain("/qts-offline.html");
   expect(cached).toContain("/escala-offline.html");
   expect(cached.some((path) => /^\/(login|aluno|coordenacao|api)(\/|$)/.test(path))).toBe(false);
-  expect(cached.some((path) => path.startsWith("/schedule-readers/"))).toBe(false);
+  // Só os rótulos do QTS offline; os leitores de PDF/OCR não vão para o cache.
+  expect(cached.filter((path) => path.startsWith("/schedule-readers/"))).toEqual(["/schedule-readers/qts-display.mjs"]);
 
   await context.setOffline(true);
   await page.goto("/aluno/ficha?tab=contato");
